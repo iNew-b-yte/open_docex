@@ -1,0 +1,722 @@
+{
+  "probe": "02-capture",
+  "univer": "1.5.2",
+  "checks": {
+    "localVsRemote": {
+      "local": [
+        {
+          "phase": "before",
+          "id": "sheet.command.set-range-values",
+          "type": "COMMAND",
+          "options": {},
+          "depth": 0
+        },
+        {
+          "phase": "before",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {},
+          "depth": 1
+        },
+        {
+          "phase": "after",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {},
+          "depth": 1
+        },
+        {
+          "phase": "after",
+          "id": "sheet.command.set-range-values",
+          "type": "COMMAND",
+          "options": {},
+          "depth": 0
+        }
+      ],
+      "remoteMutation": [
+        {
+          "phase": "before",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "after",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true
+          },
+          "depth": 0
+        }
+      ],
+      "remoteCommand": [
+        {
+          "phase": "before",
+          "id": "sheet.command.set-range-values",
+          "type": "COMMAND",
+          "options": {
+            "fromCollab": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "before",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {},
+          "depth": 1
+        },
+        {
+          "phase": "after",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {},
+          "depth": 1
+        },
+        {
+          "phase": "after",
+          "id": "sheet.command.set-range-values",
+          "type": "COMMAND",
+          "options": {
+            "fromCollab": true
+          },
+          "depth": 0
+        }
+      ],
+      "extraOptions": [
+        {
+          "phase": "before",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "onlyLocal": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "after",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "onlyLocal": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "before",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "fromChangeset": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "after",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "fromChangeset": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "before",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true,
+            "onlyLocal": true
+          },
+          "depth": 0
+        },
+        {
+          "phase": "after",
+          "id": "sheet.mutation.set-range-values",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true,
+            "onlyLocal": true
+          },
+          "depth": 0
+        }
+      ]
+    },
+    "fromCollabOnCommandPropagatesToMutation": [
+      {},
+      {}
+    ],
+    "nesting": {
+      "syncInsertRow": {
+        "violations": [
+          {
+            "seq": 13,
+            "after": "sheet.mutation.set-range-values",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "sheet.command.insert-row-by-range",
+              "sheet.mutation.set-range-values",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 22,
+            "after": "sheet.mutation.set-range-values",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "sheet.command.insert-row-by-range",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data",
+              "sheet.mutation.set-range-values",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 35,
+            "after": "sheet.command.insert-row-by-range",
+            "expectedTop": "formula.mutation.set-array-formula-data",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "sheet.command.insert-row-by-range",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data"
+            ]
+          },
+          {
+            "seq": 36,
+            "after": "doc.operation.set-selections",
+            "expectedTop": "formula.mutation.set-array-formula-data",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data"
+            ]
+          },
+          {
+            "seq": 37,
+            "after": "formula.mutation.set-formula-data",
+            "expectedTop": "formula.mutation.set-array-formula-data",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data"
+            ]
+          },
+          {
+            "seq": 39,
+            "after": "doc.operation.set-selections",
+            "expectedTop": "formula.mutation.set-array-formula-data",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "doc.operation.set-selections",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data"
+            ]
+          },
+          {
+            "seq": 40,
+            "after": "formula.mutation.set-formula-data",
+            "expectedTop": "formula.mutation.set-array-formula-data",
+            "stack": [
+              "sheet.command.insert-row-before",
+              "sheet.command.insert-row",
+              "formula.mutation.set-formula-data",
+              "formula.mutation.set-array-formula-data"
+            ]
+          }
+        ],
+        "unclosed": [],
+        "mutations": [
+          {
+            "mutation": "sheet.mutation.insert-row",
+            "stackAtMutation": [
+              "C:sheet.command.insert-row-before",
+              "C:sheet.command.insert-row",
+              "C:sheet.command.insert-row-by-range",
+              "M:sheet.mutation.insert-row"
+            ],
+            "outermostCommand": "sheet.command.insert-row-before",
+            "outermostCommandStackIndex": 0,
+            "lldRuleFindsGroup": true
+          },
+          {
+            "mutation": "sheet.mutation.set-range-values",
+            "stackAtMutation": [
+              "C:sheet.command.insert-row-before",
+              "C:sheet.command.insert-row",
+              "C:sheet.command.insert-row-by-range",
+              "M:sheet.mutation.set-range-values"
+            ],
+            "outermostCommand": "sheet.command.insert-row-before",
+            "outermostCommandStackIndex": 0,
+            "lldRuleFindsGroup": true
+          },
+          {
+            "mutation": "sheet.mutation.set-range-values",
+            "stackAtMutation": [
+              "C:sheet.command.insert-row-before",
+              "C:sheet.command.insert-row",
+              "C:sheet.command.insert-row-by-range",
+              "M:sheet.mutation.set-range-values",
+              "M:sheet.mutation.set-range-values"
+            ],
+            "outermostCommand": "sheet.command.insert-row-before",
+            "outermostCommandStackIndex": 0,
+            "lldRuleFindsGroup": true
+          },
+          {
+            "mutation": "sheet.mutation.set-range-values",
+            "stackAtMutation": [
+              "C:sheet.command.insert-row-before",
+              "C:sheet.command.insert-row",
+              "C:sheet.command.insert-row-by-range",
+              "M:sheet.mutation.set-range-values",
+              "O:doc.operation.set-selections",
+              "M:formula.mutation.set-formula-data",
+              "M:formula.mutation.set-array-formula-data"
+            ],
+            "outermostCommand": "sheet.command.insert-row-before",
+            "outermostCommandStackIndex": 0,
+            "lldRuleFindsGroup": true
+          },
+          {
+            "mutation": "sheet.mutation.set-range-values",
+            "stackAtMutation": [
+              "C:sheet.command.insert-row-before",
+              "C:sheet.command.insert-row",
+              "C:sheet.command.insert-row-by-range",
+              "O:doc.operation.set-selections",
+              "M:formula.mutation.set-formula-data",
+              "M:formula.mutation.set-array-formula-data",
+              "O:doc.operation.set-selections",
+              "M:sheet.mutation.set-range-values",
+              "M:sheet.mutation.set-range-values"
+            ],
+            "outermostCommand": "sheet.command.insert-row-before",
+            "outermostCommandStackIndex": 0,
+            "lldRuleFindsGroup": true
+          },
+          {
+            "mutation": "sheet.mutation.set-range-values",
+            "stackAtMutation": [
+              "C:sheet.command.insert-row-before",
+              "C:sheet.command.insert-row",
+              "C:sheet.command.insert-row-by-range",
+              "O:doc.operation.set-selections",
+              "M:formula.mutation.set-formula-data",
+              "M:formula.mutation.set-array-formula-data",
+              "O:doc.operation.set-selections",
+              "M:sheet.mutation.set-range-values",
+              "M:formula.mutation.set-formula-data",
+              "M:formula.mutation.set-array-formula-data"
+            ],
+            "outermostCommand": "sheet.command.insert-row-before",
+            "outermostCommandStackIndex": 0,
+            "lldRuleFindsGroup": true
+          }
+        ],
+        "events": [
+          {
+            "phase": "before",
+            "id": "sheet.command.insert-row-before",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 0
+          },
+          {
+            "phase": "before",
+            "id": "sheet.command.insert-row",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 1
+          },
+          {
+            "phase": "before",
+            "id": "sheet.command.insert-row-by-range",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 2
+          },
+          {
+            "phase": "before",
+            "id": "sheet.mutation.insert-row",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 3
+          },
+          {
+            "phase": "after",
+            "id": "sheet.mutation.insert-row",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 3
+          },
+          {
+            "phase": "before",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 3
+          },
+          {
+            "phase": "after",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 3
+          },
+          {
+            "phase": "before",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {
+              "onlyLocal": true,
+              "fromFormula": true
+            },
+            "depth": 4
+          },
+          {
+            "phase": "before",
+            "id": "doc.mutation.rich-text-editing",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 6
+          },
+          {
+            "phase": "after",
+            "id": "doc.mutation.rich-text-editing",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 6
+          },
+          {
+            "phase": "after",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {
+              "onlyLocal": true,
+              "fromFormula": true
+            },
+            "depth": 5
+          },
+          {
+            "phase": "before",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 6
+          },
+          {
+            "phase": "before",
+            "id": "doc.mutation.rich-text-editing",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 8
+          },
+          {
+            "phase": "after",
+            "id": "doc.mutation.rich-text-editing",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 8
+          },
+          {
+            "phase": "after",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 7
+          },
+          {
+            "phase": "before",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {
+              "onlyLocal": true,
+              "fromFormula": true
+            },
+            "depth": 8
+          },
+          {
+            "phase": "after",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {
+              "onlyLocal": true,
+              "fromFormula": true
+            },
+            "depth": 8
+          },
+          {
+            "phase": "before",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 9
+          },
+          {
+            "phase": "after",
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {},
+            "depth": 9
+          },
+          {
+            "phase": "before",
+            "id": "sheet.command.scroll-view",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 10
+          },
+          {
+            "phase": "after",
+            "id": "sheet.command.scroll-view",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 10
+          },
+          {
+            "phase": "after",
+            "id": "sheet.command.insert-row-by-range",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 8
+          },
+          {
+            "phase": "after",
+            "id": "sheet.command.insert-row",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 1
+          },
+          {
+            "phase": "after",
+            "id": "sheet.command.insert-row-before",
+            "type": "COMMAND",
+            "options": {},
+            "depth": 0
+          }
+        ]
+      },
+      "asyncTypingCommit": {
+        "violations": [
+          {
+            "seq": 7,
+            "after": "sheet.operation.set-selections",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.operation.set-selections",
+              "sheet.operation.set-activate-cell-edit",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 18,
+            "after": "sheet.operation.set-cell-edit-visible",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.operation.set-cell-edit-visible",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 31,
+            "after": "doc.command.insert-text",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "doc.operation.set-selections",
+              "doc.command.insert-text",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 42,
+            "after": "doc.command.insert-text",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "doc.command.insert-text",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 52,
+            "after": "doc.command.insert-text",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "doc.command.insert-text",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 64,
+            "after": "sheet.mutation.set-range-values",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-qFGX",
+              "sheet.operation.set-cell-edit-visible",
+              "doc.operation.set-selections",
+              "sheet.command.set-range-values",
+              "sheet.mutation.set-range-values",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 65,
+            "after": "sheet.command.set-range-values",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-qFGX",
+              "sheet.operation.set-cell-edit-visible",
+              "doc.operation.set-selections",
+              "sheet.command.set-range-values",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 66,
+            "after": "sheet.operation.set-cell-edit-visible",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-qFGX",
+              "sheet.operation.set-cell-edit-visible",
+              "doc.operation.set-selections",
+              "doc.operation.set-selections"
+            ]
+          },
+          {
+            "seq": 79,
+            "after": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-qFGX",
+            "expectedTop": "doc.operation.set-selections",
+            "stack": [
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-qFGX",
+              "sheet.command.move-selection-enter-tab",
+              "sheet.operation.set-selections",
+              "sheet.operation.set-activate-cell-edit",
+              "doc.operation.set-selections"
+            ]
+          }
+        ],
+        "unclosed": [],
+        "mutations": [
+          {
+            "mutation": "sheet.mutation.set-range-values",
+            "stackAtMutation": [
+              "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-qFGX",
+              "O:sheet.operation.set-cell-edit-visible",
+              "O:doc.operation.set-selections",
+              "C:sheet.command.set-range-values",
+              "M:sheet.mutation.set-range-values"
+            ],
+            "outermostCommand": "sheet.command.set-range-values",
+            "outermostCommandStackIndex": 3,
+            "lldRuleFindsGroup": false
+          }
+        ]
+      }
+    },
+    "rawAccessor": {
+      "methodsExist": {
+        "getCellRaw": "function",
+        "getCell": "function",
+        "getCellStyleOnly": "function",
+        "getCellMatrix": "function",
+        "getStyleByCell": "function"
+      },
+      "a1": {
+        "raw": {
+          "v": 1,
+          "t": 2,
+          "s": "st1"
+        },
+        "styleByCell": {
+          "bl": 1,
+          "bg": {
+            "rgb": "#ffff00"
+          }
+        }
+      },
+      "b1": {
+        "raw": {
+          "v": 2,
+          "t": 2,
+          "s": {
+            "it": 1
+          }
+        },
+        "styleByCell": {
+          "it": 1
+        }
+      },
+      "c1": {
+        "raw": {
+          "v": 3,
+          "f": "=A1+B1"
+        }
+      },
+      "d1": {
+        "raw": {
+          "p": {
+            "id": "d",
+            "documentStyle": {},
+            "body": {
+              "dataStream": "ab\r\n",
+              "textRuns": [
+                {
+                  "st": 0,
+                  "ed": 1,
+                  "ts": {
+                    "bl": 1
+                  }
+                }
+              ],
+              "paragraphs": [
+                {
+                  "startIndex": 2
+                }
+              ]
+            }
+          }
+        },
+        "getCellV": null
+      },
+      "empty": {
+        "raw": null,
+        "getCell": null
+      }
+    },
+    "typedCellRaw": {
+      "plainText": {
+        "v": "plain",
+        "s": "3u7RHW",
+        "t": 1
+      },
+      "formula": {
+        "f": "=A1+B1"
+      }
+    }
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "probe": "03-fixtures",
+  "univer": "1.5.2",
+  "checks": {
+    "lld/clear-content-delete-key": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": []
+    },
+    "lld/style-bold-toolbar": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-bold-command": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-fill-color": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-text-color": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-font-size": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.set-range-values",
+        "sheet.mutation.set-worksheet-row-auto-height"
+      ]
+    },
+    "lld/style-font-family": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-italic-underline-strike": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 24,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-align-horizontal": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-align-vertical": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-wrap": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/style-border-all": {
+      "driver": "command",
+      "error": "Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'indexOf')\n    at getBorderContext (http://127.0.0.1:4317/dist/bundle.js:250080:25)\n    at handler (http://127.0.0.1:4317/dist/bundle.js:250250:29)\n    at Injector2.invoke (http://127.0.0.1:4317/dist/bundle.js:23545:14)\n    at CommandService2._syncExecute (http://127.0.0.1:4317/dist/bundle.js:27667:33)\n    at CommandServ",
+      "eventCount": 2,
+      "mutationIds": []
+    },
+    "lld/style-clear-format": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/row-insert-above": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 18,
+      "mutationIds": [
+        "sheet.mutation.insert-row",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/row-insert-below": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 16,
+      "mutationIds": [
+        "sheet.mutation.insert-row"
+      ]
+    },
+    "lld/row-delete": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.remove-rows"
+      ]
+    },
+    "lld/col-insert-left": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 16,
+      "mutationIds": [
+        "sheet.mutation.insert-col"
+      ]
+    },
+    "lld/col-insert-right": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 18,
+      "mutationIds": [
+        "sheet.mutation.insert-col",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/col-delete": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.remove-col"
+      ]
+    },
+    "lld/unmerge": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.remove-worksheet-merge",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/col-width-drag": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-col-width"
+      ]
+    },
+    "lld/col-width-command": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-col-width"
+      ]
+    },
+    "lld/row-height-drag": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-row-height",
+        "sheet.mutation.set-worksheet-row-is-auto-height"
+      ]
+    },
+    "lld/row-height-command": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-row-height",
+        "sheet.mutation.set-worksheet-row-is-auto-height"
+      ]
+    },
+    "lld/freeze-first-row": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.set-frozen"
+      ]
+    },
+    "lld/freeze-first-column": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.set-frozen"
+      ]
+    },
+    "lld/freeze-to-selection": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.set-frozen"
+      ]
+    },
+    "lld/freeze-cancel": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-frozen"
+      ]
+    },
+    "lld/sheet-add-ui": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.insert-sheet"
+      ]
+    },
+    "lld/sheet-add-command": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.insert-sheet"
+      ]
+    },
+    "lld/sheet-remove": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.remove-sheet"
+      ]
+    },
+    "lld/sheet-rename": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-name"
+      ]
+    },
+    "lld/sheet-move": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-order"
+      ]
+    },
+    "lld/sheet-copy": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.insert-sheet"
+      ]
+    },
+    "lld/range-move-drag": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 12,
+      "mutationIds": [
+        "sheet.mutation.move-range"
+      ]
+    },
+    "lld/range-move-command": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.move-range"
+      ]
+    },
+    "lld/row-count-append": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "lld/row-count-set": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-row-count"
+      ]
+    },
+    "lld/col-count-set": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-column-count"
+      ]
+    },
+    "formula-ui/type-value": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 86,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/type-number": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 76,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/type-formula": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 180,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-data",
+        "formula.mutation.set-array-formula-data",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/overwrite-formula-cell-with-value": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 78,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-data",
+        "formula.mutation.set-array-formula-data",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/clear-content-delete-key": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 26,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/style-bold-toolbar": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 16,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "formula-ui/style-bold-command": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 14,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "formula-ui/style-fill-color": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 12,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "formula-ui/style-text-color": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 12,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "formula-ui/style-font-size": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 16,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values",
+        "sheet.mutation.set-worksheet-row-auto-height"
+      ]
+    },
+    "formula-ui/style-font-family": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 14,
+      "mutationIds": [
+        "doc.mutation.rich-text-editing",
+        "sheet.mutation.set-range-values"
+      ]
+    },
+    "formula-ui/row-insert-above": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 46,
+      "mutationIds": [
+        "sheet.mutation.insert-row",
+        "sheet.mutation.set-range-values",
+        "doc.mutation.rich-text-editing",
+        "formula.mutation.set-formula-data",
+        "formula.mutation.set-array-formula-data",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/row-delete": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 24,
+      "mutationIds": [
+        "sheet.mutation.remove-rows",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-data",
+        "formula.mutation.set-array-formula-data",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/col-insert-left": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 38,
+      "mutationIds": [
+        "sheet.mutation.insert-col",
+        "sheet.mutation.set-range-values",
+        "doc.mutation.rich-text-editing",
+        "formula.mutation.set-formula-data",
+        "formula.mutation.set-array-formula-data",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/col-delete": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 24,
+      "mutationIds": [
+        "sheet.mutation.remove-col",
+        "sheet.mutation.set-range-values",
+        "formula.mutation.set-formula-data",
+        "formula.mutation.set-array-formula-data",
+        "formula.mutation.set-formula-calculation-start"
+      ]
+    },
+    "formula-ui/sheet-rename": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 4,
+      "mutationIds": [
+        "sheet.mutation.set-worksheet-name"
+      ]
+    }
+  }
+}

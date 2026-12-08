@@ -24,7 +24,7 @@ import { IEditorService, UniverDocsUIPlugin } from '@univerjs/docs-ui';
 import DocsUIEnUS from '@univerjs/docs-ui/locale/en-US';
 import { UniverFormulaEnginePlugin } from '@univerjs/engine-formula';
 import { IRenderManagerService, UniverRenderEnginePlugin } from '@univerjs/engine-render';
-import { UniverSheetsPlugin } from '@univerjs/sheets';
+import { SheetsSelectionsService, UniverSheetsPlugin } from '@univerjs/sheets';
 import '@univerjs/sheets/facade';
 import SheetsEnUS from '@univerjs/sheets/locale/en-US';
 import { CalculationMode, UniverSheetsFormulaPlugin } from '@univerjs/sheets-formula';
@@ -36,7 +36,9 @@ import SheetsUIEnUS from '@univerjs/sheets-ui/locale/en-US';
 import { IMenuManagerService, UniverUIPlugin } from '@univerjs/ui';
 import UIEnUS from '@univerjs/ui/locale/en-US';
 
+import { installBlocking } from './blocked.js';
 import { makeWorkbook } from './fixture-data.js';
+import * as mapping from './mapping.js';
 
 /** @type {any} */
 const state = { univer: null, api: null, injector: null, hostEl: null, options: null };
@@ -105,6 +107,9 @@ function teardown() {
   const univer = state.univer;
   const hostEl = state.hostEl;
   const before = hostEl ? hostEl.querySelectorAll('*').length : 0;
+  blocking?.dispose();
+  blocking = null;
+  stopRecorder();
   univer.dispose();
   const after = hostEl ? hostEl.querySelectorAll('*').length : 0;
   const result = { elementsBefore: before, elementsAfter: after, hostConnected: hostEl?.isConnected ?? false };
@@ -216,6 +221,9 @@ function startRecorder() {
   const api = state.api;
   const cs = state.injector.get(ICommandService);
   const depth = () => cs._commandExecutionStack.length - 1;
+  // ids of the executions that are active when the event fires, bottom to top, the current one last
+  // (C = COMMAND, O = OPERATION, M = MUTATION).
+  const stack = () => cs._commandExecutionStack.map((x) => `${'COM'[x.type] ?? '?'}:${x.id}`);
   recorder.disposables.push(
     api.addEvent(api.Event.BeforeCommandExecute, (e) => {
       if (!recorder.on) return;
@@ -227,6 +235,7 @@ function startRecorder() {
         params: clone(e.params),
         options: clone(e.options),
         depth: depth(),
+        stack: stack(),
         t: performance.now(),
       });
     }),
@@ -240,6 +249,7 @@ function startRecorder() {
         params: clone(e.params),
         options: clone(e.options),
         depth: depth(),
+        stack: stack(),
         t: performance.now(),
       });
     }),
@@ -286,8 +296,23 @@ function workbookState() {
   return { styles: snap.styles, sheetOrder: snap.sheetOrder, sheets: Object.keys(snap.sheets) };
 }
 
+/** @type {any} */
+let blocking = null;
+/** Installs the §12.6 blocking prototype; see blocked.js for the options. */
+function setBlocking(opts) {
+  blocking?.dispose();
+  blocking = null;
+  if (opts === null) return null;
+  blocking = installBlocking({ api: state.api, injector: state.injector, unitId: state.workbook.getUnitId() }, opts);
+  return true;
+}
+const blockingLog = () => (blocking ? blocking.cancelled.slice() : []);
+
 window.S1 = {
+  mapping,
   state,
+  setBlocking,
+  blockingLog,
   boot,
   teardown,
   listCommands,
@@ -304,6 +329,7 @@ window.S1 = {
   IContextService,
   IUniverInstanceService,
   IEditorService,
+  SheetsSelectionsService,
   IRenderManagerService,
   IMenuManagerService,
   UniverInstanceType,

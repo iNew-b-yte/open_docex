@@ -1,0 +1,387 @@
+{
+  "action": "freeze-first-row",
+  "description": "Freeze the first row",
+  "variant": "lld",
+  "driver": "command",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "sheet.mutation.set-frozen"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.set-first-row-frozen",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen"
+      ]
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.command.set-selection-frozen",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen"
+      ],
+      "params": {
+        "type": 3
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "sheet.mutation.set-frozen",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen",
+        "M:sheet.mutation.set-frozen"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "startRow": 1,
+        "startColumn": -1,
+        "xSplit": 0,
+        "ySplit": 1,
+        "trigger": "sheet.command.set-selection-frozen"
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "before",
+      "id": "sheet.command.scroll-view",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen",
+        "M:sheet.mutation.set-frozen",
+        "C:sheet.command.scroll-view"
+      ],
+      "params": {
+        "sheetViewStartRow": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "before",
+      "id": "sheet.operation.set-scroll",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen",
+        "M:sheet.mutation.set-frozen",
+        "C:sheet.command.scroll-view",
+        "O:sheet.operation.set-scroll"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "sheetId": "sh1",
+        "sheetViewStartRow": 0,
+        "sheetViewStartColumn": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "after",
+      "id": "sheet.operation.set-scroll",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen",
+        "M:sheet.mutation.set-frozen",
+        "C:sheet.command.scroll-view",
+        "O:sheet.operation.set-scroll"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "sheetId": "sh1",
+        "sheetViewStartRow": 0,
+        "sheetViewStartColumn": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "after",
+      "id": "sheet.mutation.set-frozen",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen",
+        "M:sheet.mutation.set-frozen",
+        "C:sheet.command.scroll-view"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "startRow": 1,
+        "startColumn": -1,
+        "xSplit": 0,
+        "ySplit": 1,
+        "trigger": "sheet.command.set-selection-frozen"
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "after",
+      "id": "sheet.command.scroll-view",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen",
+        "C:sheet.command.scroll-view"
+      ],
+      "params": {
+        "sheetViewStartRow": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "after",
+      "id": "sheet.command.set-selection-frozen",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen",
+        "C:sheet.command.set-selection-frozen"
+      ],
+      "params": {
+        "type": 3
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "after",
+      "id": "sheet.command.set-first-row-frozen",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.set-first-row-frozen"
+      ]
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "startRow": 1,
+      "startColumn": -1,
+      "ySplit": 1,
+      "xSplit": 0
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}
