@@ -27,6 +27,7 @@ Import from a subpath. The root re-exports everything, but a server's main proce
 | `@open-docex/shared/protocol` | WebSocket message types and the encode/decode functions |
 | `@open-docex/shared/ot` | Chunking types shared by the document models |
 | `@open-docex/shared/text` | The text schema, text operations, rebase, chunking, page settings |
+| `@open-docex/shared/sheet` | The spreadsheet model, sheet operations and their transform, A1 formula shifting, chunking |
 
 The protocol, the OT functions and the text model are internal contracts between the two packages. They are public so that both packages can share them, but they are not a stable integration surface for adopters. Build against `@open-docex/server` and `@open-docex/client`, not against the wire format.
 
@@ -93,7 +94,6 @@ Generated from `ERROR_CATALOGUE`. `CLIENT_*` codes are raised in the browser onl
 
 ## Not supported in V1
 
-- Text documents only. Spreadsheets arrive in a later version, so `@open-docex/shared/sheet` does not exist yet.
 - No undo or redo.
 - A file with content the editor cannot represent opens read-only, with the error code `DOCUMENT_UNSUPPORTED_CONTENT`. See the server README.
 
