@@ -7,9 +7,23 @@
  *
  * **TP1.** For a state S, an op `a` (later) and an op `b` (earlier),
  * `apply(apply(S, [b]), transformSheetOp(a, b, 'later'))` and
- * `apply(apply(S, [a]), transformSheetOp(b, a, 'earlier'))` are equal. Known corners where this
- * cannot hold, because the answer depends on the state, are listed in the LLD §9.5 and in the
- * notes on {@link xformSheetOps}.
+ * `apply(apply(S, [a]), transformSheetOp(b, a, 'earlier'))` are equal, except in these corners,
+ * where the answer depends on the state and no stateless transform can give it:
+ *
+ * - a drop that depends on the state: a row or column count that would pass the maximum, a
+ *   delete that two users together would make leave 0 rows, and two `removeSheet`s that would
+ *   remove every sheet (LLD §9.5, known corners);
+ * - a duplicate `addSheet` id (an id collision);
+ * - sheet names that collide with a name already in the workbook, which formulas cannot tell
+ *   apart (LLD §9.5, NC);
+ * - **an insert at the edge of a block of rows or columns that another user deletes, while a
+ *   range crosses that edge.** The range is a merge, a frozen pane or a formula reference. Its
+ *   end is inside the deleted block, so which way the inserted rows fall (into the range or
+ *   outside it) depends on which op applies first. An insert at `p` against a delete of
+ *   `[s, e)` with `s ≤ p ≤ e` is in this corner. Nothing is dropped and cells, sizes and names
+ *   agree; only the extent of such a range can differ, and a reload fixes it.
+ *
+ * The test suite enumerates every ordered pair of a fixed op generator and checks all of this.
  */
 import { shiftFormulaReferences } from './shift.js';
 import type { FormulaChange, FormulaTarget } from './shift.js';
