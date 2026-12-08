@@ -1144,12 +1144,12 @@
     {
       "seq": 44,
       "phase": "before",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
       "type": "OPERATION",
       "options": {},
       "depth": 0,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r"
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX"
       ],
       "params": {
         "eventType": 4,
@@ -1164,7 +1164,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible"
       ],
       "params": {
@@ -1183,7 +1183,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections"
       ],
@@ -1209,7 +1209,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values"
@@ -1234,7 +1234,7 @@
             }
           }
         },
-        "redoUndoId": "Ghtq4o"
+        "redoUndoId": "lnLoP4"
       }
     },
     {
@@ -1245,7 +1245,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1282,7 +1282,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1301,7 +1301,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1321,7 +1321,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1341,7 +1341,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1360,7 +1360,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1379,7 +1379,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1417,7 +1417,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1443,7 +1443,7 @@
             }
           }
         },
-        "redoUndoId": "Ghtq4o"
+        "redoUndoId": "lnLoP4"
       }
     },
     {
@@ -1454,7 +1454,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections"
@@ -1475,7 +1475,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections"
       ],
@@ -1501,7 +1501,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "O:doc.operation.set-selections"
       ],
       "params": {
@@ -1516,7 +1516,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab"
       ],
       "params": {
@@ -1532,7 +1532,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections"
       ],
@@ -1572,7 +1572,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit"
@@ -1602,7 +1602,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1620,7 +1620,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1639,7 +1639,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1658,7 +1658,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1676,7 +1676,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1694,7 +1694,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1713,7 +1713,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1727,12 +1727,12 @@
     {
       "seq": 69,
       "phase": "after",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
       "type": "OPERATION",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-8V4r",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-LOtX",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -1985,7 +1985,7 @@
         },
         "1": {
           "v": 42,
-          "s": "eYtdSJ",
+          "s": "Lc1O23",
           "t": 2
         }
       },

@@ -1,0 +1,237 @@
+{
+  "probe": "01-setup",
+  "univer": "1.5.2",
+  "checks": {
+    "registeredCommandCount": {
+      "lld": 405,
+      "formulaUi": 414
+    },
+    "commandsOnlyWithFormulaPlugins": [
+      "formula.command.insert-function",
+      "sheet.command.copy-formula-only",
+      "sheet.command.paste-formula",
+      "formula-ui.operation.insert-function",
+      "formula-ui.operation.more-functions",
+      "sheets-formula-ui.operation.calculation-options",
+      "formula-ui.operation.search-function",
+      "formula-ui.operation.help-function",
+      "formula-ui.operation.change-ref-to-absolute"
+    ],
+    "excludedPluginCommandsInBaseSheetsPackage": [
+      "sheet.mutation.mark-dirty-filter-change",
+      "sheet.mutation.data-validation-formula-mark-dirty"
+    ],
+    "excludedPluginCommandsPresent": [],
+    "lldTyping": {
+      "typed": "abc",
+      "cellAfter": {
+        "display": "",
+        "raw": null
+      },
+      "editorState": {
+        "editorsRegistered": [],
+        "renderUnits": [
+          "wb-s1"
+        ],
+        "editorContainerInDom": 1,
+        "contentEditableInDom": 0,
+        "formulaBarEditorComponent": false
+      },
+      "docMutationsSeen": 0,
+      "setRangeValuesSeen": 0,
+      "why": "sheets-ui's EditorContainer renders componentManager.get('EMBEDDING_FORMULA_EDITOR_COMPONENT_KEY'); only @univerjs/sheets-formula-ui registers it"
+    },
+    "noRecalc_lld": {
+      "a2Initial": {
+        "display": "99",
+        "raw": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        }
+      },
+      "c1Initial": {
+        "display": "3",
+        "raw": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        }
+      },
+      "a1After": {
+        "display": "10",
+        "raw": {
+          "v": 10,
+          "t": 2
+        }
+      },
+      "a2After": {
+        "display": "99",
+        "raw": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        }
+      },
+      "c1After": {
+        "display": "3",
+        "raw": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        }
+      }
+    },
+    "noRecalc_formula-ui": {
+      "a2Initial": {
+        "display": "99",
+        "raw": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        }
+      },
+      "c1Initial": {
+        "display": "3",
+        "raw": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        }
+      },
+      "a1After": {
+        "display": "10",
+        "raw": {
+          "v": 10,
+          "t": 2
+        }
+      },
+      "a2After": {
+        "display": "99",
+        "raw": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        }
+      },
+      "c1After": {
+        "display": "3",
+        "raw": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        }
+      }
+    },
+    "controlEngineExecuting": {
+      "a2Initial": {
+        "display": "99",
+        "raw": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        }
+      },
+      "a2After": {
+        "display": "12",
+        "raw": {
+          "v": 12,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        }
+      },
+      "c1After": {
+        "display": "12",
+        "raw": {
+          "v": 12,
+          "t": 2,
+          "f": "=A1+B1"
+        }
+      }
+    },
+    "formulaBar_lld": {
+      "text": null
+    },
+    "formulaBar_formulaUi": {
+      "a2": "=SUM(A1:B1)",
+      "a1": "1",
+      "d1": "hello"
+    },
+    "leadingEquals": {
+      "fWithoutEquals_formulaBar": "A1+B1",
+      "fWithEquals_formulaBar": "=A1+B1"
+    },
+    "setEditableFalse": {
+      "afterTyping": {
+        "display": "",
+        "raw": null
+      },
+      "commandResult": false,
+      "afterCommand": {
+        "display": "",
+        "raw": null
+      },
+      "afterRemote": {
+        "display": "remote",
+        "raw": {
+          "v": "remote",
+          "t": 1
+        }
+      },
+      "afterDirectMutation": {
+        "display": "direct",
+        "raw": {
+          "v": "direct",
+          "t": 1
+        }
+      }
+    },
+    "dispose": {
+      "before": {
+        "hostChildren": 3,
+        "elementsInHost": 521,
+        "bodyChildren": 4
+      },
+      "rootsBefore": 1,
+      "info": {
+        "r": {
+          "elementsBefore": 521,
+          "elementsAfter": 0,
+          "hostConnected": true
+        },
+        "bodyBefore": [
+          "DIV#host",
+          "SCRIPT#",
+          "DIV#univer-doc-selection-container-__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+          "DIV#"
+        ],
+        "bodyAfter": [
+          "DIV#host",
+          "SCRIPT#"
+        ],
+        "hostChildrenAfterTeardown": 0
+      },
+      "after": {
+        "workbenches": 0,
+        "canvases": 0,
+        "contentEditable": 0,
+        "univerSelectionContainers": 0,
+        "radixPortals": 0
+      },
+      "secondBoot": {
+        "workbenches": 1
+      },
+      "consoleErrorsDuringRun": []
+    },
+    "cellXY": {
+      "clicked": {
+        "x": 326,
+        "y": 184
+      },
+      "selected": {
+        "r": 2,
+        "c": 3
+      }
+    }
+  }
+}

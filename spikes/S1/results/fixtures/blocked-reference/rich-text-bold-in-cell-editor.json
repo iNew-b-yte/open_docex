@@ -1799,12 +1799,12 @@
     {
       "seq": 72,
       "phase": "before",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
       "type": "OPERATION",
       "options": {},
       "depth": 0,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW"
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm"
       ],
       "params": {
         "eventType": 4,
@@ -1819,7 +1819,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible"
       ],
       "params": {
@@ -1838,7 +1838,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections"
       ],
@@ -1864,7 +1864,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values"
@@ -1890,7 +1890,7 @@
             "bl": 1
           }
         },
-        "redoUndoId": "K06lP-"
+        "redoUndoId": "pwzOBv"
       }
     },
     {
@@ -1901,7 +1901,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1939,7 +1939,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1958,7 +1958,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1978,7 +1978,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1998,7 +1998,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -2017,7 +2017,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -2036,7 +2036,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -2075,7 +2075,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -2102,7 +2102,7 @@
             "bl": 1
           }
         },
-        "redoUndoId": "K06lP-"
+        "redoUndoId": "pwzOBv"
       }
     },
     {
@@ -2113,7 +2113,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections"
@@ -2134,7 +2134,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections"
       ],
@@ -2160,7 +2160,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "O:doc.operation.set-selections"
       ],
       "params": {
@@ -2175,7 +2175,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab"
       ],
       "params": {
@@ -2191,7 +2191,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections"
       ],
@@ -2231,7 +2231,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit"
@@ -2261,7 +2261,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2279,7 +2279,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2298,7 +2298,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2317,7 +2317,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2335,7 +2335,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2353,7 +2353,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2372,7 +2372,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2386,12 +2386,12 @@
     {
       "seq": 97,
       "phase": "after",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
       "type": "OPERATION",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-QmsW",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-1vLm",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2663,7 +2663,7 @@
       "12": {
         "1": {
           "v": "abc",
-          "s": "pK1TGU",
+          "s": "NqMiaT",
           "t": 1
         }
       }

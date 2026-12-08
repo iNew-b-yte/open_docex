@@ -342,7 +342,7 @@
     "formula-ui/type-formula": {
       "driver": "ui",
       "error": null,
-      "eventCount": 180,
+      "eventCount": 182,
       "mutationIds": [
         "doc.mutation.rich-text-editing",
         "sheet.mutation.set-range-values",

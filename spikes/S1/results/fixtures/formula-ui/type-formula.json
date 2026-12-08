@@ -2407,6 +2407,78 @@
     {
       "seq": 80,
       "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 81,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 82,
+      "phase": "before",
       "id": "doc.command.insert-text",
       "type": "COMMAND",
       "options": {},
@@ -2419,7 +2491,7 @@
       }
     },
     {
-      "seq": 81,
+      "seq": 83,
       "phase": "before",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
@@ -2473,118 +2545,118 @@
         ],
         "debounce": true,
         "trigger": "doc.command.insert-text"
-      }
-    },
-    {
-      "seq": 82,
-      "phase": "before",
-      "id": "doc.mutation.rich-text-editing",
-      "type": "MUTATION",
-      "options": {},
-      "depth": 2,
-      "stack": [
-        "C:doc.command.insert-text",
-        "M:doc.mutation.rich-text-editing",
-        "M:doc.mutation.rich-text-editing"
-      ],
-      "params": {
-        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
-        "segmentId": "",
-        "actions": [
-          "body",
-          {
-            "et": "text-x",
-            "e": [
-              {
-                "t": "r",
-                "len": 3
-              },
-              {
-                "t": "i",
-                "body": {
-                  "dataStream": "+",
-                  "textRuns": [
-                    {
-                      "st": 0,
-                      "ed": 1,
-                      "ts": {
-                        "cl": {
-                          "rgb": "#1B1C1F"
-                        }
-                      }
-                    }
-                  ],
-                  "customRanges": [],
-                  "customDecorations": []
-                },
-                "len": 1
-              }
-            ]
-          }
-        ],
-        "textRanges": null,
-        "debounce": true,
-        "trigger": "doc.command.insert-text",
-        "isSync": true,
-        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
-      }
-    },
-    {
-      "seq": 83,
-      "phase": "after",
-      "id": "doc.mutation.rich-text-editing",
-      "type": "MUTATION",
-      "options": {},
-      "depth": 2,
-      "stack": [
-        "C:doc.command.insert-text",
-        "M:doc.mutation.rich-text-editing",
-        "M:doc.mutation.rich-text-editing"
-      ],
-      "params": {
-        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
-        "segmentId": "",
-        "actions": [
-          "body",
-          {
-            "et": "text-x",
-            "e": [
-              {
-                "t": "r",
-                "len": 3
-              },
-              {
-                "t": "i",
-                "body": {
-                  "dataStream": "+",
-                  "textRuns": [
-                    {
-                      "st": 0,
-                      "ed": 1,
-                      "ts": {
-                        "cl": {
-                          "rgb": "#1B1C1F"
-                        }
-                      }
-                    }
-                  ],
-                  "customRanges": [],
-                  "customDecorations": []
-                },
-                "len": 1
-              }
-            ]
-          }
-        ],
-        "textRanges": null,
-        "debounce": true,
-        "trigger": "doc.command.insert-text",
-        "isSync": true,
-        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
       }
     },
     {
       "seq": 84,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 3
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "+",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 85,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 3
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "+",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 86,
       "phase": "after",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
@@ -2641,7 +2713,7 @@
       }
     },
     {
-      "seq": 85,
+      "seq": 87,
       "phase": "before",
       "id": "doc.command.replace-text-runs",
       "type": "COMMAND",
@@ -2688,7 +2760,7 @@
       }
     },
     {
-      "seq": 86,
+      "seq": 88,
       "phase": "before",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
@@ -2750,7 +2822,7 @@
       }
     },
     {
-      "seq": 87,
+      "seq": 89,
       "phase": "before",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
@@ -2767,7 +2839,7 @@
       }
     },
     {
-      "seq": 88,
+      "seq": 90,
       "phase": "after",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
@@ -2784,7 +2856,7 @@
       }
     },
     {
-      "seq": 89,
+      "seq": 91,
       "phase": "after",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
@@ -2800,7 +2872,7 @@
       }
     },
     {
-      "seq": 90,
+      "seq": 92,
       "phase": "after",
       "id": "doc.command.replace-text-runs",
       "type": "COMMAND",
@@ -2847,7 +2919,7 @@
       }
     },
     {
-      "seq": 91,
+      "seq": 93,
       "phase": "before",
       "id": "doc.command.set-input-style",
       "type": "COMMAND",
@@ -2862,7 +2934,7 @@
       }
     },
     {
-      "seq": 92,
+      "seq": 94,
       "phase": "after",
       "id": "doc.command.set-input-style",
       "type": "COMMAND",
@@ -2877,7 +2949,7 @@
       }
     },
     {
-      "seq": 93,
+      "seq": 95,
       "phase": "before",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
@@ -2892,7 +2964,7 @@
       }
     },
     {
-      "seq": 94,
+      "seq": 96,
       "phase": "before",
       "id": "doc.command.set-input-style",
       "type": "COMMAND",
@@ -2908,7 +2980,7 @@
       }
     },
     {
-      "seq": 95,
+      "seq": 97,
       "phase": "after",
       "id": "doc.command.set-input-style",
       "type": "COMMAND",
@@ -2924,7 +2996,7 @@
       }
     },
     {
-      "seq": 96,
+      "seq": 98,
       "phase": "after",
       "id": "doc.command.insert-text",
       "type": "COMMAND",
@@ -2939,7 +3011,7 @@
       }
     },
     {
-      "seq": 97,
+      "seq": 99,
       "phase": "after",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
@@ -2950,98 +3022,6 @@
       ],
       "params": {
         "_truncated": 676
-      }
-    },
-    {
-      "seq": 98,
-      "phase": "before",
-      "id": "doc.command.replace-text-runs",
-      "type": "COMMAND",
-      "options": {},
-      "depth": 0,
-      "stack": [
-        "C:doc.command.replace-text-runs"
-      ],
-      "params": {
-        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
-        "body": {
-          "dataStream": "=A1+",
-          "textRuns": [
-            {
-              "st": 0,
-              "ed": 1,
-              "ts": {
-                "fs": 11
-              }
-            },
-            {
-              "st": 1,
-              "ed": 3,
-              "ts": {
-                "cl": {
-                  "rgb": "#AC94FA"
-                },
-                "fs": 11
-              }
-            },
-            {
-              "st": 3,
-              "ed": 4,
-              "ts": {
-                "cl": {
-                  "rgb": "#000000"
-                },
-                "fs": 11
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "seq": 99,
-      "phase": "after",
-      "id": "doc.command.replace-text-runs",
-      "type": "COMMAND",
-      "options": {},
-      "depth": 0,
-      "stack": [
-        "C:doc.command.replace-text-runs"
-      ],
-      "params": {
-        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
-        "body": {
-          "dataStream": "=A1+",
-          "textRuns": [
-            {
-              "st": 0,
-              "ed": 1,
-              "ts": {
-                "fs": 11
-              }
-            },
-            {
-              "st": 1,
-              "ed": 3,
-              "ts": {
-                "cl": {
-                  "rgb": "#AC94FA"
-                },
-                "fs": 11
-              }
-            },
-            {
-              "st": 3,
-              "ed": 4,
-              "ts": {
-                "cl": {
-                  "rgb": "#000000"
-                },
-                "fs": 11
-              }
-            }
-          ]
-        }
       }
     },
     {
@@ -4193,12 +4173,124 @@
     {
       "seq": 136,
       "phase": "before",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 6,
+              "ts": {
+                "cl": {
+                  "rgb": "#0DA471"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 137,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 6,
+              "ts": {
+                "cl": {
+                  "rgb": "#0DA471"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 138,
+      "phase": "before",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
       "type": "OPERATION",
       "options": {},
       "depth": 0,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo"
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG"
       ],
       "params": {
         "eventType": 4,
@@ -4206,14 +4298,14 @@
       }
     },
     {
-      "seq": 137,
+      "seq": 139,
       "phase": "before",
       "id": "sheet.operation.set-cell-edit-visible",
       "type": "OPERATION",
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible"
       ],
       "params": {
@@ -4225,14 +4317,14 @@
       }
     },
     {
-      "seq": 138,
+      "seq": 140,
       "phase": "before",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections"
       ],
@@ -4251,14 +4343,14 @@
       }
     },
     {
-      "seq": 139,
+      "seq": 141,
       "phase": "before",
       "id": "sheet.command.set-range-values",
       "type": "COMMAND",
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values"
@@ -4278,11 +4370,11 @@
           "v": null,
           "p": null
         },
-        "redoUndoId": "AXP2KP"
+        "redoUndoId": "ywiCK-"
       }
     },
     {
-      "seq": 140,
+      "seq": 142,
       "phase": "before",
       "id": "sheet.mutation.set-range-values",
       "type": "MUTATION",
@@ -4292,7 +4384,7 @@
       },
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4316,14 +4408,14 @@
       }
     },
     {
-      "seq": 141,
+      "seq": 143,
       "phase": "before",
       "id": "doc.command-replace-snapshot",
       "type": "COMMAND",
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4336,14 +4428,14 @@
       }
     },
     {
-      "seq": 142,
+      "seq": 144,
       "phase": "before",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4357,14 +4449,14 @@
       }
     },
     {
-      "seq": 143,
+      "seq": 145,
       "phase": "after",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4378,14 +4470,14 @@
       }
     },
     {
-      "seq": 144,
+      "seq": 146,
       "phase": "after",
       "id": "doc.command-replace-snapshot",
       "type": "COMMAND",
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4398,14 +4490,14 @@
       }
     },
     {
-      "seq": 145,
+      "seq": 147,
       "phase": "before",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4418,7 +4510,7 @@
       }
     },
     {
-      "seq": 146,
+      "seq": 148,
       "phase": "after",
       "id": "sheet.mutation.set-range-values",
       "type": "MUTATION",
@@ -4428,7 +4520,7 @@
       },
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4453,7 +4545,7 @@
       }
     },
     {
-      "seq": 147,
+      "seq": 149,
       "phase": "before",
       "id": "formula.mutation.set-formula-data",
       "type": "MUTATION",
@@ -4462,7 +4554,7 @@
       },
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4486,7 +4578,7 @@
       }
     },
     {
-      "seq": 148,
+      "seq": 150,
       "phase": "before",
       "id": "formula.mutation.set-array-formula-data",
       "type": "MUTATION",
@@ -4496,7 +4588,7 @@
       },
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4512,14 +4604,14 @@
       }
     },
     {
-      "seq": 149,
+      "seq": 151,
       "phase": "before",
       "id": "sheet.mutation.set-range-values",
       "type": "MUTATION",
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4547,14 +4639,14 @@
       }
     },
     {
-      "seq": 150,
+      "seq": 152,
       "phase": "before",
       "id": "doc.command-replace-snapshot",
       "type": "COMMAND",
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4569,14 +4661,14 @@
       }
     },
     {
-      "seq": 151,
+      "seq": 153,
       "phase": "before",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
       "options": {},
       "depth": 9,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4608,7 +4700,7 @@
                   "paragraphs": [
                     {
                       "startIndex": 6,
-                      "paragraphId": "para__4jY8Em2rjqA",
+                      "paragraphId": "para_BGqi02eP3JEo",
                       "paragraphStyle": {
                         "horizontalAlign": 0
                       }
@@ -4616,7 +4708,7 @@
                   ],
                   "sectionBreaks": [
                     {
-                      "sectionId": "section_Mt2vyaOhPDz6",
+                      "sectionId": "section_YxHwpJnjHRNZ",
                       "startIndex": 7
                     }
                   ]
@@ -4634,14 +4726,14 @@
       }
     },
     {
-      "seq": 152,
+      "seq": 154,
       "phase": "after",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
       "options": {},
       "depth": 9,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4657,14 +4749,14 @@
       }
     },
     {
-      "seq": 153,
+      "seq": 155,
       "phase": "after",
       "id": "doc.command-replace-snapshot",
       "type": "COMMAND",
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4679,14 +4771,14 @@
       }
     },
     {
-      "seq": 154,
+      "seq": 156,
       "phase": "before",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4701,14 +4793,14 @@
       }
     },
     {
-      "seq": 155,
+      "seq": 157,
       "phase": "after",
       "id": "sheet.mutation.set-range-values",
       "type": "MUTATION",
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4737,14 +4829,14 @@
       }
     },
     {
-      "seq": 156,
+      "seq": 158,
       "phase": "after",
       "id": "sheet.command.set-range-values",
       "type": "COMMAND",
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4768,18 +4860,18 @@
           "v": null,
           "p": null
         },
-        "redoUndoId": "AXP2KP"
+        "redoUndoId": "ywiCK-"
       }
     },
     {
-      "seq": 157,
+      "seq": 159,
       "phase": "after",
       "id": "sheet.operation.set-cell-edit-visible",
       "type": "OPERATION",
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections",
@@ -4796,14 +4888,14 @@
       }
     },
     {
-      "seq": 158,
+      "seq": 160,
       "phase": "after",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections",
         "M:formula.mutation.set-formula-data",
@@ -4825,14 +4917,14 @@
       }
     },
     {
-      "seq": 159,
+      "seq": 161,
       "phase": "after",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:doc.operation.set-selections",
         "M:formula.mutation.set-formula-data",
         "M:formula.mutation.set-array-formula-data",
@@ -4843,7 +4935,7 @@
       }
     },
     {
-      "seq": 160,
+      "seq": 162,
       "phase": "after",
       "id": "formula.mutation.set-formula-data",
       "type": "MUTATION",
@@ -4852,7 +4944,7 @@
       },
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "M:formula.mutation.set-formula-data",
         "M:formula.mutation.set-array-formula-data",
         "O:doc.operation.set-selections"
@@ -4873,7 +4965,7 @@
       }
     },
     {
-      "seq": 161,
+      "seq": 163,
       "phase": "after",
       "id": "formula.mutation.set-array-formula-data",
       "type": "MUTATION",
@@ -4883,7 +4975,7 @@
       },
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "M:formula.mutation.set-array-formula-data",
         "O:doc.operation.set-selections"
       ],
@@ -4894,14 +4986,14 @@
       }
     },
     {
-      "seq": 162,
+      "seq": 164,
       "phase": "after",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "O:doc.operation.set-selections"
       ],
       "params": {
@@ -4909,14 +5001,14 @@
       }
     },
     {
-      "seq": 163,
+      "seq": 165,
       "phase": "before",
       "id": "sheet.command.move-selection-enter-tab",
       "type": "COMMAND",
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab"
       ],
       "params": {
@@ -4925,14 +5017,14 @@
       }
     },
     {
-      "seq": 164,
+      "seq": 166,
       "phase": "before",
       "id": "sheet.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections"
       ],
@@ -4965,14 +5057,14 @@
       }
     },
     {
-      "seq": 165,
+      "seq": 167,
       "phase": "before",
       "id": "sheet.operation.set-activate-cell-edit",
       "type": "OPERATION",
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit"
@@ -4995,14 +5087,14 @@
       }
     },
     {
-      "seq": 166,
+      "seq": 168,
       "phase": "before",
       "id": "doc.command-replace-snapshot",
       "type": "COMMAND",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5013,14 +5105,14 @@
       }
     },
     {
-      "seq": 167,
+      "seq": 169,
       "phase": "before",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5032,14 +5124,14 @@
       }
     },
     {
-      "seq": 168,
+      "seq": 170,
       "phase": "after",
       "id": "doc.mutation.rich-text-editing",
       "type": "MUTATION",
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5051,14 +5143,14 @@
       }
     },
     {
-      "seq": 169,
+      "seq": 171,
       "phase": "after",
       "id": "doc.command-replace-snapshot",
       "type": "COMMAND",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5069,14 +5161,14 @@
       }
     },
     {
-      "seq": 170,
+      "seq": 172,
       "phase": "before",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5087,14 +5179,14 @@
       }
     },
     {
-      "seq": 171,
+      "seq": 173,
       "phase": "before",
       "id": "sheet.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5106,14 +5198,14 @@
       }
     },
     {
-      "seq": 172,
+      "seq": 174,
       "phase": "after",
       "id": "sheet.operation.set-selections",
       "type": "OPERATION",
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5125,14 +5217,14 @@
       }
     },
     {
-      "seq": 173,
+      "seq": 175,
       "phase": "after",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
       "type": "OPERATION",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-runo",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5144,7 +5236,7 @@
       }
     },
     {
-      "seq": 174,
+      "seq": 176,
       "phase": "after",
       "id": "doc.operation.set-selections",
       "type": "OPERATION",
@@ -5161,7 +5253,7 @@
       }
     },
     {
-      "seq": 175,
+      "seq": 177,
       "phase": "after",
       "id": "sheet.operation.set-activate-cell-edit",
       "type": "OPERATION",
@@ -5190,7 +5282,7 @@
       }
     },
     {
-      "seq": 176,
+      "seq": 178,
       "phase": "after",
       "id": "sheet.operation.set-selections",
       "type": "OPERATION",
@@ -5229,7 +5321,7 @@
       }
     },
     {
-      "seq": 177,
+      "seq": 179,
       "phase": "after",
       "id": "sheet.command.move-selection-enter-tab",
       "type": "COMMAND",
@@ -5244,7 +5336,7 @@
       }
     },
     {
-      "seq": 178,
+      "seq": 180,
       "phase": "before",
       "id": "formula.mutation.set-formula-calculation-start",
       "type": "MUTATION",
@@ -5293,7 +5385,7 @@
       }
     },
     {
-      "seq": 179,
+      "seq": 181,
       "phase": "after",
       "id": "formula.mutation.set-formula-calculation-start",
       "type": "MUTATION",

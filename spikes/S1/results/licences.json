@@ -6,11 +6,11 @@
     "BSD-3-Clause",
     "Apache-2.0"
   ],
-  "packageCount": 142,
+  "packageCount": 143,
   "proPackages": [],
   "countsByLicence": {
     "MIT": 100,
-    "Apache-2.0": 22,
+    "Apache-2.0": 23,
     "BSD-3-Clause": 10,
     "ISC": 9,
     "0BSD": 1
@@ -794,6 +794,15 @@
     },
     {
       "name": "@univerjs/sheets-formula-ui",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/sheets-numfmt",
       "version": "1.5.2",
       "licence": "Apache-2.0",
       "source": "package-lock.json",

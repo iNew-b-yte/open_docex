@@ -1540,13 +1540,13 @@
     {
       "seq": 61,
       "phase": "before",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
       "type": "OPERATION",
       "options": {},
       "depth": 1,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX"
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd"
       ],
       "params": {
         "eventType": 4,
@@ -1562,7 +1562,7 @@
       "depth": 2,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible"
       ],
       "params": {
@@ -1582,7 +1582,7 @@
       "depth": 3,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections"
       ],
@@ -1609,7 +1609,7 @@
       "depth": 4,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values"
@@ -1634,7 +1634,7 @@
             }
           }
         },
-        "redoUndoId": "F9weGV"
+        "redoUndoId": "Pdgk-4"
       }
     },
     {
@@ -1646,7 +1646,7 @@
       "depth": 5,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1684,7 +1684,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1704,7 +1704,7 @@
       "depth": 7,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1725,7 +1725,7 @@
       "depth": 7,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1746,7 +1746,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1766,7 +1766,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1786,7 +1786,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1825,7 +1825,7 @@
       "depth": 5,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -1851,7 +1851,7 @@
             }
           }
         },
-        "redoUndoId": "F9weGV"
+        "redoUndoId": "Pdgk-4"
       }
     },
     {
@@ -1863,7 +1863,7 @@
       "depth": 4,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections"
@@ -1885,7 +1885,7 @@
       "depth": 3,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections"
       ],
@@ -1912,7 +1912,7 @@
       "depth": 2,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "O:doc.operation.set-selections"
       ],
       "params": {
@@ -1928,7 +1928,7 @@
       "depth": 2,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab"
       ],
       "params": {
@@ -1945,7 +1945,7 @@
       "depth": 3,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections"
       ],
@@ -1986,7 +1986,7 @@
       "depth": 4,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit"
@@ -2017,7 +2017,7 @@
       "depth": 5,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2036,7 +2036,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2056,7 +2056,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2076,7 +2076,7 @@
       "depth": 5,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2095,7 +2095,7 @@
       "depth": 5,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2114,7 +2114,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2134,7 +2134,7 @@
       "depth": 6,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2148,13 +2148,13 @@
     {
       "seq": 86,
       "phase": "after",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
       "type": "OPERATION",
       "options": {},
       "depth": 5,
       "stack": [
         "C:doc.command.set-inline-format-bold",
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-3ZrX",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-7LBd",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -2434,7 +2434,7 @@
       "12": {
         "1": {
           "v": "abc",
-          "s": "tcMw71",
+          "s": "1Qs65r",
           "t": 1
         }
       }
