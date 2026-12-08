@@ -66,6 +66,11 @@
       "@open-docex/source": "./src/text/index.ts",
       "types": "./dist/text/index.d.ts",
       "import": "./dist/text/index.js"
+    },
+    "./sheet": {
+      "@open-docex/source": "./src/sheet/index.ts",
+      "types": "./dist/sheet/index.d.ts",
+      "import": "./dist/sheet/index.js"
     }
   },
   "files": [
