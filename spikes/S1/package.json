@@ -1,0 +1,30 @@
+{
+  "name": "open-docex-spike-s1",
+  "private": true,
+  "type": "module",
+  "description": "Spike S1: Univer prototype (throwaway, not shipped)",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "probe": "node build.mjs && playwright test --config playwright.config.mjs"
+  },
+  "dependencies": {
+    "@univerjs/core": "1.5.2",
+    "@univerjs/design": "1.5.2",
+    "@univerjs/docs": "1.5.2",
+    "@univerjs/docs-ui": "1.5.2",
+    "@univerjs/engine-formula": "1.5.2",
+    "@univerjs/engine-render": "1.5.2",
+    "@univerjs/sheets": "1.5.2",
+    "@univerjs/sheets-formula": "1.5.2",
+    "@univerjs/sheets-formula-ui": "1.5.2",
+    "@univerjs/sheets-ui": "1.5.2",
+    "@univerjs/ui": "1.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
