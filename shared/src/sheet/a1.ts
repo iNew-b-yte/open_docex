@@ -177,25 +177,29 @@ function parseRowPart(f: string, i: number): (RowPart & { end: number }) | null 
   return row < 0 ? null : { abs, row, end: j };
 }
 
+function cellOf(p: CellPart): CellPart {
+  return { colAbs: p.colAbs, col: p.col, rowAbs: p.rowAbs, row: p.row };
+}
+
 function parseBody(f: string, i: number): { body: RefBody; end: number } | null {
   if (f.startsWith('#REF!', i)) return { body: { kind: 'error' }, end: i + 5 };
   const a = parseCellPart(f, i);
   if (a !== null) {
     if (f.charAt(a.end) === ':') {
       const b = parseCellPart(f, a.end + 1);
-      if (b !== null) return { body: { kind: 'cell', a, b }, end: b.end };
+      if (b !== null) return { body: { kind: 'cell', a: cellOf(a), b: cellOf(b) }, end: b.end };
     }
-    return { body: { kind: 'cell', a, b: null }, end: a.end };
+    return { body: { kind: 'cell', a: cellOf(a), b: null }, end: a.end };
   }
   const ca = parseColPart(f, i);
   if (ca !== null && f.charAt(ca.end) === ':') {
     const cb = parseColPart(f, ca.end + 1);
-    if (cb !== null) return { body: { kind: 'cols', a: ca, b: cb }, end: cb.end };
+    if (cb !== null) return { body: { kind: 'cols', a: { abs: ca.abs, col: ca.col }, b: { abs: cb.abs, col: cb.col } }, end: cb.end };
   }
   const ra = parseRowPart(f, i);
   if (ra !== null && f.charAt(ra.end) === ':') {
     const rb = parseRowPart(f, ra.end + 1);
-    if (rb !== null) return { body: { kind: 'rows', a: ra, b: rb }, end: rb.end };
+    if (rb !== null) return { body: { kind: 'rows', a: { abs: ra.abs, row: ra.row }, b: { abs: rb.abs, row: rb.row } }, end: rb.end };
   }
   return null;
 }
