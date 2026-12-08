@@ -1,0 +1,42 @@
+{
+  "probe": "10-react",
+  "univer": "1.5.2",
+  "checks": {
+    "react_19.3.1": {
+      "reactVersion": "19.3.1",
+      "typed": "react",
+      "dispose": {
+        "elementsBefore": 521,
+        "elementsAfter": 0,
+        "hostConnected": true
+      },
+      "left": {
+        "workbenches": 0,
+        "canvases": 0,
+        "bodyChildren": [
+          "DIV#host",
+          "SCRIPT#"
+        ]
+      },
+      "consoleErrors": []
+    },
+    "react_18.3.1": {
+      "reactVersion": "18.3.1",
+      "typed": "react",
+      "dispose": {
+        "elementsBefore": 521,
+        "elementsAfter": 0,
+        "hostConnected": true
+      },
+      "left": {
+        "workbenches": 0,
+        "canvases": 0,
+        "bodyChildren": [
+          "DIV#host",
+          "SCRIPT#"
+        ]
+      },
+      "consoleErrors": []
+    }
+  }
+}

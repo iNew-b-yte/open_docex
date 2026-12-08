@@ -14,8 +14,10 @@ import {
   LocaleType,
   LogLevel,
   Univer,
+  ThemeService,
   UniverInstanceType,
   mergeLocales,
+  mergeWorksheetSnapshotWithDefault,
 } from '@univerjs/core';
 import { FUniver } from '@univerjs/core/facade';
 import DesignEnUS from '@univerjs/design/locale/en-US';
@@ -25,6 +27,7 @@ import DocsUIEnUS from '@univerjs/docs-ui/locale/en-US';
 import { UniverFormulaEnginePlugin } from '@univerjs/engine-formula';
 import { IRenderManagerService, UniverRenderEnginePlugin } from '@univerjs/engine-render';
 import { SheetsSelectionsService, UniverSheetsPlugin } from '@univerjs/sheets';
+import { UniverSheetsNumfmtPlugin } from '@univerjs/sheets-numfmt';
 import '@univerjs/sheets/facade';
 import SheetsEnUS from '@univerjs/sheets/locale/en-US';
 import { CalculationMode, UniverSheetsFormulaPlugin } from '@univerjs/sheets-formula';
@@ -36,6 +39,7 @@ import SheetsUIEnUS from '@univerjs/sheets-ui/locale/en-US';
 import { IMenuManagerService, UniverUIPlugin } from '@univerjs/ui';
 import UIEnUS from '@univerjs/ui/locale/en-US';
 
+import React from 'react';
 import { installBlocking } from './blocked.js';
 import { makeWorkbook } from './fixture-data.js';
 import * as mapping from './mapping.js';
@@ -82,6 +86,8 @@ function boot(opts = {}) {
   univer.registerPlugin(UniverDocsUIPlugin);
   univer.registerPlugin(UniverSheetsPlugin, { notExecuteFormula });
   univer.registerPlugin(UniverSheetsUIPlugin, { menu });
+  // `numfmt: true` adds the data/render side of number formats (no UI). LLD §12.1 names neither choice.
+  if (opts.numfmt) univer.registerPlugin(UniverSheetsNumfmtPlugin);
   if (withFormulaUi) {
     // sheets-formula's own notExecuteFormula means "the engine runs in a worker" (it then needs IRPCChannelService),
     // so it is NOT passed here. The engine plugin above keeps notExecuteFormula: true.
@@ -309,7 +315,10 @@ function setBlocking(opts) {
 const blockingLog = () => (blocking ? blocking.cancelled.slice() : []);
 
 window.S1 = {
+  reactVersion: React.version,
   mapping,
+  ThemeService,
+  mergeWorksheetSnapshotWithDefault,
   state,
   setBlocking,
   blockingLog,

@@ -261,7 +261,7 @@ const ACTIONS = [
         void window.S1.state.api.executeCommand('sheet.command.add-worksheet-merge-all');
       });
       await page.waitForTimeout(500);
-      await page.getByRole('button', { name: /^(ok|confirm|yes)$/i }).first().click({ timeout: 4000 });
+      await page.getByRole('button', { name: /continue merging/i }).first().click({ timeout: 4000 });
     },
   },
   {

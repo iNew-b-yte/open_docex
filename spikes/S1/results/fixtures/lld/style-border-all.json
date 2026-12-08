@@ -4,8 +4,10 @@
   "variant": "lld",
   "driver": "command",
   "univer": "1.5.2",
-  "error": "Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'indexOf')\n    at getBorderContext (http://127.0.0.1:4317/dist/bundle.js:250080:25)\n    at handler (http://127.0.0.1:4317/dist/bundle.js:250250:29)\n    at Injector2.invoke (http://127.0.0.1:4317/dist/bundle.js:23545:14)\n    at CommandService2._syncExecute (http://127.0.0.1:4317/dist/bundle.js:27667:33)\n    at CommandServ",
-  "mutationIds": [],
+  "error": null,
+  "mutationIds": [
+    "sheet.mutation.set-range-values"
+  ],
   "sheetBefore": {
     "id": "sh1",
     "name": "Sheet1",
@@ -116,7 +118,11 @@
         "C:sheet.command.set-border-basic"
       ],
       "params": {
-        "value": "all"
+        "value": {
+          "type": "all",
+          "style": 1,
+          "color": "#000000"
+        }
       }
     },
     {
@@ -131,6 +137,385 @@
         "C:sheet.command.set-border"
       ],
       "params": {}
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.set-border-basic",
+        "C:sheet.command.set-border",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "0": {
+            "0": {
+              "s": {
+                "bd": {
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "1": {
+              "s": {
+                "bd": {
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "2": {
+              "s": {
+                "bd": {
+                  "l": null
+                }
+              }
+            }
+          },
+          "1": {
+            "0": {
+              "s": {
+                "bd": {
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "1": {
+              "s": {
+                "bd": {
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "2": {
+              "s": {
+                "bd": {
+                  "l": null
+                }
+              }
+            }
+          },
+          "2": {
+            "0": {
+              "s": {
+                "bd": {
+                  "t": null
+                }
+              }
+            },
+            "1": {
+              "s": {
+                "bd": {
+                  "t": null
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.set-border"
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.set-border-basic",
+        "C:sheet.command.set-border",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "0": {
+            "0": {
+              "s": {
+                "bd": {
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "1": {
+              "s": {
+                "bd": {
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "2": {
+              "s": {
+                "bd": {
+                  "l": null
+                }
+              }
+            }
+          },
+          "1": {
+            "0": {
+              "s": {
+                "bd": {
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "1": {
+              "s": {
+                "bd": {
+                  "l": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "t": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "b": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  },
+                  "r": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#000000"
+                    }
+                  }
+                }
+              }
+            },
+            "2": {
+              "s": {
+                "bd": {
+                  "l": null
+                }
+              }
+            }
+          },
+          "2": {
+            "0": {
+              "s": {
+                "bd": {
+                  "t": null
+                }
+              }
+            },
+            "1": {
+              "s": {
+                "bd": {
+                  "t": null
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.set-border"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "after",
+      "id": "sheet.command.set-border",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.set-border-basic",
+        "C:sheet.command.set-border"
+      ],
+      "params": {}
+    },
+    {
+      "seq": 5,
+      "phase": "after",
+      "id": "sheet.command.set-border-basic",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.set-border-basic"
+      ],
+      "params": {
+        "value": {
+          "type": "all",
+          "style": 1,
+          "color": "#000000"
+        }
+      }
     }
   ],
   "sheetAfter": {
@@ -142,11 +527,13 @@
       "0": {
         "0": {
           "v": 1,
-          "t": 2
+          "t": 2,
+          "s": "BC3Byh"
         },
         "1": {
           "v": 2,
-          "t": 2
+          "t": 2,
+          "s": "BC3Byh"
         },
         "2": {
           "v": 3,
@@ -162,12 +549,13 @@
         "0": {
           "v": 99,
           "t": 2,
-          "f": "=SUM(A1:B1)"
+          "f": "=SUM(A1:B1)",
+          "s": "BC3Byh"
         },
         "1": {
           "v": "styled",
           "t": 1,
-          "s": "st1"
+          "s": "JUGZjQ"
         }
       },
       "2": {

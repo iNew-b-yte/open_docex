@@ -83,6 +83,7 @@ test('local command moves the selection (followSelectionOperation), remote mutat
     operations: [...new Set(local.events.filter((e) => e.type === 'OPERATION').map((e) => e.id))],
     note: 'insert-row-before at row 5 with C5 selected: the command itself appends a set-selections operation (followSelectionOperation)',
   };
+  result.checks.selectionServiceApi = (await selections(page)).api;
   expect(localSel.selections.length).toBeGreaterThan(0);
 });
 
@@ -121,7 +122,7 @@ test('cell editor: the operation that closes it, with and without committing; re
         containerRect: el ? el.getBoundingClientRect().toJSON() : null,
       };
     });
-  const cell = (r, c) => page.evaluate(([r, c]) => JSON.parse(JSON.stringify(window.S1.state.api.getActiveWorkbook().getWorkbook().getSheetBySheetId('sh1').getCellRaw(r, c))), [r, c]);
+  const cell = (r, c) => page.evaluate(([r, c]) => JSON.parse(JSON.stringify(window.S1.state.api.getActiveWorkbook().getWorkbook().getSheetBySheetId('sh1').getCellRaw(r, c) ?? null)), [r, c]);
 
   // 1. Escape in the UI: which operation, and the cell is not changed.
   await clickCell(page, 12, 1);
@@ -155,7 +156,37 @@ test('cell editor: the operation that closes it, with and without committing; re
   await remote(page, 'sheet.mutation.remove-rows', { ...U, range: { startRow: 13, endRow: 13, startColumn: 0, endColumn: 11 } });
   await page.keyboard.press('Enter');
   await page.waitForTimeout(400);
-  out.commitAfterRemoteDelete = { r13c1: await cell(13, 1), r14c1: await cell(14, 1), note: 'the editor was opened on row index 14; a remote delete of row 13 moved that cell to index 13' };
+  out.commitAfterRemoteDelete = { r13c1: await cell(13, 1), r14c1: await cell(14, 1), note: 'the editor was opened on row index 14; a remote delete of row 13 moved that cell to index 13, and the text landed there: the editor follows the shift' };
+
+  // 4. The edited row itself is deleted remotely and the user presses Enter without the bridge closing the editor.
+  await clickCell(page, 16, 1);
+  await page.keyboard.type('orphan', { delay: 25 });
+  const orphan = await record(page, async () => {
+    await remote(page, 'sheet.mutation.remove-rows', { ...U, range: { startRow: 16, endRow: 16, startColumn: 0, endColumn: 11 } });
+    await page.keyboard.press('Enter');
+  });
+  out.deleteEditedRowThenEnter = {
+    r15c1: await cell(15, 1),
+    r16c1: await cell(16, 1),
+    r17c1: await cell(17, 1),
+    setRangeValuesRanges: orphan.events.filter((e) => e.phase === 'before' && e.id === 'sheet.command.set-range-values').map((e) => e.params?.range ?? null),
+  };
+
+  // 5. A remote setCells on the cell being edited leaves the editor open; the later commit wins.
+  await clickCell(page, 20, 1);
+  await page.keyboard.type('mine', { delay: 25 });
+  await remote(page, 'sheet.mutation.set-range-values', { ...U, cellValue: { 20: { 1: { v: 'theirs', t: 1 } } } });
+  out.remoteSetCellsWhileEditing = {
+    cellRightAfterRemote: await cell(20, 1),
+    editorTextStillThere: await page.evaluate(() => {
+      const S = window.S1;
+      const ed = S.state.injector.get(S.IEditorService).getEditor('__INTERNAL_EDITOR__DOCS_NORMAL');
+      return (ed.getDocumentData().body?.dataStream ?? '').replace(/\r\n$/, '');
+    }),
+  };
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  out.remoteSetCellsWhileEditing.cellAfterCommit = await cell(20, 1);
 
   result.checks.cellEditorClose = out;
   expect(out.cellAfterEsc).toBeNull();

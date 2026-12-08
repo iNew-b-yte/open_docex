@@ -1,0 +1,203 @@
+{
+  "action": "undo-command",
+  "description": "After a bold edit, run univer.command.undo",
+  "mode": "blocked",
+  "variant": "lld",
+  "driver": "command",
+  "univer": "1.5.2",
+  "error": null,
+  "blocking": {
+    "cancelCommands": true,
+    "backstop": "scoped",
+    "undoRedo": true
+  },
+  "cancelledByPrototype": [
+    {
+      "layer": "facade-before-undo",
+      "id": "univer.command.undo"
+    }
+  ],
+  "beforeWithoutAfter": [],
+  "sheetMutationsExecuted": [],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2,
+          "s": "cg4vsu"
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    "Sheet1",
+    "Sheet2",
+    "Sheet3"
+  ],
+  "events": [],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2,
+          "s": "cg4vsu"
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    "Sheet1",
+    "Sheet2",
+    "Sheet3"
+  ]
+}

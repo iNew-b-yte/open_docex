@@ -2,7 +2,7 @@
 // beforeCommandExecuted listener throwing CanceledError, undo and redo (PO-18), the cell editor's own mutations, and rich
 // text in a cell.
 import { expect, test } from '@playwright/test';
-import { clickCell, openUniver, probeResults, record } from './helpers.mjs';
+import { cellXY, clickCell, openUniver, probeResults, record } from './helpers.mjs';
 
 const result = probeResults('06-blocking', { univer: '1.5.2' });
 const U = { unitId: 'wb-s1', subUnitId: 'sh1' };
@@ -10,7 +10,7 @@ const select = (page, a1) =>
   page.evaluate((a1) => window.S1.state.api.getActiveWorkbook().getActiveSheet().getRange(a1).activate(), a1);
 const exec = (page, id, params) => page.evaluate(([id, params]) => window.S1.state.api.executeCommand(id, params), [id, params]);
 const cellRaw = (page, r, c, sheet = 'sh1') =>
-  page.evaluate(([r, c, sheet]) => JSON.parse(JSON.stringify(window.S1.state.api.getActiveWorkbook().getWorkbook().getSheetBySheetId(sheet).getCellRaw(r, c))), [r, c, sheet]);
+  page.evaluate(([r, c, sheet]) => JSON.parse(JSON.stringify(window.S1.state.api.getActiveWorkbook().getWorkbook().getSheetBySheetId(sheet).getCellRaw(r, c) ?? null)), [r, c, sheet]);
 const blockingLog = (page) => page.evaluate(() => window.S1.blockingLog());
 const setBlocking = (page, o) => page.evaluate((o) => window.S1.setBlocking(o), o);
 const eventIds = (events, phase = 'before') => events.filter((e) => e.phase === phase && e.type !== 'OPERATION' && !e.id.startsWith('doc.')).map((e) => ({ id: e.id, type: e.type, options: e.options }));
@@ -87,30 +87,26 @@ test('hiddenMenus(): the candidate ids exist in the menu schema, and { hidden: t
   /** Texts of the menu items that a right click opens, and of the View tab. */
   const scan = async (hiddenMenu) => {
     await openUniver(page, { variant: 'lld', menu: hiddenMenu });
-    const items = async () =>
-      page.evaluate(() => [...document.querySelectorAll('[role="menuitem"], [role="menu"] *')].map((e) => e.textContent?.trim()).filter(Boolean));
-    const unique = (list) => [...new Set(list)].filter((t) => t.length < 40);
+    // Univer renders each context menu as a `section.univer-popup`; older popups stay in the DOM, so the last one is read.
+    const lastPopup = async (mustContain) =>
+      page.evaluate((mustContain) => {
+        const all = [...document.querySelectorAll('section.univer-popup')];
+        const sections = mustContain ? all.filter((s) => s.innerText.includes(mustContain)) : all;
+        const last = sections[sections.length - 1];
+        return last ? last.innerText.split(String.fromCharCode(10)).map((s) => s.trim()).filter((s) => s.length > 1 && s !== '+' && s !== '-') : [];
+      }, mustContain);
     const out = {};
-    // sheet tab context menu
-    await page.mouse.click(122, 882, { button: 'right' });
-    await page.waitForTimeout(500);
-    out.tabMenu = unique(await items());
-    await page.keyboard.press('Escape');
-    // row header context menu
-    await page.mouse.click(23, 136, { button: 'right' });
-    await page.waitForTimeout(500);
-    out.rowHeaderMenu = unique(await items());
-    await page.keyboard.press('Escape');
-    // column header context menu
-    await page.mouse.click(86, 114, { button: 'right' });
-    await page.waitForTimeout(500);
-    out.colHeaderMenu = unique(await items());
-    await page.keyboard.press('Escape');
+    for (const [name, x, y, must] of [['tabMenu', 122, 882, 'Rename'], ['rowHeaderMenu', 23, 136, 'Row Height'], ['colHeaderMenu', 86, 114, 'Column Width'], ['cellMenu', 300, 250, 'Paste Special']]) {
+      await page.mouse.click(x, y, { button: 'right' });
+      await page.waitForTimeout(500);
+      out[name] = await lastPopup(must);
+      await page.keyboard.press('Escape');
+      await page.mouse.click(700, 500);
+    }
     // View ribbon tab
     await page.mouse.click(677, 18);
     await page.waitForTimeout(500);
     out.viewTabButtons = await page.evaluate(() => [...document.querySelectorAll('[data-u-comp="ribbon-toolbar"] button, [data-u-comp="ribbon-toolbar"] [aria-label]')].map((e) => e.getAttribute('aria-label') ?? e.textContent?.trim()).filter(Boolean));
-    out.startTabUndoRedoPresent = null;
     await page.mouse.click(627, 18);
     await page.waitForTimeout(400);
     out.startTabButtons = await page.evaluate(() => [...document.querySelectorAll('[data-u-comp="ribbon-toolbar"] button, [data-u-comp="ribbon-toolbar"] [aria-label]')].map((e) => e.getAttribute('aria-label') ?? e.textContent?.trim()).filter(Boolean));
@@ -125,6 +121,7 @@ test('hiddenMenus(): the candidate ids exist in the menu schema, and { hidden: t
     tabMenu: without.tabMenu.filter((t) => !withHidden.tabMenu.includes(t)),
     rowHeaderMenu: without.rowHeaderMenu.filter((t) => !withHidden.rowHeaderMenu.includes(t)),
     colHeaderMenu: without.colHeaderMenu.filter((t) => !withHidden.colHeaderMenu.includes(t)),
+    cellMenu: without.cellMenu.filter((t) => !withHidden.cellMenu.includes(t)),
     viewTabButtons: without.viewTabButtons.filter((t) => !withHidden.viewTabButtons.includes(t)),
     startTabButtons: without.startTabButtons.filter((t) => !withHidden.startTabButtons.includes(t)),
   };
@@ -184,7 +181,7 @@ test('a beforeCommandExecuted listener throwing CanceledError cancels a mutation
   out.wholeColumnBoldBlocked = { events: eventIds(colFormatBlocked.events, 'after'), log: await blockingLog(page) };
   result.checks.mutationCancel = out;
   expect(out.directMutationResult).toBe(false);
-  expect(out.directMutationTabColor ?? null).toBeNull();
+  expect(out.directMutationTabColor ?? '').toBe('');
 });
 
 test('LLD §12.6.3 backstop as written (every non-collab MUTATION outside the allowlist) cancels the cell editor itself', async ({ page }) => {
@@ -288,9 +285,9 @@ test('undo/redo through the service layer only, and Ctrl+Z inside the open cell 
   expect(out.afterCtrlZ).toEqual(out.afterBold);
 });
 
-test('rich text in a cell: bold inside the editor produces p; blocking the doc inline-format commands keeps the cell plain', async ({ page }) => {
+test('rich text in a cell: bold inside the editor produces p for a partial selection; blocking the doc inline-format commands keeps the cell plain', async ({ page }) => {
   const out = {};
-  const typeBold = async (blockDocCommands) => {
+  const typeBold = async (blockDocCommands, partial) => {
     await openUniver(page, { variant: 'formula-ui' });
     if (blockDocCommands) {
       await page.evaluate(() => {
@@ -300,21 +297,36 @@ test('rich text in a cell: bold inside the editor produces p; blocking the doc i
         });
       });
     }
-    await clickCell(page, 12, 1);
+    // Double click opens the editor in edit mode, where Home and the arrow keys move inside the text.
+    if (partial) await page.mouse.dblclick(cellXY(12, 1).x, cellXY(12, 1).y);
+    else await clickCell(page, 12, 1);
     await page.keyboard.type('abc', { delay: 25 });
-    await page.keyboard.press('Control+a');
+    if (partial) {
+      await page.keyboard.press('Home');
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('Shift+ArrowRight');
+    } else {
+      await page.keyboard.press('Control+a');
+    }
     const keyRun = await record(page, () => page.keyboard.press('Control+b'));
     await page.keyboard.press('Enter');
     await page.waitForTimeout(500);
     const raw = await cellRaw(page, 12, 1);
-    const res = { commandsOnCtrlB: keyRun.events.filter((e) => e.phase === 'before' && e.type !== 'OPERATION').map((e) => e.id), cellRaw: raw };
+    const style = await page.evaluate(() => {
+      const wb = window.S1.state.api.getActiveWorkbook().getWorkbook();
+      const raw = wb.getSheetBySheetId('sh1').getCellRaw(12, 1);
+      return raw ? JSON.parse(JSON.stringify(wb.getStyles().getStyleByCell(raw) ?? null)) : null;
+    });
+    const res = { commandsOnCtrlB: keyRun.events.filter((e) => e.phase === 'before' && e.type !== 'OPERATION').map((e) => e.id), cellRaw: raw, cellStyle: style };
     await page.evaluate(() => window.S1.teardown());
     return res;
   };
-  out.unblocked = await typeBold(false);
-  out.docCommandsCancelled = await typeBold(true);
+  out.wholeTextUnblocked = await typeBold(false, false);
+  out.partialTextUnblocked = await typeBold(false, true);
+  out.partialTextDocCommandsCancelled = await typeBold(true, true);
   result.checks.richTextInCell = out;
-  expect(out.unblocked.cellRaw.v ?? out.unblocked.cellRaw.p).toBeTruthy();
+  expect(out.partialTextUnblocked.cellRaw.p).toBeTruthy();
+  expect(out.partialTextDocCommandsCancelled.cellRaw.p ?? null).toBeNull();
 });
 
 test('read-only backstop: every non-collab mutation is cancelled while read-only, fromCollab still applies', async ({ page }) => {

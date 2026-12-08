@@ -26,52 +26,70 @@ const boldA1 = async (page) => {
 const ACTIONS = [
   {
     name: 'hide-row',
-    description: 'Select row 3, hide it (menu command)',
+    description: 'Click the header of row 3, hide it (menu command hide-row-confirm)',
     variant: 'lld',
-    driver: 'command',
-    setup: (page) => select(page, 'A3:L3'),
+    driver: 'mixed',
+    setup: async (page) => {
+      await page.mouse.click(23, 184);
+    },
     run: (page) => fire(page, 'sheet.command.hide-row-confirm'),
   },
   {
     name: 'hide-column',
-    description: 'Select column C, hide it (menu command)',
+    description: 'Click the header of column C, hide it (menu command hide-col-confirm)',
     variant: 'lld',
-    driver: 'command',
-    setup: (page) => select(page, 'C1:C30'),
+    driver: 'mixed',
+    setup: async (page) => {
+      await page.mouse.click(246, 114);
+    },
     run: (page) => fire(page, 'sheet.command.hide-col-confirm'),
   },
   {
     name: 'unhide-rows',
-    description: 'Rows 3-4 hidden by a remote op, select rows 2-5, show them again (menu command)',
+    description: 'Rows 3-4 hidden by a mutation, select rows 2-5 by their headers, show them again (menu command)',
     variant: 'lld',
-    driver: 'command',
+    driver: 'mixed',
     setup: async (page) => {
       await mutate(page, 'sheet.mutation.set-row-hidden', { ...U, ranges: [{ startRow: 2, endRow: 3, startColumn: 0, endColumn: 11 }] });
-      await select(page, 'A2:L5');
+      await page.waitForTimeout(200);
+      await page.mouse.click(23, 160);
+      await page.keyboard.down('Shift');
+      await page.mouse.click(23, 208);
+      await page.keyboard.up('Shift');
     },
     run: (page) => fire(page, 'sheet.command.set-selected-rows-visible'),
   },
   {
     name: 'move-rows',
-    description: 'Drag row 2 below row 5 (sheet.command.move-rows)',
+    description: 'Select row 2 by its header, then drag the selected header down to between rows 5 and 6',
     variant: 'lld',
-    driver: 'command',
-    run: (page) =>
-      fire(page, 'sheet.command.move-rows', {
-        fromRange: { startRow: 1, endRow: 1, startColumn: 0, endColumn: 11, rangeType: 1 },
-        toRange: { startRow: 5, endRow: 5, startColumn: 0, endColumn: 11, rangeType: 1 },
-      }),
+    driver: 'ui',
+    setup: async (page) => {
+      await page.mouse.click(23, 160);
+    },
+    run: async (page) => {
+      await page.mouse.move(23, 160);
+      await page.mouse.down();
+      await page.mouse.move(23, 190, { steps: 6 });
+      await page.mouse.move(23, 255, { steps: 8 });
+      await page.mouse.up();
+    },
   },
   {
     name: 'move-columns',
-    description: 'Drag column B after column E (sheet.command.move-cols)',
+    description: 'Select column B by its header, then drag the selected header right to between columns E and F',
     variant: 'lld',
-    driver: 'command',
-    run: (page) =>
-      fire(page, 'sheet.command.move-cols', {
-        fromRange: { startRow: 0, endRow: 29, startColumn: 1, endColumn: 1, rangeType: 2 },
-        toRange: { startRow: 0, endRow: 29, startColumn: 5, endColumn: 5, rangeType: 2 },
-      }),
+    driver: 'ui',
+    setup: async (page) => {
+      await page.mouse.click(166, 114);
+    },
+    run: async (page) => {
+      await page.mouse.move(166, 114);
+      await page.mouse.down();
+      await page.mouse.move(200, 114, { steps: 6 });
+      await page.mouse.move(446, 114, { steps: 10 });
+      await page.mouse.up();
+    },
   },
   {
     name: 'tab-colour',
@@ -126,8 +144,8 @@ const ACTIONS = [
   },
   {
     name: 'undo-ctrl-z',
-    description: 'After a bold edit, click a cell and press Ctrl+Z',
-    variant: 'lld',
+    description: 'After a bold edit, click a cell and press Ctrl+Z (formula-ui set: shortcuts need the editor input)',
+    variant: 'formula-ui',
     driver: 'ui',
     setup: boldA1,
     run: async (page) => {
@@ -137,8 +155,8 @@ const ACTIONS = [
   },
   {
     name: 'redo-ctrl-y',
-    description: 'After a bold edit and an undo, press Ctrl+Y',
-    variant: 'lld',
+    description: 'After a bold edit and an undo, press Ctrl+Y (formula-ui set: shortcuts need the editor input)',
+    variant: 'formula-ui',
     driver: 'ui',
     setup: async (page) => {
       await boldA1(page);

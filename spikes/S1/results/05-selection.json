@@ -1,0 +1,546 @@
+{
+  "probe": "05-selection",
+  "univer": "1.5.2",
+  "checks": {
+    "remoteStructuralMutations": {
+      "insertRow-above-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "insertRow-at-selection-start": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "insertRow-inside-range": {
+        "selected": "B4:D7",
+        "before": [
+          {
+            "r0": 3,
+            "c0": 1,
+            "r1": 6,
+            "c1": 3,
+            "primary": {
+              "r": 3,
+              "c": 1
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 3,
+            "c0": 1,
+            "r1": 6,
+            "c1": 3,
+            "primary": {
+              "r": 3,
+              "c": 1
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "deleteRow-above-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "deleteRow-containing-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "deleteRow-last-selected-rows": {
+        "selected": "C29",
+        "before": [
+          {
+            "r0": 28,
+            "c0": 2,
+            "r1": 28,
+            "c1": 2,
+            "primary": {
+              "r": 28,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 28,
+            "c0": 2,
+            "r1": 28,
+            "c1": 2,
+            "primary": {
+              "r": 28,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "insertCol-left-of-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "deleteCol-left-of-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "deleteCol-containing-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "setCells-on-selected-cell": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      },
+      "addMerge-over-selection": {
+        "selected": "C5",
+        "before": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "r0": 4,
+            "c0": 2,
+            "r1": 4,
+            "c1": 2,
+            "primary": {
+              "r": 4,
+              "c": 2
+            }
+          }
+        ],
+        "moved": false,
+        "operationsDuringCall": []
+      }
+    },
+    "localInsertRowSelection": {
+      "selectionAfterLocalInsertAboveRow5": [
+        {
+          "r0": 4,
+          "c0": 0,
+          "r1": 4,
+          "c1": 11,
+          "primary": {
+            "r": 4,
+            "c": 0
+          }
+        }
+      ],
+      "operations": [
+        "sheet.operation.set-selections",
+        "sheet.operation.set-activate-cell-edit",
+        "sheet.operation.set-scroll"
+      ],
+      "note": "insert-row-before at row 5 with C5 selected: the command itself appends a set-selections operation (followSelectionOperation)"
+    },
+    "removeActiveSheet": {
+      "activeBefore": "sh1",
+      "activeAfter": "sh2",
+      "sheetsAfter": [
+        "sh2",
+        "sh3"
+      ],
+      "selectionAfter": [
+        {
+          "r0": 0,
+          "c0": 0,
+          "r1": 0,
+          "c1": 0,
+          "primary": {
+            "r": 0,
+            "c": 0
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "sheet.mutation.remove-sheet",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true
+          }
+        },
+        {
+          "id": "sheet.operation.set-worksheet-active",
+          "type": "OPERATION",
+          "options": {}
+        },
+        {
+          "id": "sheet.operation.set-selections",
+          "type": "OPERATION",
+          "options": {}
+        },
+        {
+          "id": "sheet.operation.set-activate-cell-edit",
+          "type": "OPERATION",
+          "options": {}
+        }
+      ],
+      "activeAfterRemovingOther": "sh2",
+      "removeOtherEvents": [
+        {
+          "id": "sheet.mutation.remove-sheet",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true
+          }
+        }
+      ]
+    },
+    "cellEditorClose": {
+      "openText": "draft",
+      "escOperations": [
+        {
+          "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-gxXq",
+          "params": {
+            "eventType": 4,
+            "keyCode": 27
+          }
+        },
+        {
+          "id": "sheet.operation.set-cell-edit-visible",
+          "params": {
+            "visible": false,
+            "eventType": 4,
+            "keycode": 27,
+            "isShift": false,
+            "unitId": "wb-s1"
+          }
+        },
+        {
+          "id": "sheet.operation.set-selections",
+          "params": {
+            "unitId": "wb-s1",
+            "subUnitId": "sh1",
+            "selections": [
+              {
+                "range": {
+                  "startRow": 12,
+                  "startColumn": 1,
+                  "endRow": 12,
+                  "endColumn": 1,
+                  "rangeType": 0,
+                  "unitId": "wb-s1",
+                  "sheetId": "sh1"
+                },
+                "primary": {
+                  "actualRow": 12,
+                  "actualColumn": 1,
+                  "isMerged": false,
+                  "isMergedMainCell": false,
+                  "startRow": 12,
+                  "startColumn": 1,
+                  "endRow": 12,
+                  "endColumn": 1
+                },
+                "style": {
+                  "strokeWidth": 1,
+                  "stroke": "#2C53F1",
+                  "fill": "rgba(44,83,241,0.07)",
+                  "widgets": {},
+                  "widgetSize": 6,
+                  "widgetStrokeWidth": 1,
+                  "widgetStroke": "#FFFFFF",
+                  "autofillSize": 6,
+                  "autofillStrokeWidth": 1,
+                  "autofillStroke": "#FFFFFF",
+                  "rowHeaderFill": "rgba(44,83,241,0.07)",
+                  "rowHeaderStroke": "#2C53F1",
+                  "rowHeaderStrokeWidth": 1,
+                  "columnHeaderFill": "rgba(44,83,241,0.07)",
+                  "columnHeaderStroke": "#2C53F1",
+                  "columnHeaderStrokeWidth": 1,
+                  "expandCornerSize": 40
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "cellAfterEsc": null,
+      "closeAfterRemote": [
+        {
+          "id": "sheet.mutation.remove-rows",
+          "type": "MUTATION",
+          "options": {
+            "fromCollab": true
+          }
+        },
+        {
+          "id": "sheet.operation.set-cell-edit-visible",
+          "type": "OPERATION",
+          "options": {}
+        },
+        {
+          "id": "sheet.operation.set-selections",
+          "type": "OPERATION",
+          "options": {}
+        },
+        {
+          "id": "formula.mutation.set-formula-calculation-start",
+          "type": "MUTATION",
+          "options": {
+            "onlyLocal": true
+          }
+        }
+      ],
+      "cellsAfterProgrammaticClose": {
+        "r12c1": null,
+        "r13c1": null
+      },
+      "committedMutationsAfterClose": 0,
+      "commitAfterRemoteDelete": {
+        "r13c1": {
+          "v": "late",
+          "s": "5G0Un-",
+          "t": 1
+        },
+        "r14c1": null,
+        "note": "the editor was opened on row index 14; a remote delete of row 13 moved that cell to index 13, and the text landed there: the editor follows the shift"
+      },
+      "deleteEditedRowThenEnter": {
+        "r15c1": null,
+        "r16c1": {
+          "v": "orphan",
+          "s": "5G0Un-",
+          "t": 1
+        },
+        "r17c1": null,
+        "setRangeValuesRanges": [
+          {
+            "startRow": 16,
+            "startColumn": 1,
+            "endRow": 16,
+            "endColumn": 1
+          }
+        ]
+      },
+      "remoteSetCellsWhileEditing": {
+        "cellRightAfterRemote": {
+          "v": "theirs",
+          "t": 1
+        },
+        "editorTextStillThere": "mine",
+        "cellAfterCommit": {
+          "v": "mine",
+          "t": 1,
+          "s": "5G0Un-"
+        }
+      }
+    },
+    "selectionServiceApi": {
+      "getCurrentSelections": "function",
+      "setSelections": "function"
+    }
+  }
+}

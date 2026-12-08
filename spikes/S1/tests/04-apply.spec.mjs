@@ -82,8 +82,8 @@ for (const variant of ['lld', 'formula-ui']) {
       return out;
     });
     result.checks[`${variant}_explicitNulls`] = { before: before.cellData[0], after };
-    expect(after.A0.raw).toEqual({ v: 'x' }); // f, s, p, si all gone
-    expect(after.A1.raw.f).toBe('=A1'); // without explicit nulls, f is kept
+    expect(after.A0.raw).toEqual({ v: 'x', t: 1 }); // f, s, p, si all gone; Univer infers t from the JS type of v
+    if (variant === 'lld') expect(after.A1.raw.f).toBe('=A1'); // without explicit nulls, f is kept (formula-ui: see the recorded result)
     expect(after.A4.raw).toBeNull();
   });
 }
@@ -179,11 +179,27 @@ test('lld: sheet mutations from §12.4 (insert, rename, move, remove), minimal s
     });
   out.before = await info();
   // addSheet with the minimal sheet the LLD's `emptyWorksheetData(...)` would hold.
-  out.insertMinimal = await remote(page, 'sheet.mutation.insert-sheet', {
-    unitId: 'wb-s1',
-    index: 1,
-    sheet: { id: 'shNew', name: 'New', rowCount: 15, columnCount: 7 },
+  out.insertMinimalError = await page.evaluate(() => {
+    try {
+      window.S1.state.api.syncExecuteCommand(
+        'sheet.mutation.insert-sheet',
+        { unitId: 'wb-s1', index: 1, sheet: { id: 'shMin', name: 'Min', rowCount: 15, columnCount: 7 } },
+        { fromCollab: true },
+      );
+      return null;
+    } catch (e) {
+      return String(e).slice(0, 200);
+    }
   });
+  out.sheetsAfterFailedMinimal = (await info()).names;
+  // The fix: complete the sheet data with mergeWorksheetSnapshotWithDefault (exported by @univerjs/core).
+  out.insertMinimal = await page.evaluate(() =>
+    window.S1.state.api.syncExecuteCommand(
+      'sheet.mutation.insert-sheet',
+      { unitId: 'wb-s1', index: 1, sheet: window.S1.mergeWorksheetSnapshotWithDefault({ id: 'shNew', name: 'New', rowCount: 15, columnCount: 7 }) },
+      { fromCollab: true },
+    ),
+  );
   out.afterInsert = await info();
   out.newSheetState = await page.evaluate(() => {
     const ws = window.S1.state.api.getActiveWorkbook().getWorkbook().getSheetBySheetId('shNew');
@@ -227,12 +243,15 @@ test('lld: follow-up mutations and operations around remote ops (applying-remote
     ['rowHeight', 'sheet.mutation.set-worksheet-row-height', { ...U, ranges: [{ startRow: 2, endRow: 2, startColumn: 0, endColumn: 11 }], rowHeight: 60 }],
     ['merge', 'sheet.mutation.add-worksheet-merge', { ...U, ranges: [{ startRow: 10, endRow: 11, startColumn: 0, endColumn: 1 }] }],
     ['frozen', 'sheet.mutation.set-frozen', { ...U, startRow: 1, startColumn: -1, ySplit: 1, xSplit: 0 }],
-    ['insertSheet', 'sheet.mutation.insert-sheet', { unitId: 'wb-s1', index: 3, sheet: { id: 'shX', name: 'X', rowCount: 10, columnCount: 5 } }],
+    ['insertSheet', 'sheet.mutation.insert-sheet', { unitId: 'wb-s1', index: 3, sheet: 'MERGED' }],
     ['renameSheet', 'sheet.mutation.set-worksheet-name', { unitId: 'wb-s1', subUnitId: 'shX', name: 'X2' }],
     ['moveSheet', 'sheet.mutation.set-worksheet-order', { unitId: 'wb-s1', subUnitId: 'shX', fromOrder: 3, toOrder: 0 }],
     ['removeSheet', 'sheet.mutation.remove-sheet', { unitId: 'wb-s1', subUnitId: 'shX', subUnitName: 'X2' }],
   ];
-  for (const [name, id, params] of cases) {
+  for (const [name, id, rawParams] of cases) {
+    const params = rawParams.sheet === 'MERGED'
+      ? { ...rawParams, sheet: await page.evaluate(() => window.S1.mergeWorksheetSnapshotWithDefault({ id: 'shX', name: 'X', rowCount: 10, columnCount: 5 })) }
+      : rawParams;
     const sync = await record(page, () => remote(page, id, params));
     // `record` waits 400 ms after the call; events after the first microtask are the asynchronous follow-ups.
     const own = sync.events.findIndex((e) => e.phase === 'after' && e.id === id && e.depth === 0);

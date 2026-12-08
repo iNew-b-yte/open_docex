@@ -91,9 +91,11 @@
     },
     "lld/style-border-all": {
       "driver": "command",
-      "error": "Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'indexOf')\n    at getBorderContext (http://127.0.0.1:4317/dist/bundle.js:250080:25)\n    at handler (http://127.0.0.1:4317/dist/bundle.js:250250:29)\n    at Injector2.invoke (http://127.0.0.1:4317/dist/bundle.js:23545:14)\n    at CommandService2._syncExecute (http://127.0.0.1:4317/dist/bundle.js:27667:33)\n    at CommandServ",
-      "eventCount": 2,
-      "mutationIds": []
+      "error": null,
+      "eventCount": 6,
+      "mutationIds": [
+        "sheet.mutation.set-range-values"
+      ]
     },
     "lld/style-clear-format": {
       "driver": "command",
@@ -295,8 +297,9 @@
     "lld/row-count-append": {
       "driver": "command",
       "error": null,
-      "eventCount": 4,
+      "eventCount": 6,
       "mutationIds": [
+        "sheet.mutation.insert-row",
         "sheet.mutation.set-range-values"
       ]
     },
@@ -481,6 +484,31 @@
       "eventCount": 4,
       "mutationIds": [
         "sheet.mutation.set-worksheet-name"
+      ]
+    },
+    "lld/merge-all": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.add-worksheet-merge"
+      ]
+    },
+    "lld/merge-horizontal": {
+      "driver": "command",
+      "error": null,
+      "eventCount": 8,
+      "mutationIds": [
+        "sheet.mutation.add-worksheet-merge"
+      ]
+    },
+    "lld/merge-all-nonempty-confirm": {
+      "driver": "ui",
+      "error": null,
+      "eventCount": 10,
+      "mutationIds": [
+        "sheet.mutation.set-range-values",
+        "sheet.mutation.add-worksheet-merge"
       ]
     }
   }

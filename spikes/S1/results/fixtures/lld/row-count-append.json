@@ -1,11 +1,12 @@
 {
   "action": "row-count-append",
-  "description": "sheet.command.append-row (rows added at the bottom)",
+  "description": "sheet.command.append-row (the command typing or pasting below the last row runs: insert-row at the end)",
   "variant": "lld",
   "driver": "command",
   "univer": "1.5.2",
   "error": null,
   "mutationIds": [
+    "sheet.mutation.insert-row",
     "sheet.mutation.set-range-values"
   ],
   "sheetBefore": {
@@ -120,11 +121,60 @@
       "params": {
         "unitId": "wb-s1",
         "subUnitId": "sh1",
-        "rowCount": 5
+        "cellValue": {},
+        "insertRowNums": 1,
+        "maxRows": 30,
+        "maxColumns": 12
       }
     },
     {
       "seq": 1,
+      "phase": "before",
+      "id": "sheet.mutation.insert-row",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.append-row",
+        "M:sheet.mutation.insert-row"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "range": {
+          "startRow": 30,
+          "endRow": 30,
+          "startColumn": 0,
+          "endColumn": 11
+        },
+        "trigger": "sheet.command.append-row"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "after",
+      "id": "sheet.mutation.insert-row",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.append-row",
+        "M:sheet.mutation.insert-row"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "range": {
+          "startRow": 30,
+          "endRow": 30,
+          "startColumn": 0,
+          "endColumn": 11
+        },
+        "trigger": "sheet.command.append-row"
+      }
+    },
+    {
+      "seq": 3,
       "phase": "before",
       "id": "sheet.mutation.set-range-values",
       "type": "MUTATION",
@@ -137,11 +187,12 @@
       "params": {
         "unitId": "wb-s1",
         "subUnitId": "sh1",
+        "cellValue": {},
         "trigger": "sheet.command.append-row"
       }
     },
     {
-      "seq": 2,
+      "seq": 4,
       "phase": "after",
       "id": "sheet.mutation.set-range-values",
       "type": "MUTATION",
@@ -154,11 +205,12 @@
       "params": {
         "unitId": "wb-s1",
         "subUnitId": "sh1",
+        "cellValue": {},
         "trigger": "sheet.command.append-row"
       }
     },
     {
-      "seq": 3,
+      "seq": 5,
       "phase": "after",
       "id": "sheet.command.append-row",
       "type": "COMMAND",
@@ -170,14 +222,17 @@
       "params": {
         "unitId": "wb-s1",
         "subUnitId": "sh1",
-        "rowCount": 5
+        "cellValue": {},
+        "insertRowNums": 1,
+        "maxRows": 30,
+        "maxColumns": 12
       }
     }
   ],
   "sheetAfter": {
     "id": "sh1",
     "name": "Sheet1",
-    "rowCount": 30,
+    "rowCount": 31,
     "columnCount": 12,
     "cellData": {
       "0": {
