@@ -22,7 +22,7 @@ type Row = [formula: string, change: FormulaChange, target: FormulaTarget, expec
 
 function table(rows: Row[]): void {
   it.each(rows.map((r) => [...r]))('%s  with %j  ->  %s', (formula, change, target, expected) => {
-    expect(shiftFormulaReferences(formula, change as FormulaChange, target as FormulaTarget)).toBe(expected);
+    expect(shiftFormulaReferences(formula, change, target)).toBe(expected);
   });
 }
 
