@@ -408,6 +408,7 @@ export class SheetSyncClient<Sel = unknown> implements SessionSync<SheetOrphans>
     this.#buffer = [];
     this.#rescue = null;
     this.#setActivity('idle');
+    this.#emitSync();
     this.#deps.notify('discarded');
     this.#reload('read-only', true);
   }
@@ -563,6 +564,10 @@ export class SheetSyncClient<Sel = unknown> implements SessionSync<SheetOrphans>
       this.#reload(reason, false);
       return false;
     }
+    // The shadow is updated before the bridge is called: the bridge reads styles and formulas
+    // from it (§12.4).
+    const before = this.#shadow;
+    this.#shadow = r.snapshot;
     if (r2.length > 0) {
       const bridge = this.#bridge();
       try {
@@ -570,11 +575,12 @@ export class SheetSyncClient<Sel = unknown> implements SessionSync<SheetOrphans>
         bridge.applyRemote(r2);
         bridge.restoreSelection(this.#deps.mapSelection(sel, r2));
       } catch {
+        // Univer could not show it: the state stays as it was and the document reloads.
+        this.#shadow = before;
         this.#reload(reason, false);
         return false;
       }
     }
-    this.#shadow = r.snapshot;
     if (inflight !== null) inflight.ops = i1;
     this.#buffer = b1;
     return true;
