@@ -147,6 +147,7 @@ These come from `docs/spikes/S2.md`, `docs/spikes/S3.md` and the V1-01 review. L
 | S-52 | **V1 release gate gap-fills (V1-43).**<br>• **Version:** all three packages are at `0.1.0` (lockstep, `node scripts/set-version.mjs`). VERSION_PLAN.md says the npm number is chosen at publish time, The project owner confirmed 0.1.0 on 2026-11-27; it can still be changed with one command before a publish.<br>• **`@open-docex/shared/sheet`** is not exported in V1: `./sheet` pointed at `dist/sheet`, which does not exist until V2, so importing it failed with `ERR_MODULE_NOT_FOUND`. V2-01 adds the export back. (§1.2 and the §1.2 export table still list it; §0 wins.)<br>• **Tarballs:** each package ships `dist` without `dist/**/*.tsbuildinfo` (`files: ["dist", "!dist/**/*.tsbuildinfo"]`). Source maps are kept.<br>• **`release.yml`:** runs only on a `vX.Y.Z` tag or by hand (`dry_run` defaults to true). It checks versions, licences, `audit:prod`, build and tests, checks the tag against the package version, then publishes shared, server and client in that order with provenance. It needs the secret `NPM_TOKEN`. Nothing has been published.<br>• **Capacity proposal (V1-41), decided 2026-11-27 by the project owner: docs only.** No new server options in V1 (`limits.maxClientsPerDocument`, `limits.maxConnections` are not added) and the defaults stay. The measured limits are documented in the `backend/README.md` Capacity section.<br>• **0.1.1 (2026-11-27):** the project owner published 0.1.0 of all three packages on 2026-11-27, before the packages carried `keywords`, `repository`, `homepage`, `bugs` and `author`. A published version cannot be changed, so the metadata went out as lockstep **0.1.1** (no code change). Keywords avoid other companies' product names. The GitHub repository is public with Issues enabled, so the links resolve.<br>• **Checked:** `npm publish --dry-run` for each package, and a consumer test that installs the three packed tarballs into an empty project and runs the backend README quick start (engine start, create, 401, 403, upgrade, shutdown). | P1 §1.2, §1.10, §1.11; V1-43 |
 | S-53 | **Sheet OT gap-fills (V2-01), approved by the project owner 2026-12-08.**<br>• **L-4 value field in SC/LW:** `v` and `f` are one field. When two patches on the same cell both touch the value field, the later write replaces the whole field: a later patch gets an explicit `null` for every `v`/`f` key the earlier one set and it did not. The earlier patch loses its shared keys, and its unshared `v`/`f` keys become clears. When both patches name the same keys this is exactly the §9.5 LW rule. Needed for TP1 (for example `{v:7}` later against `{f:"A1+1"}` earlier).<br>• **Insert at the edge of a concurrent delete (accepted known corner, §9.5):** an insert at `p` against a delete of `[s, e)` on the same sheet and axis, with `s ≤ p ≤ e`, can leave merge, frozen-pane and formula-range extents different between the two orders when a range crosses that edge (45 of 8,649 pairs in the TP1 enumeration). Nothing is dropped, so no reload is triggered; cells, sizes and names agree. The server state is authoritative and clients converge to it on reload or resync. Pinned by `shared/test/sheet/tp1.test.ts` "known corners".<br>• **Smaller gap-fills:** `validateWorkbook` throws `DOCUMENT_FAULTED` and `assemble` re-throws its checks as `PROTOCOL_INVALID_MESSAGE`; it also checks non-overlapping merges, that each `s` names a defined style, and frozen sizes within bounds. `insertRows`/`insertCols` with `at == rowCount`/`colCount` appends. Merges are kept in `(r0, c0, r1, c1)` order. A quoted 3-D prefix (`'A:B'!A1`) and a quoted name with `[` are opaque. Non-ASCII letters are name characters at token boundaries. `orderKeyBetween` throws `RangeError` on invalid input (§9.9 lists no code); keys exceed the 64-character limit after about 320 inserts at one point. Extra internal files: `sheet/limits.ts`, `sheet/internal.ts`, `sheet/range.ts`, `sheet/order-key.ts`, `sheet/chunk.ts`. | P1 §9.5, §9.3, §9.6, §9.7; §0 L-4 |
 | S-54 | **Spike S1 outcomes (V2-S1, Univer 1.5.2), approved by the project owner 2026-12-09.** Report: `docs/spikes/S1.md`; corrections C1–C29 are applied in P3 §0 L6, §1, §12 and §15.<br>• **Cell editor (F1):** the original §12.1 plugin set cannot edit a cell, so `sheets-formula` (with `NO_CALCULATION`) and `sheets-formula-ui` are registered (PO-19 revised), plus `sheets-numfmt` to display number formats. Formula execution stays off.<br>• **Units:** `Sheet.colWidths` and `rowHeights` stay in pt (P1 §9.1). The bridge converts at 1 pt = 4/3 px in both directions (§12.2).<br>• **Freeze:** a freeze that is not top-left (made with a scrolled viewport) is cancelled by the bridge (§12.3).<br>• **Remote row heights:** after a remote `setCells`, the bridge runs Univer's auto-height locally (`onlyLocal`, never sent) for the touched rows (§12.3). Not probed in S1; V2-05 verifies it.<br>• **Licence:** `tslib@2.9.1` (0BSD) is a production dependency of `rxjs`, which Univer needs. When V2-05 adds `rxjs` to the client, it adds a `tslib@2.9.1` entry to `scripts/licence-exceptions.json`, approved by the project owner. 0BSD is not added to the allowlist.<br>• **Univer pin:** every `@univerjs/*` package is `1.5.2` (decided 2026-12-08); `@univerjs/icons` comes in transitively at its own version. | P3 §0 L6, §1, §12, §15; §0.1 PO-19; P1 §9.1 |
+| S-55 | **V2 wave 2 scope (V2-02, V2-03, V2-04), approved by the project owner 2026-12-09.**<br>• **Codec (V2-02):** the codec thread entry (`codec-thread-entry.ts`) installs a mapper that picks `FodtMapper` for docx/odt and `FodsMapper` for xlsx/ods by format. `CodecService`'s default snapshot check (`codec-service.ts`, §14.1 step 6) validates sheet snapshots with `SheetOtType.deserializeSnapshot`. These replace the V1 guards that reject sheets.<br>• **Core (V2-03):** `createDocument` in `core-entry.ts` and `serializeModel` in `flush/storage-io.ts` accept the sheet kind, and `DocumentInstance` passes the superseded values into the audit event (P2 §15).<br>• **Client xform (V2-04):** `SheetSyncClient` transforms with `xformSheetOps` from `@open-docex/shared/sheet` (P1 §9.5), the function behind `SheetOtType.rebase`, so C-6 holds by construction. `src/sync/xform.ts` is not changed. | P3 §8, §19 C-6; P2 §8.3, §14.1, §15 |
 
 ### 0.4 How to read Parts 1–3
 
@@ -3621,23 +3622,12 @@ Scenarios:
 
 ## 8. `SheetSyncClient` (V2)
 
-**File:** `src/sync/SheetSyncClient.ts` and `src/sync/xform.ts`. This is the same Jupiter state machine applied to `SheetOp`s. There are no inverses: sheet inverse ops are V6 (B2).
+**File:** `src/sync/SheetSyncClient.ts`. This is the same Jupiter state machine applied to `SheetOp`s. There are no inverses: sheet inverse ops are V6 (B2). It transforms with `xformSheetOps` from `@open-docex/shared/sheet`; `src/sync/xform.ts` is not changed (§0.5 S-55).
 
-**Expected shared signature** (contract C-6, owned by Part 1):
+**Shared signatures** (contract C-6, owned by Part 1):
 - `transformSheetOp(op: SheetOp, over: SheetOp, side: Side): SheetOp[]` (Part 1 §9) returns `op` rewritten to apply after `over`. `side` (`'later'` or `'earlier'`) decides the winner on the same cell (HLD §8.3: the later op in FIFO order wins).
-- `SheetOtType.rebase(ops, over)` must equal `xform(ops, true, over)[0]` below. The server then computes the same `committed` as the client's local in-flight form.
-
-```ts
-/** a and b are based on the same state. Returns [a′ applying after b, b′ applying after a]. */
-export function xform(a: readonly SheetOp[], aIsLater: boolean, b: readonly SheetOp[]): [SheetOp[], SheetOp[]];
-```
-```
-xform(a, aLater, b):
-  if a empty or b empty: return [a, b]
-  if |a| == 1 and |b| == 1: return [transformSheetOp(a0, b0, aLater), transformSheetOp(b0, a0, !aLater)]
-  if |a| > 1: [a0′, b1] ← xform([a0], aLater, b); [rest′, b2] ← xform(a[1..], aLater, b1); return [a0′ ++ rest′, b2]
-  else:       [a1, b0′] ← xform(a, aLater, [b0]); [a2, rest′] ← xform(a1, aLater, b[1..]); return [a2, b0′ ++ rest′]
-```
+- `xformSheetOps(A: SheetOp[], B: SheetOp[]): [SheetOp[], SheetOp[]]` (Part 1 §9.5): `A` and `B` start from the same state and `A` is later. It returns `[A′ applying after B, B′ applying after A]`.
+- `SheetOtType.rebase(ops, over)` is `xformSheetOps(ops, over)[0]` (Part 1 §9.6). The server therefore computes the same `committed` as the client's local in-flight form.
 
 **State:**
 - `confirmedRev`, `epoch`, `inflight { clientSeq, sent, ops /* local current form */, attempts }`, `buffer: SheetOp[]`.
@@ -3652,8 +3642,8 @@ flush(): as text, batch ← buffer.splice(0, maxBatchOps /* 100, LLD choice */);
 onRemote(m):
   gap/overlap/own-clientId checks exactly as §7.3
   R ← m.ops                                                 // decoded by decodeServerMessage
-  [I′, R1] ← xform(inflight?.ops ?? [], true, R)            // ours are later → ours win the same cell
-  [B′, R2] ← xform(buffer, true, R1)
+  [I′, R1] ← xformSheetOps(inflight?.ops ?? [], R)          // ours are later → ours win the same cell
+  [B′, R2] ← xformSheetOps(buffer, R1)
   sel ← bridge.captureSelection()
   shadow ← SheetOtType.apply(shadow, R2).snapshot
   bridge.applyRemote(R2)                                    // fromCollab, §12.4
@@ -3669,7 +3659,7 @@ onAck(m):
 - For rescue `N == R`, the orphan ops are applied to the new shadow and to Univer through `bridge.applyLocalReplay(ops)`. That method executes the mapped mutations with `{ fromCollab: true }` so they are not captured twice, and the ops then go back into `buffer`.
 
 **Tests:**
-- `xform` properties with a stub `transformSheetOp` (TP1 on generated pairs; multi-op outputs; empty lists).
+- The `xformSheetOps` properties are tested in shared (Part 1 §9.9: TP1 and multi-op batches; §0.5 S-55).
 - Same-cell concurrent `setCells` in both orders: the later in FIFO order wins on both clients [§6].
 - `insertRows` concurrent with `setCells` below the insertion point: the shifted cell lands on the right row.
 - Formula reference shifting is visible through the shadow (`shiftFormulaReferences`, PO-9), including `#REF!`.
@@ -4254,7 +4244,7 @@ The suite runs against Part 2's test server: main mode, `LocalFsStorage` in a te
 | C-3 | On `hello.resume` with a matching epoch, the server replays committed ops after `rev` as `RemoteMsg`s in order, **including the sender's own** (`clientId` = sender), and processes the hello before any later `submit` from that connection. Otherwise it sends `ResyncMsg` or a fresh `LoadStartMsg`. | Part 2 |
 | C-4 | A duplicate `(clientId, clientSeq)` is not re-applied, and the server answers `AckMsg { clientSeq, rev: <originally assigned rev> }`. | Part 2 |
 | C-5 | Revision numbering continues across epochs when an instance is rebuilt from its journal (HLD §10.5). A `baseRev` the server cannot rebase from is rejected with `SESSION_RESYNC_REQUIRED` or `PROTOCOL_OP_REJECTED` and carries `clientSeq`. A `submit` with a stale `epoch` is rejected and not applied. | Part 2 |
-| C-6 | `transformSheetOp(op, over, opIsLater) → SheetOp[]`, and `SheetOtType.rebase(ops, over) ≡ xform(ops, true, over)[0]`. | Part 1 |
+| C-6 | `transformSheetOp(op, over, opIsLater) → SheetOp[]`, and `SheetOtType.rebase(ops, over) ≡ xformSheetOps(ops, over)[0]`, the shared function `SheetSyncClient` uses (§0.5 S-55). | Part 1 |
 | C-7 | An `AssetPutMsg` is confirmed by an `AssetMsg { assetId }` without bytes, sent after the asset is stored. Asset errors are `ErrorMsg` values with an `assetId` field. An `asset-get` reply is `AssetMsg { assetId, mime, bytes }`. | Parts 1/2 |
 | C-8 | Before closing with any app close code other than `ENGINE_RESTARTING`, the server sends an `ErrorMsg` with the reason. `ErrorMsg.clientSeq` is set for submit-specific errors. | Part 2 |
 | C-9 | `encodeMessage` / `decodeServerMessage` carry binary payloads as `Uint8Array` fields, and the client sets `binaryType = 'arraybuffer'`. | Part 1 |
