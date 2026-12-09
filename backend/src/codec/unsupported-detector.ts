@@ -12,7 +12,13 @@
  * Formatting outside the schema is dropped silently, except paragraph and heading borders and
  * shading, which are findings (PO-20, HLD §8.1). Table-cell borders and backgrounds are dropped.
  *
- * V2 sheet signals are out of scope here (V2).
+ * Sheets (V2, §14.7 "V2 sheet features", §0 PO-15, PO-28, R-18, S-43, S-55): a detector built
+ * with `mode: 'sheet'` classifies the elements of a flat ODS body. The ids of the sheet table that
+ * have a shared union member use it (`conditional-formatting`, `data-validation`, `pivot` as
+ * `pivot-tables`, `sheet-images`, `comments`, `chart` as `charts`); all others are reported as
+ * `feature: 'other'` with `detail` set to the id. Signals that are not elements (a hidden sheet,
+ * a formula the converter cannot read, a number format that cannot be mapped) are reported by the
+ * FodsMapper through {@link UnsupportedDetector.report}. A detector in text mode behaves as before.
  *
  * @module
  */
@@ -49,8 +55,34 @@ export type TextFindingId =
   | 'paragraph-border'
   | 'paragraph-shading';
 
+/** The ids of the §14.7 table that apply to sheets (V2). */
+export type SheetFindingId =
+  | 'conditional-formatting'
+  | 'data-validation'
+  | 'pivot'
+  | 'named-ranges'
+  | 'autofilter'
+  | 'array-formula'
+  | 'protection'
+  | 'hidden-rows-cols'
+  | 'hidden-sheet'
+  | 'external-link'
+  | 'rich-text-cell'
+  | 'number-format'
+  | 'formula-function'
+  | 'formula-operator'
+  | 'formula-3d-ref'
+  | 'sheet-images'
+  // R-18, PO-28: a formula the shifter cannot adjust (3-D, structured or external reference).
+  | 'formula-reference'
+  // A formula the converter cannot read at all (another formula namespace).
+  | 'formula-syntax';
+
+/** Every id a detector reports. */
+export type FindingId = TextFindingId | SheetFindingId;
+
 /** The §14.7 id → shared union member. Ids that are missing here are reported as `'other'`. */
-const UNION_MEMBER: Readonly<Partial<Record<TextFindingId, UnsupportedFeature>>> = {
+const UNION_MEMBER: Readonly<Partial<Record<FindingId, UnsupportedFeature>>> = {
   'tracked-changes': 'tracked-changes',
   comments: 'comments',
   footnotes: 'footnotes',
@@ -61,6 +93,10 @@ const UNION_MEMBER: Readonly<Partial<Record<TextFindingId, UnsupportedFeature>>>
   'multiple-page-styles': 'multiple-page-styles',
   'first-page-header-footer': 'first-page-header',
   'odd-even-header-footer': 'odd-even-header',
+  'conditional-formatting': 'conditional-formatting',
+  'data-validation': 'data-validation',
+  pivot: 'pivot-tables',
+  'sheet-images': 'sheet-images',
 };
 
 /** Where an element sits. Header and footer content of a page style that is not in use is never reported. */
@@ -174,6 +210,48 @@ const KNOWN = new Set([
   'draw:contour-path',
 ]);
 const BOOKMARK = new Set(['text:bookmark', 'text:bookmark-start', 'text:bookmark-end']);
+/** Elements of a flat ODS body that the FodsMapper maps or that carry no content (§14.7). */
+const KNOWN_SHEET = new Set([
+  'office:document',
+  'office:meta',
+  'office:settings',
+  'office:scripts',
+  'office:script',
+  'office:body',
+  'office:spreadsheet',
+  'office:forms',
+  'office:event-listeners',
+  'office:annotation-end',
+  'table:table',
+  'table:table-column',
+  'table:table-columns',
+  'table:table-header-columns',
+  'table:table-column-group',
+  'table:table-header-rows',
+  'table:table-rows',
+  'table:table-row-group',
+  'table:table-row',
+  'table:table-cell',
+  'table:covered-table-cell',
+  'table:calculation-settings',
+  'table:null-date',
+  'table:iteration',
+  'table:desc',
+  'table:title',
+  'table:shapes',
+  'table:named-expressions',
+  'table:database-ranges',
+  'table:database-range',
+  'table:content-validations',
+  'table:data-pilot-tables',
+  'text:p',
+  'text:s',
+  'text:tab',
+  'text:line-break',
+  'text:span',
+  'draw:frame',
+  'draw:image',
+]);
 const CHECKED_PREFIX = new Set(['text', 'table', 'draw', 'office']);
 
 interface Group {
@@ -182,15 +260,26 @@ interface Group {
   detail: string;
 }
 
+/** Options of {@link UnsupportedDetector}. */
+export interface UnsupportedDetectorOptions {
+  /** `'text'` (default) classifies text documents; `'sheet'` classifies spreadsheets (V2). */
+  mode?: 'text' | 'sheet';
+}
+
 /** The concrete detector. One instance per import. */
 export class UnsupportedDetector implements UnsupportedDetectorApi {
+  readonly #mode: 'text' | 'sheet';
   readonly #groups = new Map<string, Group>();
   #skipDepth: number | null = null;
   #pendingObject: { depth: number; name: string } | null = null;
   #region: DetectCtx['region'] | null = null;
 
+  constructor(opts: UnsupportedDetectorOptions = {}) {
+    this.#mode = opts.mode ?? 'text';
+  }
+
   /** Adds `n` occurrences of `id`. `sample` is an element name for a union member. */
-  report(id: TextFindingId, n = 1, sample?: string): void {
+  report(id: FindingId, n = 1, sample?: string): void {
     const member = UNION_MEMBER[id];
     const key = member ?? `other:${id}`;
     const g = this.#groups.get(key);
@@ -237,7 +326,58 @@ export class UnsupportedDetector implements UnsupportedDetectorApi {
     this.#skipDepth = ctx.depth;
   }
 
+  #classifySheet(name: string, attrs: Readonly<Record<string, string>>, ctx: DetectCtx): void {
+    if (name === 'calcext:conditional-formats') {
+      this.report('conditional-formatting', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'table:content-validation') {
+      this.report('data-validation', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'table:data-pilot-table') {
+      this.report('pivot', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'table:named-range' || name === 'table:named-expression') {
+      this.report('named-ranges', 1, name);
+    } else if (name === 'table:filter') {
+      this.report('autofilter', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'table:table-source') {
+      this.report('external-link', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'office:annotation') {
+      this.report('comments', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'table:table') {
+      if (attrs['table:protected'] === 'true') this.report('protection', 1, name);
+    } else if (name === 'table:table-row' || name === 'table:table-column' || name === 'table:table-rows' || name === 'table:table-columns') {
+      const v = attrs['table:visibility'];
+      if (v !== undefined && v !== 'visible') this.report('hidden-rows-cols', 1, name);
+    } else if (name === 'table:table-cell') {
+      if (attrs['table:number-matrix-columns-spanned'] !== undefined || attrs['table:number-matrix-rows-spanned'] !== undefined) {
+        this.report('array-formula', 1, name);
+      }
+    } else if (SHAPE.has(name)) {
+      this.report('text-box-shape', 1, name);
+      this.#suppress(ctx);
+    } else if (name === 'draw:object' || name === 'draw:object-ole') {
+      this.#pendingObject = { depth: ctx.depth, name };
+      this.#suppress(ctx);
+    } else if (FORM_CONTROL.has(name)) {
+      this.report('form-controls', 1, name);
+      this.#suppress(ctx);
+    } else if (this.#isMacro(name, attrs)) {
+      this.report('macros', 1, name);
+    } else if (!KNOWN_SHEET.has(name)) {
+      const prefix = name.slice(0, name.indexOf(':'));
+      if (CHECKED_PREFIX.has(prefix)) this.report('unknown-element', 1, name);
+    }
+  }
+
   #classify(name: string, attrs: Readonly<Record<string, string>>, ctx: DetectCtx): void {
+    if (this.#mode === 'sheet') {
+      this.#classifySheet(name, attrs, ctx);
+      return;
+    }
     if (name === 'text:changed-region') {
       this.report('tracked-changes', 1, name);
       this.#suppress(ctx);
