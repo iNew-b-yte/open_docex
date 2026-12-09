@@ -116,7 +116,7 @@ open_docex is an open-source (MIT) set of npm packages for real-time collaborati
 | CL-13 | One WebSocket per open document per browser tab. The document ID goes in the connect URL. | Session routing without parsing every frame in the Gateway. |
 | CL-14 | The data directory defaults to `<process.cwd()>/open-docex-data` and is configurable. | Draft: "a folder specifically for this, created by us" in the root directory. |
 | CL-15 | Tooling: npm workspaces; ESM-only packages with `.d.ts`; `tsc` for shared and server; Vite library mode for client; Vitest for unit and integration tests; Playwright for end-to-end tests. | Mainstream, MIT-licensed. |
-| CL-16 | *(Revised by PO-19 on 2026-11-19.)* Univer's formula engine plugin is registered with `notExecuteFormula: true`, because Univer's sheets plugin depends on it (verified in the Univer 1.5.2 source). The sheets-formula plugins are not registered. Cells show their last saved value until V6. | Add-on 3 §5: no live recalculation before B3. |
+| CL-16 | *(Revised by PO-19 on 2026-11-19.)* Univer's formula engine plugin is registered with `notExecuteFormula: true`, because Univer's sheets plugin depends on it (verified in the Univer 1.5.2 source). *(Revised 2026-12-09 after spike S1:)* the sheets-formula and sheets-formula-ui plugins are registered with `NO_CALCULATION`, only because the cell editor and formula bar need the component that sheets-formula-ui provides. Cells show their last saved value until V6. | Add-on 3 §5: no live recalculation before B3. |
 
 ### 3.3 Project-owner decisions (2026-11-19)
 
@@ -496,7 +496,7 @@ The engine validates all configuration at start-up. Invalid configuration fails 
 | `TextSyncClient` | ProseMirror plugin that tracks unconfirmed steps (one in flight, the rest buffered). On `remote`: one transaction that inverts pending steps, applies remote steps, and re-applies pending steps rebased with shared `rebaseSteps`, so selection and cursor map through it. Handles `ack` and `committed` correction. Resends after reconnect; retries `QUEUE_FULL` [§3; A2; A3]. |
 | `SheetSyncClient` | Same state machine for sheet ops (Jupiter-style: one in flight plus a buffer) with shared `SheetOtType.transform` |
 | `TextEditorView` | ProseMirror `EditorView`; tables (prosemirror-tables); images through the asset cache; **pagination layer** that draws page frames from page attributes and moves whole blocks to the next page when they don't fit; header/footer regions, editable once and shown read-only on every page (CL-9) |
-| `SheetEditorView` | A Univer instance (pinned version, no formula engine, CL-16) plus `UniverBridge`: local mutations become `SheetOps`; remote `SheetOps` become Univer mutations applied with `fromCollab`; the selection is mapped through remote ops |
+| `SheetEditorView` | A Univer instance (pinned version, formula execution off, CL-16) plus `UniverBridge`: local mutations become `SheetOps`; remote `SheetOps` become Univer mutations applied with `fromCollab`; the selection is mapped through remote ops |
 | React shell | Toolbar, status bar (connection, sync, storage notices), unsupported-content banner with optional "Edit anyway", view-only badge, share button; upload (V4) and annotations panel (V5) |
 
 - **No undo or redo before V6** (PO-18). Ctrl+Z and Ctrl+Y are disabled in both editors.

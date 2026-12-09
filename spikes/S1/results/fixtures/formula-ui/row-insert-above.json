@@ -1,0 +1,1787 @@
+{
+  "action": "row-insert-above",
+  "description": "Select row 3 (A3:L3), insert one row above (context menu command)",
+  "variant": "formula-ui",
+  "driver": "command",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "sheet.mutation.insert-row",
+    "sheet.mutation.set-range-values",
+    "doc.mutation.rich-text-editing",
+    "formula.mutation.set-formula-data",
+    "formula.mutation.set-array-formula-data",
+    "formula.mutation.set-formula-calculation-start"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.insert-row-before",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.insert-row-before"
+      ],
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.command.insert-row",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "direction": 0,
+        "range": {
+          "startRow": 2,
+          "endRow": 2,
+          "startColumn": 0,
+          "endColumn": 11
+        },
+        "cellValue": {
+          "2": {
+            "1": {
+              "s": "st1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "sheet.command.insert-row-by-range",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range"
+      ],
+      "params": {
+        "range": {
+          "startRow": 2,
+          "endRow": 2,
+          "startColumn": 0,
+          "endColumn": 11
+        },
+        "direction": 0,
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "s": "st1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "before",
+      "id": "sheet.mutation.insert-row",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.insert-row"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "range": {
+          "startRow": 2,
+          "endRow": 2,
+          "startColumn": 0,
+          "endColumn": 11,
+          "rangeType": 1
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "after",
+      "id": "sheet.mutation.insert-row",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.insert-row"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "range": {
+          "startRow": 2,
+          "endRow": 2,
+          "startColumn": 0,
+          "endColumn": 11,
+          "rangeType": 1
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "s": "st1"
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "s": {
+                "bl": 1,
+                "bg": {
+                  "rgb": "#ffff00"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "fromFormula": true
+      },
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "0": {
+            "2": {
+              "f": "=A1+B1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          },
+          "1": {
+            "0": {
+              "f": "=SUM(A1:B1)",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          },
+          "3": {
+            "0": {
+              "f": "=1+1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          },
+          "5": {
+            "1": {
+              "f": "=A6",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 1684
+      }
+    },
+    {
+      "seq": 10,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 2016
+      }
+    },
+    {
+      "seq": 11,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 12,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 13,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "fromFormula": true
+      },
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "0": {
+            "2": {
+              "f": "=A1+B1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          },
+          "1": {
+            "0": {
+              "f": "=SUM(A1:B1)",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          },
+          "3": {
+            "0": {
+              "f": "=1+1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          },
+          "5": {
+            "1": {
+              "f": "=A6",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 14,
+      "phase": "before",
+      "id": "formula.mutation.set-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data"
+      ],
+      "params": {
+        "formulaData": {
+          "wb-s1": {
+            "sh1": {
+              "0": {
+                "2": {
+                  "f": "=A1+B1"
+                }
+              },
+              "1": {
+                "0": {
+                  "f": "=SUM(A1:B1)"
+                }
+              },
+              "3": {
+                "0": {
+                  "f": "=1+1"
+                }
+              },
+              "5": {
+                "1": {
+                  "f": "=A6"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 15,
+      "phase": "before",
+      "id": "formula.mutation.set-array-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "remove": true
+      },
+      "depth": 6,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "arrayFormulaRange": {},
+        "arrayFormulaCellData": {},
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 16,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "subUnitId": "sh1",
+        "unitId": "wb-s1",
+        "cellValue": {
+          "0": {
+            "2": {
+              "f": "=A1+B1",
+              "si": null
+            }
+          },
+          "1": {
+            "0": {
+              "f": "=SUM(A1:B1)",
+              "si": null
+            }
+          },
+          "2": {
+            "0": {
+              "f": null,
+              "si": null
+            }
+          },
+          "3": {
+            "0": {
+              "f": "=1+1",
+              "si": null
+            }
+          },
+          "4": {
+            "1": {
+              "f": null,
+              "si": null
+            }
+          },
+          "5": {
+            "1": {
+              "f": "=A6",
+              "si": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 17,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 18,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "\r\n",
+                  "textRuns": [
+                    {
+                      "ts": {},
+                      "st": 0,
+                      "ed": 0
+                    }
+                  ],
+                  "paragraphs": [
+                    {
+                      "startIndex": 0,
+                      "paragraphId": "para_4x4EgjH7HKel",
+                      "paragraphStyle": {
+                        "horizontalAlign": 0
+                      }
+                    }
+                  ],
+                  "sectionBreaks": [
+                    {
+                      "sectionId": "section_KyXwxUMqHpZN",
+                      "startIndex": 1
+                    }
+                  ]
+                },
+                "len": 2
+              },
+              {
+                "t": "d",
+                "len": 2
+              }
+            ]
+          }
+        ],
+        "trigger": "doc.command-replace-snapshot"
+      }
+    },
+    {
+      "seq": 19,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 730
+      }
+    },
+    {
+      "seq": 20,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 21,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 22,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "subUnitId": "sh1",
+        "unitId": "wb-s1",
+        "cellValue": {
+          "0": {
+            "2": {
+              "f": "=A1+B1",
+              "si": null
+            }
+          },
+          "1": {
+            "0": {
+              "f": "=SUM(A1:B1)",
+              "si": null
+            }
+          },
+          "2": {
+            "0": {
+              "f": null,
+              "si": null
+            }
+          },
+          "3": {
+            "0": {
+              "f": "=1+1",
+              "si": null
+            }
+          },
+          "4": {
+            "1": {
+              "f": null,
+              "si": null
+            }
+          },
+          "5": {
+            "1": {
+              "f": "=A6",
+              "si": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 23,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "fromFormula": true
+      },
+      "depth": 8,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh2",
+        "cellValue": {
+          "0": {
+            "0": {
+              "f": "=Sheet1!C1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 24,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "fromFormula": true
+      },
+      "depth": 8,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh2",
+        "cellValue": {
+          "0": {
+            "0": {
+              "f": "=Sheet1!C1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 25,
+      "phase": "before",
+      "id": "formula.mutation.set-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 8,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:sheet.mutation.set-range-values",
+        "M:formula.mutation.set-formula-data"
+      ],
+      "params": {
+        "formulaData": {
+          "wb-s1": {
+            "sh2": {
+              "0": {
+                "0": {
+                  "f": "=Sheet1!C1"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 26,
+      "phase": "before",
+      "id": "formula.mutation.set-array-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "remove": true
+      },
+      "depth": 9,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:sheet.mutation.set-range-values",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "arrayFormulaRange": {},
+        "arrayFormulaCellData": {},
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 27,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 9,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:sheet.mutation.set-range-values",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "subUnitId": "sh2",
+        "unitId": "wb-s1",
+        "cellValue": {
+          "0": {
+            "0": {
+              "f": "=Sheet1!C1",
+              "si": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 28,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 9,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:sheet.mutation.set-range-values",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "subUnitId": "sh2",
+        "unitId": "wb-s1",
+        "cellValue": {
+          "0": {
+            "0": {
+              "f": "=Sheet1!C1",
+              "si": null
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 29,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 9,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "reveal": true,
+        "selections": [
+          {
+            "range": {
+              "startRow": 2,
+              "endRow": 2,
+              "startColumn": 0,
+              "endColumn": 11,
+              "rangeType": 1
+            },
+            "primary": {
+              "startRow": 2,
+              "startColumn": 0,
+              "endRow": 2,
+              "endColumn": 0,
+              "actualRow": 2,
+              "actualColumn": 0,
+              "rangeType": 0,
+              "isMerged": false,
+              "isMergedMainCell": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seq": 30,
+      "phase": "before",
+      "id": "sheet.command.scroll-view",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 10,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:sheet.operation.set-selections",
+        "C:sheet.command.scroll-view"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "sheetId": "sh1",
+        "sheetViewStartRow": 0,
+        "sheetViewStartColumn": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 31,
+      "phase": "before",
+      "id": "sheet.operation.set-scroll",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 11,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:sheet.operation.set-selections",
+        "C:sheet.command.scroll-view",
+        "O:sheet.operation.set-scroll"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "sheetId": "sh1",
+        "sheetViewStartRow": 0,
+        "sheetViewStartColumn": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 32,
+      "phase": "after",
+      "id": "sheet.operation.set-scroll",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 11,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:sheet.operation.set-selections",
+        "C:sheet.command.scroll-view",
+        "O:sheet.operation.set-scroll"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "sheetId": "sh1",
+        "sheetViewStartRow": 0,
+        "sheetViewStartColumn": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 33,
+      "phase": "after",
+      "id": "sheet.command.scroll-view",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 10,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:sheet.operation.set-selections",
+        "C:sheet.command.scroll-view"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "sheetId": "sh1",
+        "sheetViewStartRow": 0,
+        "sheetViewStartColumn": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "seq": 34,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 9,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "reveal": true,
+        "selections": [
+          {
+            "range": {
+              "startRow": 2,
+              "endRow": 2,
+              "startColumn": 0,
+              "endColumn": 11,
+              "rangeType": 1
+            },
+            "primary": {
+              "startRow": 2,
+              "startColumn": 0,
+              "endRow": 2,
+              "endColumn": 0,
+              "actualRow": 2,
+              "actualColumn": 0,
+              "rangeType": 0,
+              "isMerged": false,
+              "isMergedMainCell": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seq": 35,
+      "phase": "after",
+      "id": "sheet.command.insert-row-by-range",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "C:sheet.command.insert-row-by-range",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "range": {
+          "startRow": 2,
+          "endRow": 2,
+          "startColumn": 0,
+          "endColumn": 11,
+          "rangeType": 1
+        },
+        "direction": 0,
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "s": {
+                "bl": 1,
+                "bg": {
+                  "rgb": "#ffff00"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 36,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 37,
+      "phase": "after",
+      "id": "formula.mutation.set-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 6,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "formulaData": {
+          "wb-s1": {
+            "sh1": {
+              "0": {
+                "2": {
+                  "f": "=A1+B1"
+                }
+              },
+              "1": {
+                "0": {
+                  "f": "=SUM(A1:B1)"
+                }
+              },
+              "3": {
+                "0": {
+                  "f": "=1+1"
+                }
+              },
+              "5": {
+                "1": {
+                  "f": "=A6"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 38,
+      "phase": "after",
+      "id": "formula.mutation.set-array-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "remove": true
+      },
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "arrayFormulaRange": {},
+        "arrayFormulaCellData": {},
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 39,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 40,
+      "phase": "after",
+      "id": "formula.mutation.set-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "formulaData": {
+          "wb-s1": {
+            "sh2": {
+              "0": {
+                "0": {
+                  "f": "=Sheet1!C1"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 41,
+      "phase": "after",
+      "id": "formula.mutation.set-array-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "remove": true
+      },
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "arrayFormulaRange": {},
+        "arrayFormulaCellData": {},
+        "trigger": "sheet.command.insert-row-by-range"
+      }
+    },
+    {
+      "seq": 42,
+      "phase": "after",
+      "id": "sheet.command.insert-row",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.insert-row-before",
+        "C:sheet.command.insert-row"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "direction": 0,
+        "range": {
+          "startRow": 2,
+          "endRow": 2,
+          "startColumn": 0,
+          "endColumn": 11,
+          "rangeType": 1
+        },
+        "cellValue": {
+          "2": {
+            "1": {
+              "s": {
+                "bl": 1,
+                "bg": {
+                  "rgb": "#ffff00"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 43,
+      "phase": "after",
+      "id": "sheet.command.insert-row-before",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.insert-row-before"
+      ],
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "seq": 44,
+      "phase": "before",
+      "id": "formula.mutation.set-formula-calculation-start",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 0,
+      "stack": [
+        "M:formula.mutation.set-formula-calculation-start"
+      ],
+      "params": {
+        "forceCalculation": false,
+        "dirtyRanges": [
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 2,
+              "endRow": 2,
+              "startColumn": 1,
+              "endColumn": 1
+            }
+          },
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 0,
+              "endRow": 0,
+              "startColumn": 2,
+              "endColumn": 2
+            }
+          },
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 1,
+              "endRow": 5,
+              "startColumn": 0,
+              "endColumn": 1
+            }
+          },
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh2",
+            "range": {
+              "startRow": 0,
+              "endRow": 0,
+              "startColumn": 0,
+              "endColumn": 0
+            }
+          }
+        ],
+        "dirtyNameMap": {},
+        "dirtyDefinedNameMap": {},
+        "dirtySuperTableMap": {},
+        "dirtyUnitFeatureMap": {},
+        "dirtyUnitOtherFormulaMap": {},
+        "clearDependencyTreeCache": {
+          "wb-s1": {
+            "sh1": "1"
+          }
+        },
+        "isCalculateTreeModel": false,
+        "calculationSettings": {
+          "wb-s1": {
+            "iterativeCalculation": false,
+            "maxIterations": 100,
+            "maxChange": 0.001
+          }
+        },
+        "rowData": {
+          "wb-s1": {
+            "sh1": {},
+            "sh2": {},
+            "sh3": {}
+          }
+        }
+      }
+    },
+    {
+      "seq": 45,
+      "phase": "after",
+      "id": "formula.mutation.set-formula-calculation-start",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 0,
+      "stack": [
+        "M:formula.mutation.set-formula-calculation-start"
+      ],
+      "params": {
+        "forceCalculation": false,
+        "dirtyRanges": [
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 2,
+              "endRow": 2,
+              "startColumn": 1,
+              "endColumn": 1
+            }
+          },
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 0,
+              "endRow": 0,
+              "startColumn": 2,
+              "endColumn": 2
+            }
+          },
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 1,
+              "endRow": 5,
+              "startColumn": 0,
+              "endColumn": 1
+            }
+          },
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh2",
+            "range": {
+              "startRow": 0,
+              "endRow": 0,
+              "startColumn": 0,
+              "endColumn": 0
+            }
+          }
+        ],
+        "dirtyNameMap": {},
+        "dirtyDefinedNameMap": {},
+        "dirtySuperTableMap": {},
+        "dirtyUnitFeatureMap": {},
+        "dirtyUnitOtherFormulaMap": {},
+        "clearDependencyTreeCache": {
+          "wb-s1": {
+            "sh1": "1"
+          }
+        },
+        "isCalculateTreeModel": false,
+        "calculationSettings": {
+          "wb-s1": {
+            "iterativeCalculation": false,
+            "maxIterations": 100,
+            "maxChange": 0.001
+          }
+        },
+        "rowData": {
+          "wb-s1": {
+            "sh1": {},
+            "sh2": {},
+            "sh3": {}
+          }
+        }
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 31,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "1": {
+          "s": "st1"
+        }
+      },
+      "3": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "f": "=A6"
+        }
+      },
+      "6": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

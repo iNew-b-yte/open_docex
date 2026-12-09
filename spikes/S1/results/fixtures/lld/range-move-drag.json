@@ -1,0 +1,623 @@
+{
+  "action": "range-move-drag",
+  "description": "Select A5:B6 and drag its top border down by 6 rows",
+  "variant": "lld",
+  "driver": "ui",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "sheet.mutation.move-range"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.move-range-confirm",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.move-range-confirm"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 4,
+          "startColumn": 0,
+          "endRow": 5,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "toRange": {
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 11,
+          "endColumn": 1,
+          "rangeType": 0
+        }
+      }
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "before",
+      "id": "sheet.command.move-range",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 4,
+          "startColumn": 0,
+          "endRow": 5,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "toRange": {
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 11,
+          "endColumn": 1,
+          "rangeType": 0
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "before",
+      "id": "sheet.mutation.move-range",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range",
+        "M:sheet.mutation.move-range"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 4,
+          "startColumn": 0,
+          "endRow": 5,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "toRange": {
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 11,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "from": {
+          "value": {
+            "4": {
+              "0": null,
+              "1": null
+            },
+            "5": {
+              "0": null,
+              "1": null
+            }
+          },
+          "subUnitId": "sh1"
+        },
+        "to": {
+          "value": {
+            "10": {
+              "0": {
+                "v": "row5",
+                "t": 1
+              },
+              "1": {
+                "v": 5,
+                "t": 2,
+                "f": "=A5"
+              }
+            },
+            "11": {
+              "0": {
+                "v": "row6",
+                "t": 1
+              },
+              "1": null
+            }
+          },
+          "subUnitId": "sh1"
+        },
+        "unitId": "wb-s1",
+        "trigger": "sheet.command.move-range"
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "after",
+      "id": "sheet.mutation.move-range",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range",
+        "M:sheet.mutation.move-range"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 4,
+          "startColumn": 0,
+          "endRow": 5,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "toRange": {
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 11,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "from": {
+          "value": {
+            "4": {
+              "0": null,
+              "1": null
+            },
+            "5": {
+              "0": null,
+              "1": null
+            }
+          },
+          "subUnitId": "sh1"
+        },
+        "to": {
+          "value": {
+            "10": {
+              "0": {
+                "v": "row5",
+                "t": 1
+              },
+              "1": {
+                "v": 5,
+                "t": 2,
+                "f": "=A5"
+              }
+            },
+            "11": {
+              "0": {
+                "v": "row6",
+                "t": 1
+              },
+              "1": null
+            }
+          },
+          "subUnitId": "sh1"
+        },
+        "unitId": "wb-s1",
+        "trigger": "sheet.command.move-range"
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "selections": [
+          {
+            "range": {
+              "startRow": 10,
+              "startColumn": 0,
+              "endRow": 11,
+              "endColumn": 1,
+              "rangeType": 0
+            },
+            "primary": {
+              "startRow": 10,
+              "startColumn": 0,
+              "endRow": 10,
+              "endColumn": 0,
+              "actualRow": 10,
+              "actualColumn": 0,
+              "rangeType": 0,
+              "isMerged": false,
+              "isMergedMainCell": false
+            }
+          }
+        ],
+        "type": 2
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "before",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 10,
+          "actualColumn": 0,
+          "isMerged": false,
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 10,
+          "endColumn": 0,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "selections": [
+          {
+            "range": {
+              "startRow": 10,
+              "startColumn": 0,
+              "endRow": 11,
+              "endColumn": 1,
+              "rangeType": 0
+            },
+            "primary": {
+              "startRow": 10,
+              "startColumn": 0,
+              "endRow": 10,
+              "endColumn": 0,
+              "actualRow": 10,
+              "actualColumn": 0,
+              "rangeType": 0,
+              "isMerged": false,
+              "isMergedMainCell": false
+            }
+          }
+        ],
+        "type": 2
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "after",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 10,
+          "actualColumn": 0,
+          "isMerged": false,
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 10,
+          "endColumn": 0,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 10,
+      "phase": "after",
+      "id": "sheet.command.move-range",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.move-range-confirm",
+        "C:sheet.command.move-range"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 4,
+          "startColumn": 0,
+          "endRow": 5,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "toRange": {
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 11,
+          "endColumn": 1,
+          "rangeType": 0
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "phase": "after",
+      "id": "sheet.command.move-range-confirm",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.move-range-confirm"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 4,
+          "startColumn": 0,
+          "endRow": 5,
+          "endColumn": 1,
+          "rangeType": 0
+        },
+        "toRange": {
+          "startRow": 10,
+          "startColumn": 0,
+          "endRow": 11,
+          "endColumn": 1,
+          "rangeType": 0
+        }
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "10": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "11": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

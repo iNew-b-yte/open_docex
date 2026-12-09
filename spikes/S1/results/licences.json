@@ -1,0 +1,1318 @@
+{
+  "allowlist": [
+    "MIT",
+    "ISC",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0"
+  ],
+  "packageCount": 143,
+  "proPackages": [],
+  "countsByLicence": {
+    "MIT": 100,
+    "Apache-2.0": 23,
+    "BSD-3-Clause": 10,
+    "ISC": 9,
+    "0BSD": 1
+  },
+  "flagged": [
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "licence": "0BSD",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": false
+    }
+  ],
+  "packages": [
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": true,
+      "allowed": true
+    },
+    {
+      "name": "@flatten-js/interval-tree",
+      "version": "1.1.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@floating-ui/core",
+      "version": "1.8.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@floating-ui/dom",
+      "version": "1.8.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@floating-ui/react-dom",
+      "version": "2.1.9",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@floating-ui/utils",
+      "version": "0.2.12",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@grpc/grpc-js",
+      "version": "1.14.7",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@grpc/proto-loader",
+      "version": "0.8.1",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@js-sdsl/ordered-map",
+      "version": "4.4.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/aspromise",
+      "version": "1.1.2",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/base64",
+      "version": "1.1.2",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/codegen",
+      "version": "2.0.5",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/eventemitter",
+      "version": "1.1.1",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/fetch",
+      "version": "1.1.1",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/float",
+      "version": "1.0.2",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/path",
+      "version": "1.1.2",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/pool",
+      "version": "1.1.0",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@protobufjs/utf8",
+      "version": "1.1.2",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-arrow",
+      "version": "1.1.20",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-collection",
+      "version": "1.2.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-compose-refs",
+      "version": "1.1.7",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-context",
+      "version": "1.3.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-dialog",
+      "version": "1.3.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-direction",
+      "version": "1.2.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-dismissable-layer",
+      "version": "1.2.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-dropdown-menu",
+      "version": "2.2.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-focus-guards",
+      "version": "1.2.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-focus-scope",
+      "version": "1.3.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-hover-card",
+      "version": "1.2.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-id",
+      "version": "1.1.6",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-menu",
+      "version": "2.2.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-popover",
+      "version": "1.3.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-popper",
+      "version": "1.4.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-portal",
+      "version": "1.2.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-presence",
+      "version": "1.1.13",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-primitive",
+      "version": "2.2.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-roving-focus",
+      "version": "1.2.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-separator",
+      "version": "1.2.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "version": "1.5.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-use-callback-ref",
+      "version": "1.1.7",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-use-controllable-state",
+      "version": "1.3.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-use-effect-event",
+      "version": "0.0.7",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-use-is-hydrated",
+      "version": "0.1.5",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-use-layout-effect",
+      "version": "1.1.6",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/react-use-size",
+      "version": "1.1.7",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@radix-ui/utils",
+      "version": "0.0.5",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@types/node",
+      "version": "26.6.11",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/core",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/design",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/docs",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/docs-ui",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/drawing",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/engine-formula",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/engine-render",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/icons",
+      "version": "1.47.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/protocol",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/rpc",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/sheets",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/sheets-formula",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/sheets-formula-ui",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/sheets-numfmt",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/sheets-ui",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/telemetry",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/themes",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@univerjs/ui",
+      "version": "1.5.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "@wendellhu/redi",
+      "version": "1.1.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "async-lock",
+      "version": "1.5.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.7.1",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "cliui",
+      "version": "8.0.1",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "clsx",
+      "version": "2.1.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "cmdk",
+      "version": "1.1.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "collapse-white-space",
+      "version": "2.1.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "detect-node-es",
+      "version": "1.1.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": true,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "fast-diff",
+      "version": "1.3.0",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "franc-min",
+      "version": "6.2.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "get-nonce",
+      "version": "1.0.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "lodash-es",
+      "version": "4.18.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "lodash.camelcase",
+      "version": "4.3.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "long",
+      "version": "5.3.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "n-gram",
+      "version": "2.0.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "ot-json1",
+      "version": "1.0.2",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "ot-text-unicode",
+      "version": "4.0.0",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "protobufjs",
+      "version": "7.6.6",
+      "licence": "BSD-3-Clause",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "rbush",
+      "version": "4.0.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "react-remove-scroll",
+      "version": "2.7.2",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "react-remove-scroll-bar",
+      "version": "2.3.8",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "react-style-singleton",
+      "version": "2.2.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "require-directory",
+      "version": "2.1.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "licence": "Apache-2.0",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "sonner",
+      "version": "2.0.8",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "trigram-utils",
+      "version": "2.0.1",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "licence": "0BSD",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": false
+    },
+    {
+      "name": "undici-types",
+      "version": "8.9.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "unicount",
+      "version": "1.1.0",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "use-callback-ref",
+      "version": "1.3.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "use-sidecar",
+      "version": "1.1.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "yargs",
+      "version": "17.7.3",
+      "licence": "MIT",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    },
+    {
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "licence": "ISC",
+      "source": "package-lock.json",
+      "dev": false,
+      "optional": false,
+      "allowed": true
+    }
+  ]
+}

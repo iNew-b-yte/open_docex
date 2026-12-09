@@ -1,0 +1,803 @@
+{
+  "probe": "04-apply",
+  "univer": "1.5.2",
+  "checks": {
+    "lld_explicitNulls": {
+      "before": {
+        "0": {
+          "v": 1,
+          "t": 2,
+          "f": "=B1",
+          "s": "st1",
+          "si": "abc",
+          "p": {
+            "id": "d",
+            "documentStyle": {},
+            "body": {
+              "dataStream": "ab\r\n",
+              "textRuns": [],
+              "paragraphs": [
+                {
+                  "startIndex": 2
+                }
+              ]
+            }
+          }
+        },
+        "1": {
+          "v": 2,
+          "t": 2,
+          "f": "=A1",
+          "s": "st1"
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "s": "st1"
+        },
+        "3": {
+          "v": 4,
+          "t": 2,
+          "s": "st1"
+        }
+      },
+      "after": {
+        "A0": {
+          "raw": {
+            "v": "x",
+            "t": 1
+          },
+          "style": null
+        },
+        "A1": {
+          "raw": {
+            "v": "y",
+            "t": 1,
+            "f": "=A1",
+            "s": "st1"
+          },
+          "style": {
+            "it": 1,
+            "bg": {
+              "rgb": "#00ff00"
+            }
+          }
+        },
+        "A2": {
+          "raw": {
+            "v": 3,
+            "t": 2,
+            "s": "rFzu_4"
+          },
+          "style": {
+            "bl": 1
+          }
+        },
+        "A3": {
+          "raw": {
+            "v": 4,
+            "t": 2,
+            "s": "64iANJ"
+          },
+          "style": {
+            "it": 1,
+            "bg": {
+              "rgb": "#00ff00"
+            },
+            "bl": 1
+          }
+        },
+        "A4": {
+          "raw": null,
+          "style": null
+        }
+      }
+    },
+    "formula-ui_explicitNulls": {
+      "before": {
+        "0": {
+          "v": 1,
+          "t": 2,
+          "f": "=B1",
+          "s": "st1",
+          "si": "abc",
+          "p": {
+            "id": "d",
+            "documentStyle": {},
+            "body": {
+              "dataStream": "ab\r\n",
+              "textRuns": [],
+              "paragraphs": [
+                {
+                  "startIndex": 2
+                }
+              ]
+            }
+          }
+        },
+        "1": {
+          "v": 2,
+          "t": 2,
+          "f": "=A1",
+          "s": "st1"
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "s": "st1"
+        },
+        "3": {
+          "v": 4,
+          "t": 2,
+          "s": "st1"
+        }
+      },
+      "after": {
+        "A0": {
+          "raw": {
+            "v": "x",
+            "t": 1
+          },
+          "style": null
+        },
+        "A1": {
+          "raw": {
+            "v": "y",
+            "t": 1,
+            "s": "st1"
+          },
+          "style": {
+            "it": 1,
+            "bg": {
+              "rgb": "#00ff00"
+            }
+          }
+        },
+        "A2": {
+          "raw": {
+            "v": 3,
+            "t": 2,
+            "s": "tpSi3B"
+          },
+          "style": {
+            "bl": 1
+          }
+        },
+        "A3": {
+          "raw": {
+            "v": 4,
+            "t": 2,
+            "s": "dJj8XJ"
+          },
+          "style": {
+            "it": 1,
+            "bg": {
+              "rgb": "#00ff00"
+            },
+            "bl": 1
+          }
+        },
+        "A4": {
+          "raw": null,
+          "style": null
+        }
+      }
+    },
+    "rowColMutations": {
+      "before": {
+        "rowCount": 30,
+        "columnCount": 12,
+        "cellRows": [
+          "0",
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "mergeData": [
+          {
+            "startRow": 0,
+            "endRow": 1,
+            "startColumn": 4,
+            "endColumn": 5
+          }
+        ],
+        "rowData": {
+          "1": {
+            "h": 50
+          }
+        },
+        "columnData": {
+          "6": {
+            "w": 140
+          }
+        },
+        "freeze": {
+          "startRow": 2,
+          "startColumn": -1,
+          "ySplit": 2,
+          "xSplit": 0
+        },
+        "cellA1Row1": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "cellA1Row3": null,
+        "b5f": "=A5"
+      },
+      "insertRows": {
+        "result": true,
+        "state": {
+          "rowCount": 32,
+          "columnCount": 12,
+          "cellRows": [
+            "0",
+            "3",
+            "4",
+            "6",
+            "7"
+          ],
+          "mergeData": [
+            {
+              "startRow": 0,
+              "endRow": 1,
+              "startColumn": 4,
+              "endColumn": 5
+            }
+          ],
+          "rowData": {
+            "3": {
+              "h": 50
+            }
+          },
+          "columnData": {
+            "6": {
+              "w": 140
+            }
+          },
+          "freeze": {
+            "startRow": 2,
+            "startColumn": -1,
+            "ySplit": 2,
+            "xSplit": 0
+          },
+          "cellA1Row1": null,
+          "cellA1Row3": {
+            "v": 99,
+            "t": 2,
+            "f": "=SUM(A1:B1)"
+          },
+          "b5f": "=A5"
+        },
+        "followUps": [],
+        "operations": []
+      },
+      "deleteRows": {
+        "result": true,
+        "state": {
+          "rowCount": 30,
+          "columnCount": 12,
+          "cellRows": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "mergeData": [
+            {
+              "startRow": 0,
+              "endRow": 1,
+              "startColumn": 4,
+              "endColumn": 5
+            }
+          ],
+          "rowData": {
+            "1": {
+              "h": 50
+            }
+          },
+          "columnData": {
+            "6": {
+              "w": 140
+            }
+          },
+          "freeze": {
+            "startRow": 2,
+            "startColumn": -1,
+            "ySplit": 2,
+            "xSplit": 0
+          },
+          "cellA1Row1": {
+            "v": 99,
+            "t": 2,
+            "f": "=SUM(A1:B1)"
+          },
+          "cellA1Row3": null,
+          "b5f": "=A5"
+        },
+        "followUps": [],
+        "operations": []
+      },
+      "insertCols": {
+        "result": true,
+        "state": {
+          "rowCount": 30,
+          "columnCount": 13,
+          "cellRows": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "mergeData": [
+            {
+              "startRow": 0,
+              "endRow": 1,
+              "startColumn": 5,
+              "endColumn": 6
+            }
+          ],
+          "rowData": {
+            "1": {
+              "h": 50
+            }
+          },
+          "columnData": {
+            "7": {
+              "w": 140
+            }
+          },
+          "freeze": {
+            "startRow": 2,
+            "startColumn": -1,
+            "ySplit": 2,
+            "xSplit": 0
+          },
+          "cellA1Row1": {
+            "v": 99,
+            "t": 2,
+            "f": "=SUM(A1:B1)"
+          },
+          "cellA1Row3": null,
+          "b5f": null
+        },
+        "followUps": [],
+        "operations": []
+      },
+      "deleteCols": {
+        "result": true,
+        "state": {
+          "rowCount": 30,
+          "columnCount": 12,
+          "cellRows": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "mergeData": [
+            {
+              "startRow": 0,
+              "endRow": 1,
+              "startColumn": 4,
+              "endColumn": 5
+            }
+          ],
+          "rowData": {
+            "1": {
+              "h": 50
+            }
+          },
+          "columnData": {
+            "6": {
+              "w": 140
+            }
+          },
+          "freeze": {
+            "startRow": 2,
+            "startColumn": -1,
+            "ySplit": 2,
+            "xSplit": 0
+          },
+          "cellA1Row1": {
+            "v": 99,
+            "t": 2,
+            "f": "=SUM(A1:B1)"
+          },
+          "cellA1Row3": null,
+          "b5f": "=A5"
+        },
+        "followUps": [],
+        "operations": []
+      }
+    },
+    "mergesSizesFreeze": {
+      "addMerge": true,
+      "afterAddMerge": [
+        {
+          "startRow": 0,
+          "endRow": 1,
+          "startColumn": 4,
+          "endColumn": 5
+        },
+        {
+          "startRow": 4,
+          "endRow": 5,
+          "startColumn": 0,
+          "endColumn": 1
+        }
+      ],
+      "removeMerge": true,
+      "afterRemoveMerge": [
+        {
+          "startRow": 0,
+          "endRow": 1,
+          "startColumn": 4,
+          "endColumn": 5
+        }
+      ],
+      "removeLoadedMerge": true,
+      "afterRemoveLoadedMerge": [],
+      "colWidth": true,
+      "colWidthShortRange": true,
+      "rowHeight": true,
+      "rowHeightShortRange": true,
+      "sizes": {
+        "colWidths": [
+          80,
+          120,
+          130,
+          80,
+          140
+        ],
+        "rowHeights": [
+          24,
+          24,
+          48,
+          40,
+          24
+        ],
+        "defaults": {
+          "col": 80,
+          "row": 24
+        },
+        "snapshotColumnData": {
+          "1": {
+            "w": 120
+          },
+          "2": {
+            "w": 130
+          },
+          "6": {
+            "w": 140
+          }
+        },
+        "snapshotRowData": {
+          "2": {
+            "h": 48
+          },
+          "3": {
+            "h": 40
+          }
+        }
+      },
+      "freeze21": true,
+      "afterFreeze21": {
+        "startRow": 2,
+        "startColumn": 1,
+        "ySplit": 2,
+        "xSplit": 1
+      },
+      "freezeRowsOnly": true,
+      "afterFreezeRowsOnly": {
+        "startRow": 3,
+        "startColumn": 0,
+        "ySplit": 3,
+        "xSplit": 0
+      },
+      "freeze00": true,
+      "afterFreeze00": {
+        "startRow": 0,
+        "startColumn": 0,
+        "ySplit": 0,
+        "xSplit": 0
+      },
+      "freezeCancelShape": true,
+      "afterFreezeCancelShape": {
+        "startRow": -1,
+        "startColumn": -1,
+        "ySplit": 0,
+        "xSplit": 0
+      }
+    },
+    "formulaUiRemoteInsertRow": {
+      "followUps": [
+        {
+          "id": "formula.mutation.set-formula-calculation-start",
+          "type": "MUTATION",
+          "options": {
+            "onlyLocal": true
+          },
+          "depth": 0
+        }
+      ],
+      "afterEvents": [
+        {
+          "id": "sheet.mutation.insert-row",
+          "options": {
+            "fromCollab": true
+          }
+        },
+        {
+          "id": "formula.mutation.set-formula-calculation-start",
+          "options": {
+            "onlyLocal": true
+          }
+        }
+      ],
+      "c1Before": {
+        "v": 3,
+        "t": 2,
+        "f": "=A1+B1"
+      },
+      "c1AfterShiftedRow": {
+        "v": 3,
+        "t": 2,
+        "f": "=A1+B1"
+      },
+      "b5Before": {
+        "v": 5,
+        "t": 2,
+        "f": "=A5"
+      },
+      "b5After": {
+        "v": 5,
+        "t": 2,
+        "f": "=A5"
+      }
+    },
+    "sheetMutations": {
+      "before": {
+        "order": [
+          "sh1",
+          "sh2",
+          "sh3"
+        ],
+        "names": [
+          "Sheet1",
+          "Sheet2",
+          "Sheet3"
+        ],
+        "active": "sh1"
+      },
+      "insertMinimalError": "TypeError: Cannot read properties of undefined (reading 'xSplit')",
+      "sheetsAfterFailedMinimal": [
+        "Sheet1",
+        "Sheet2",
+        "Sheet3"
+      ],
+      "insertMinimal": true,
+      "afterInsert": {
+        "order": [
+          "sh1",
+          "shNew",
+          "sh2",
+          "sh3"
+        ],
+        "names": [
+          "Sheet1",
+          "New",
+          "Sheet2",
+          "Sheet3"
+        ],
+        "active": "sh1"
+      },
+      "newSheetState": {
+        "keys": [
+          "id",
+          "name",
+          "tabColor",
+          "hidden",
+          "rowCount",
+          "columnCount",
+          "zoomRatio",
+          "scrollTop",
+          "scrollLeft",
+          "defaultColumnWidth",
+          "defaultRowHeight",
+          "showGridlines",
+          "rightToLeft",
+          "freeze",
+          "rowHeader",
+          "columnHeader",
+          "mergeData",
+          "cellData",
+          "rowData",
+          "columnData"
+        ],
+        "rowCount": 15,
+        "columnCount": 7,
+        "hasCellData": true
+      },
+      "activate": "hi",
+      "rename": true,
+      "afterRename": {
+        "order": [
+          "sh1",
+          "shNew",
+          "sh2",
+          "sh3"
+        ],
+        "names": [
+          "Sheet1",
+          "Renamed",
+          "Sheet2",
+          "Sheet3"
+        ],
+        "active": "shNew"
+      },
+      "renameWithOldName": true,
+      "move": true,
+      "afterMove": {
+        "order": [
+          "sh3",
+          "sh1",
+          "shNew",
+          "sh2"
+        ],
+        "names": [
+          "Sheet3",
+          "Sheet1",
+          "Renamed2",
+          "Sheet2"
+        ],
+        "active": "shNew"
+      },
+      "removeActive": true,
+      "afterRemoveActive": {
+        "order": [
+          "sh3",
+          "sh1",
+          "sh2"
+        ],
+        "names": [
+          "Sheet3",
+          "Sheet1",
+          "Sheet2"
+        ],
+        "active": "sh1"
+      }
+    },
+    "followUps": {
+      "setCells-wrapped-text": {
+        "mutation": "sheet.mutation.set-range-values",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "setCells-plain": {
+        "mutation": "sheet.mutation.set-range-values",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "insertRows": {
+        "mutation": "sheet.mutation.insert-row",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "deleteRows": {
+        "mutation": "sheet.mutation.remove-rows",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "insertCols": {
+        "mutation": "sheet.mutation.insert-col",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "deleteCols": {
+        "mutation": "sheet.mutation.remove-col",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "colWidth": {
+        "mutation": "sheet.mutation.set-worksheet-col-width",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "rowHeight": {
+        "mutation": "sheet.mutation.set-worksheet-row-height",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "merge": {
+        "mutation": "sheet.mutation.add-worksheet-merge",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "frozen": {
+        "mutation": "sheet.mutation.set-frozen",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [
+          {
+            "id": "sheet.mutation.set-frozen",
+            "type": "MUTATION",
+            "options": {
+              "fromCollab": true
+            }
+          },
+          {
+            "id": "sheet.command.scroll-view",
+            "type": "COMMAND",
+            "options": {}
+          },
+          {
+            "id": "sheet.mutation.set-frozen",
+            "type": "MUTATION",
+            "options": {
+              "fromCollab": true
+            }
+          },
+          {
+            "id": "sheet.command.scroll-view",
+            "type": "COMMAND",
+            "options": {}
+          }
+        ],
+        "operations": [
+          "sheet.operation.set-scroll"
+        ]
+      },
+      "insertSheet": {
+        "mutation": "sheet.mutation.insert-sheet",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "renameSheet": {
+        "mutation": "sheet.mutation.set-worksheet-name",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "moveSheet": {
+        "mutation": "sheet.mutation.set-worksheet-order",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      },
+      "removeSheet": {
+        "mutation": "sheet.mutation.remove-sheet",
+        "result": true,
+        "followUpsInsideCall": [],
+        "eventsAfterCallReturned": [],
+        "operations": []
+      }
+    }
+  }
+}

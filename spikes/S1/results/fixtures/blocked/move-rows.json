@@ -1,0 +1,235 @@
+{
+  "action": "move-rows",
+  "description": "Select row 2 by its header, then drag the selected header down to between rows 5 and 6",
+  "mode": "blocked",
+  "variant": "lld",
+  "driver": "ui",
+  "univer": "1.5.2",
+  "error": null,
+  "blocking": {
+    "cancelCommands": true,
+    "backstop": "scoped",
+    "undoRedo": true
+  },
+  "cancelledByPrototype": [
+    {
+      "layer": "facade-before",
+      "id": "sheet.command.move-rows"
+    }
+  ],
+  "beforeWithoutAfter": [
+    "sheet.command.move-rows"
+  ],
+  "sheetMutationsExecuted": [],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    "Sheet1",
+    "Sheet2",
+    "Sheet3"
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.move-rows",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.move-rows"
+      ],
+      "params": {
+        "fromRange": {
+          "startRow": 1,
+          "startColumn": 0,
+          "endRow": 1,
+          "endColumn": 11,
+          "rangeType": 1,
+          "unitId": "wb-s1",
+          "sheetId": "sh1"
+        },
+        "toRange": {
+          "startRow": 6,
+          "startColumn": 0,
+          "endRow": 6,
+          "endColumn": 11,
+          "rangeType": 1,
+          "unitId": "wb-s1",
+          "sheetId": "sh1"
+        }
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    "Sheet1",
+    "Sheet2",
+    "Sheet3"
+  ]
+}

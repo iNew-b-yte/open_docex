@@ -1,0 +1,358 @@
+{
+  "probe": "03b-blocked-fixtures",
+  "univer": "1.5.2",
+  "checks": {
+    "reference/hide-row": {
+      "driver": "mixed",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-row-hidden"
+      ],
+      "eventCount": 10
+    },
+    "reference/hide-column": {
+      "driver": "mixed",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-col-hidden"
+      ],
+      "eventCount": 10
+    },
+    "reference/unhide-rows": {
+      "driver": "mixed",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-row-visible"
+      ],
+      "eventCount": 14
+    },
+    "reference/move-rows": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [],
+      "eventCount": 2
+    },
+    "reference/move-columns": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.move-columns"
+      ],
+      "eventCount": 6
+    },
+    "reference/tab-colour": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-tab-color"
+      ],
+      "eventCount": 4
+    },
+    "reference/toggle-gridlines": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.toggle-gridlines"
+      ],
+      "eventCount": 4
+    },
+    "reference/hide-sheet": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-worksheet-hidden"
+      ],
+      "eventCount": 4
+    },
+    "reference/column-style-whole-column-bold": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 8
+    },
+    "reference/row-style-whole-row-fill": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 6
+    },
+    "reference/undo-command": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 2
+    },
+    "reference/undo-ctrl-z": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 16
+    },
+    "reference/redo-ctrl-y": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 16
+    },
+    "reference/undo-toolbar-button": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 2
+    },
+    "reference/rich-text-bold-in-cell-editor": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 104
+    },
+    "blocked/hide-row": {
+      "driver": "mixed",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.hide-row-confirm"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.hide-row-confirm"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/hide-column": {
+      "driver": "mixed",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.hide-col-confirm"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.hide-col-confirm"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/unhide-rows": {
+      "driver": "mixed",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.set-selected-rows-visible"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.set-selected-rows-visible"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/move-rows": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.move-rows"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.move-rows"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/move-columns": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.move-cols"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.move-cols"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/tab-colour": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.set-tab-color"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.set-tab-color"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/toggle-gridlines": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.toggle-gridlines"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.toggle-gridlines"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/hide-sheet": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.set-worksheet-hidden"
+        }
+      ],
+      "beforeWithoutAfter": [
+        "sheet.command.set-worksheet-hidden"
+      ],
+      "sheetMutationsExecuted": [],
+      "eventCount": 1
+    },
+    "blocked/column-style-whole-column-bold": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 8
+    },
+    "blocked/row-style-whole-row-fill": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 6
+    },
+    "blocked/undo-command": {
+      "driver": "command",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before-undo",
+          "id": "univer.command.undo"
+        }
+      ],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [],
+      "eventCount": 0
+    },
+    "blocked/undo-ctrl-z": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before-undo",
+          "id": "univer.command.undo"
+        }
+      ],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [],
+      "eventCount": 6
+    },
+    "blocked/redo-ctrl-y": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before-redo",
+          "id": "univer.command.redo"
+        }
+      ],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [],
+      "eventCount": 6
+    },
+    "blocked/undo-toolbar-button": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [
+        {
+          "layer": "facade-before-undo",
+          "id": "univer.command.undo"
+        }
+      ],
+      "beforeWithoutAfter": [],
+      "sheetMutationsExecuted": [],
+      "eventCount": 0
+    },
+    "blocked/rich-text-bold-in-cell-editor": {
+      "driver": "ui",
+      "error": null,
+      "cancelledByPrototype": [],
+      "beforeWithoutAfter": [
+        "doc.command.set-inline-format-bold"
+      ],
+      "sheetMutationsExecuted": [
+        "sheet.mutation.set-range-values"
+      ],
+      "eventCount": 93
+    }
+  }
+}

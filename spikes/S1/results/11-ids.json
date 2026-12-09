@@ -1,0 +1,465 @@
+{
+  "probe": "11-ids",
+  "univer": "1.5.2",
+  "checks": {
+    "mutationIds": {
+      "sheet.mutation.set-range-values": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "subUnitId",
+          "cellValue"
+        ],
+        "recordedInFixtures": 56,
+        "observedParamKeys": [
+          "cellValue",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.insert-row": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "range"
+        ],
+        "recordedInFixtures": 4,
+        "observedParamKeys": [
+          "range",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.remove-rows": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "range"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "range",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.insert-col": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "range"
+        ],
+        "recordedInFixtures": 3,
+        "observedParamKeys": [
+          "range",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.remove-col": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "range"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "range",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.add-worksheet-merge": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "ranges"
+        ],
+        "recordedInFixtures": 3,
+        "observedParamKeys": [
+          "ranges",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.remove-worksheet-merge": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "ranges"
+        ],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "ranges",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-col-width": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "ranges",
+          "colWidth"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "colWidth",
+          "ranges",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-row-height": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "ranges",
+          "rowHeight"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "ranges",
+          "rowHeight",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-frozen": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "startRow",
+          "startColumn",
+          "xSplit",
+          "ySplit"
+        ],
+        "recordedInFixtures": 4,
+        "observedParamKeys": [
+          "startColumn",
+          "startRow",
+          "subUnitId",
+          "trigger",
+          "unitId",
+          "xSplit",
+          "ySplit"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.insert-sheet": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "index",
+          "sheet"
+        ],
+        "recordedInFixtures": 3,
+        "observedParamKeys": [
+          "index",
+          "sheet",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.remove-sheet": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "subUnitId"
+        ],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "subUnitId",
+          "subUnitName",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-name": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "subUnitId",
+          "name"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "name",
+          "oldName",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-order": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "subUnitId",
+          "toOrder"
+        ],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "fromOrder",
+          "subUnitId",
+          "toOrder",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.move-range": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "from",
+          "to"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "from",
+          "fromRange",
+          "to",
+          "toRange",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-row-count": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "rowCount"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "rowCount",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-column-count": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [
+          "columnCount"
+        ],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "columnCount",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set.numfmt": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 0,
+        "observedParamKeys": [],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.remove.numfmt": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 0,
+        "observedParamKeys": [],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-row-auto-height": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "rowsAutoHeightInfo",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-row-is-auto-height": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 2,
+        "observedParamKeys": [
+          "autoHeightInfo",
+          "ranges",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-row-hidden": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "ranges",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-col-hidden": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "ranges",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-row-data": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 0,
+        "observedParamKeys": [],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-col-data": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 0,
+        "observedParamKeys": [],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.move-rows": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 0,
+        "observedParamKeys": [],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.move-columns": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "sourceRange",
+          "subUnitId",
+          "targetRange",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-tab-color": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "color",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.set-worksheet-hidden": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "hidden",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      },
+      "sheet.mutation.toggle-gridlines": {
+        "registered": true,
+        "type": "MUTATION",
+        "lldNamedParams": [],
+        "recordedInFixtures": 1,
+        "observedParamKeys": [
+          "showGridlines",
+          "subUnitId",
+          "trigger",
+          "unitId"
+        ],
+        "lldParamsMissing": []
+      }
+    },
+    "scrolledFreezeAndRowCount": {
+      "scrolledFreezeMutation": [
+        {
+          "unitId": "wb-s1",
+          "subUnitId": "sh1",
+          "startRow": 19,
+          "startColumn": 2,
+          "xSplit": 2,
+          "ySplit": 9,
+          "trigger": "sheet.command.set-selection-frozen"
+        }
+      ],
+      "scrolledFreezeState": {
+        "startRow": 19,
+        "startColumn": 2,
+        "ySplit": 9,
+        "xSplit": 2
+      },
+      "afterDecrease": {
+        "rowCount": 20,
+        "row28": {
+          "0": {
+            "v": "row29",
+            "t": 1
+          }
+        }
+      },
+      "afterIncrease": {
+        "rowCount": 100,
+        "row28": {
+          "0": {
+            "v": "row29",
+            "t": 1
+          }
+        }
+      }
+    }
+  }
+}

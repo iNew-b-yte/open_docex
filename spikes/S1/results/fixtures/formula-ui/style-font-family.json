@@ -1,0 +1,473 @@
+{
+  "action": "style-font-family",
+  "description": "Select A1, font family Times New Roman",
+  "variant": "formula-ui",
+  "driver": "command",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "doc.mutation.rich-text-editing",
+    "sheet.mutation.set-range-values"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.set-range-font-family",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.set-range-font-family"
+      ],
+      "params": {
+        "value": "Times New Roman"
+      }
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.command.set-font-family",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family"
+      ],
+      "params": {
+        "value": "Times New Roman"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "sheet.command.set-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style"
+      ],
+      "params": {
+        "style": {
+          "type": "ff",
+          "value": "Times New Roman"
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "subUnitId": "sh1",
+        "unitId": "wb-s1",
+        "cellValue": {
+          "0": {
+            "0": {
+              "s": {
+                "ff": "Times New Roman"
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.set-style"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1161
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 1747
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 2076
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1161
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "subUnitId": "sh1",
+        "unitId": "wb-s1",
+        "cellValue": {
+          "0": {
+            "0": {
+              "s": {
+                "ff": "Times New Roman"
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.set-style"
+      }
+    },
+    {
+      "seq": 10,
+      "phase": "after",
+      "id": "sheet.command.set-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "C:sheet.command.set-style",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "style": {
+          "type": "ff",
+          "value": "Times New Roman"
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 12,
+      "phase": "after",
+      "id": "sheet.command.set-font-family",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.set-range-font-family",
+        "C:sheet.command.set-font-family"
+      ],
+      "params": {
+        "value": "Times New Roman"
+      }
+    },
+    {
+      "seq": 13,
+      "phase": "after",
+      "id": "sheet.command.set-range-font-family",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.set-range-font-family"
+      ],
+      "params": {
+        "value": "Times New Roman"
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2,
+          "s": "8LidiD"
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

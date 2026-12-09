@@ -1,0 +1,705 @@
+{
+  "probe": "06-blocking",
+  "univer": "1.5.2",
+  "checks": {
+    "menuIdsInSchema": {
+      "hide-rows-cols": {
+        "sheet.command.hide-row-confirm": [
+          "contextMenu.rowHeader"
+        ],
+        "sheet.command.hide-col-confirm": [
+          "contextMenu.colHeader"
+        ],
+        "sheet.command.set-selected-rows-visible": [
+          "contextMenu.rowHeader"
+        ],
+        "sheet.command.set-selected-cols-visible": [
+          "contextMenu.colHeader"
+        ]
+      },
+      "tab-colour": {
+        "sheet.command.set-tab-color": [
+          "contextMenu.footerTabs"
+        ]
+      },
+      "gridlines": {
+        "sheet.command.toggle-gridlines": [
+          "ribbon.view",
+          "contextMenu.footerMenu"
+        ]
+      },
+      "hide-sheet": {
+        "sheet.command.set-worksheet-hidden": [
+          "contextMenu.footerTabs"
+        ]
+      },
+      "copy-sheet (not in L-17; copy-worksheet-end is unmapped)": {
+        "sheet.command.copy-sheet": [
+          "contextMenu.footerTabs"
+        ]
+      },
+      "row-col-size-by-menu (mapped, keep)": {
+        "sheet.command.set-row-height": [
+          "contextMenu.rowHeader"
+        ],
+        "sheet.command.set-worksheet-col-width": [
+          "contextMenu.colHeader"
+        ]
+      },
+      "undo-redo": {
+        "univer.command.undo": [
+          "ribbon.start"
+        ],
+        "univer.command.redo": [
+          "ribbon.start"
+        ]
+      },
+      "protection (not in V2)": {
+        "sheet.contextMenu.permission": [
+          "contextMenu.mainArea",
+          "contextMenu.rowHeader",
+          "contextMenu.colHeader"
+        ],
+        "sheet.command.add-range-protection-from-toolbar": [
+          "ribbon.start"
+        ],
+        "sheet.command.add-range-protection-from-sheet-bar": [
+          "contextMenu.footerTabs"
+        ],
+        "sheet.command.delete-worksheet-protection-from-sheet-bar": [
+          "contextMenu.footerTabs"
+        ],
+        "sheet.command.change-sheet-protection-from-sheet-bar": [
+          "contextMenu.footerTabs"
+        ],
+        "sheet.command.view-sheet-permission-from-sheet-bar": [
+          "contextMenu.footerTabs"
+        ]
+      },
+      "docs menus visible in a cell (rich text)": {
+        "doc.command.set-inline-format-bold": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-italic": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-underline": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-strikethrough": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-subscript": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-superscript": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-fontsize": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-font-family": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-text-color": [
+          "ribbon.start"
+        ],
+        "doc.command.set-inline-format-text-background-color": [
+          "ribbon.start"
+        ],
+        "doc.command.set-paragraph-named-style": [
+          "ribbon.start"
+        ],
+        "doc.command.order-list": [
+          "ribbon.start"
+        ],
+        "doc.command.bullet-list": [
+          "ribbon.start"
+        ],
+        "doc.command.check-list": [
+          "ribbon.start"
+        ],
+        "doc.command.align-action": [
+          "ribbon.start"
+        ]
+      }
+    },
+    "menuDomWithoutHiding": {
+      "tabMenu": [
+        "Delete",
+        "Copy",
+        "Rename",
+        "Change color",
+        "Hide",
+        "Unhide",
+        "Protect Worksheet",
+        "Unprotect Worksheet",
+        "Change Worksheet Permissions",
+        "View All Protection Ranges"
+      ],
+      "rowHeaderMenu": [
+        "Copy",
+        "Cut",
+        "Paste",
+        "Copy Special",
+        "Paste Special",
+        "Clear",
+        "Insert",
+        "rows above",
+        "Insert",
+        "rows after",
+        "Delete Selected Row",
+        "Hide Selected Row",
+        "Row Height",
+        "px",
+        "Fit for data",
+        "Freeze",
+        "Protect Rows And Columns"
+      ],
+      "colHeaderMenu": [
+        "Copy",
+        "Cut",
+        "Paste",
+        "Copy Special",
+        "Paste Special",
+        "Clear",
+        "Insert",
+        "cols left",
+        "Insert",
+        "cols right",
+        "Hide Selected Column",
+        "Delete Selected Column",
+        "Column Width",
+        "px",
+        "Fit for data",
+        "Freeze",
+        "Protect Rows And Columns"
+      ],
+      "cellMenu": [
+        "Copy",
+        "Cut",
+        "Paste",
+        "Copy Special",
+        "Paste Special",
+        "Clear",
+        "Insert",
+        "Delete",
+        "Freeze",
+        "Protect Rows And Columns"
+      ],
+      "viewTabButtons": [
+        "Freeze",
+        "Zoom",
+        "Toggle Gridlines",
+        "Fullscreen"
+      ],
+      "startTabButtons": [
+        "Undo",
+        "Redo",
+        "Format Painter",
+        "Clear formatting",
+        "Paste",
+        "Font",
+        "Font",
+        "Font size",
+        "Font size",
+        "Increase font size",
+        "Decrease font size",
+        "Bold",
+        "Italic",
+        "Underline",
+        "Strikethrough",
+        "Text color",
+        "Text color More",
+        "Fill color",
+        "Fill color More",
+        "Border",
+        "Border More",
+        "Horizontal align",
+        "Vertical align",
+        "Text wrap",
+        "Shrink to fit",
+        "Text rotate",
+        "Merge cells",
+        "More"
+      ]
+    },
+    "menuDomWithHiding": {
+      "tabMenu": [
+        "Delete",
+        "Rename",
+        "Unhide"
+      ],
+      "rowHeaderMenu": [
+        "Copy",
+        "Cut",
+        "Paste",
+        "Copy Special",
+        "Paste Special",
+        "Clear",
+        "Insert",
+        "rows above",
+        "Insert",
+        "rows after",
+        "Delete Selected Row",
+        "Row Height",
+        "px",
+        "Fit for data",
+        "Freeze"
+      ],
+      "colHeaderMenu": [
+        "Copy",
+        "Cut",
+        "Paste",
+        "Copy Special",
+        "Paste Special",
+        "Clear",
+        "Insert",
+        "cols left",
+        "Insert",
+        "cols right",
+        "Delete Selected Column",
+        "Column Width",
+        "px",
+        "Fit for data",
+        "Freeze"
+      ],
+      "cellMenu": [
+        "Copy",
+        "Cut",
+        "Paste",
+        "Copy Special",
+        "Paste Special",
+        "Clear",
+        "Insert",
+        "Delete",
+        "Freeze"
+      ],
+      "viewTabButtons": [
+        "Freeze",
+        "Zoom",
+        "Fullscreen"
+      ],
+      "startTabButtons": [
+        "Format Painter",
+        "Clear formatting",
+        "Paste",
+        "Font",
+        "Font",
+        "Font size",
+        "Font size",
+        "Increase font size",
+        "Decrease font size",
+        "Bold",
+        "Italic",
+        "Underline",
+        "Strikethrough",
+        "Text color",
+        "Text color More",
+        "Fill color",
+        "Fill color More",
+        "Border",
+        "Border More",
+        "Horizontal align",
+        "Vertical align",
+        "Text wrap",
+        "Shrink to fit",
+        "Text rotate",
+        "Merge cells",
+        "Toggle Shortcut Panel",
+        "Search features"
+      ]
+    },
+    "menuItemsRemovedByHiding": {
+      "tabMenu": [
+        "Copy",
+        "Change color",
+        "Hide",
+        "Protect Worksheet",
+        "Unprotect Worksheet",
+        "Change Worksheet Permissions",
+        "View All Protection Ranges"
+      ],
+      "rowHeaderMenu": [
+        "Hide Selected Row",
+        "Protect Rows And Columns"
+      ],
+      "colHeaderMenu": [
+        "Hide Selected Column",
+        "Protect Rows And Columns"
+      ],
+      "cellMenu": [
+        "Protect Rows And Columns"
+      ],
+      "viewTabButtons": [
+        "Toggle Gridlines"
+      ],
+      "startTabButtons": [
+        "Undo",
+        "Redo",
+        "More"
+      ]
+    },
+    "eventCancelFacade": {
+      "controlResult": true,
+      "controlTabColor": "#ff0000",
+      "blockedResult": false,
+      "blockedTabColor": "",
+      "blockedEvents": [
+        {
+          "phase": "before",
+          "id": "sheet.command.set-tab-color",
+          "type": "COMMAND"
+        }
+      ],
+      "log": [
+        {
+          "layer": "facade-before",
+          "id": "sheet.command.set-tab-color"
+        }
+      ],
+      "allowedResult": true
+    },
+    "mutationCancel": {
+      "directMutationResult": false,
+      "directMutationTabColor": "",
+      "directMutationLog": [
+        {
+          "layer": "service-backstop-scoped",
+          "id": "sheet.mutation.set-tab-color",
+          "unitId": "wb-s1"
+        }
+      ],
+      "commandResult": false,
+      "commandTabColor": "",
+      "copySheetResult": true,
+      "copySheet": {
+        "sheetsBefore": [
+          "Sheet1",
+          "Sheet2",
+          "Sheet3"
+        ],
+        "sheetsAfter": [
+          "Sheet1",
+          "Sheet1 (Copy)",
+          "Sheet2",
+          "Sheet3"
+        ],
+        "events": [
+          {
+            "id": "sheet.command.copy-sheet",
+            "type": "COMMAND",
+            "options": {}
+          },
+          {
+            "id": "sheet.mutation.insert-sheet",
+            "type": "MUTATION",
+            "options": {}
+          }
+        ],
+        "executed": [
+          "sheet.mutation.insert-sheet",
+          "sheet.command.copy-sheet"
+        ],
+        "log": [
+          {
+            "layer": "service-backstop-scoped",
+            "id": "sheet.mutation.set-tab-color",
+            "unitId": "wb-s1"
+          },
+          {
+            "layer": "service-backstop-scoped",
+            "id": "sheet.mutation.set-tab-color",
+            "unitId": "wb-s1"
+          }
+        ]
+      },
+      "wholeColumnBoldUnblocked": {
+        "events": [
+          {
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {}
+          },
+          {
+            "id": "sheet.command.set-style",
+            "type": "COMMAND",
+            "options": {}
+          },
+          {
+            "id": "sheet.command.set-bold",
+            "type": "COMMAND",
+            "options": {}
+          },
+          {
+            "id": "sheet.command.set-range-bold",
+            "type": "COMMAND",
+            "options": {}
+          }
+        ]
+      },
+      "wholeColumnBoldBlocked": {
+        "events": [
+          {
+            "id": "sheet.mutation.set-range-values",
+            "type": "MUTATION",
+            "options": {}
+          },
+          {
+            "id": "sheet.command.set-style",
+            "type": "COMMAND",
+            "options": {}
+          },
+          {
+            "id": "sheet.command.set-bold",
+            "type": "COMMAND",
+            "options": {}
+          },
+          {
+            "id": "sheet.command.set-range-bold",
+            "type": "COMMAND",
+            "options": {}
+          }
+        ],
+        "log": []
+      }
+    },
+    "backstopVsCellEditor": {
+      "off": {
+        "cellAfterTyping": {
+          "v": "abc",
+          "s": "iKpbli",
+          "t": 1
+        },
+        "cancelled": {}
+      },
+      "literal": {
+        "cellAfterTyping": null,
+        "cancelled": {
+          "doc.mutation.rich-text-editing": 5
+        }
+      },
+      "scoped": {
+        "cellAfterTyping": {
+          "v": "abc",
+          "s": "5JQauH",
+          "t": 1
+        },
+        "cancelled": {}
+      }
+    },
+    "undoRedo": {
+      "unblocked": {
+        "afterBold": "Cidsqs",
+        "commandUndoReturned": true,
+        "afterCommandUndo": null,
+        "afterToolbarButtonUndo": null,
+        "afterCtrlZ": null,
+        "redoCommandReturned": true,
+        "afterCtrlY": "Cidsqs",
+        "facadeBeforeCommandExecuteSawUndoRedo": [],
+        "log": {}
+      },
+      "facadeBeforeUndoRedoOnly": {
+        "afterBold": "rHpEv2",
+        "commandUndoReturned": false,
+        "afterCommandUndo": "rHpEv2",
+        "afterToolbarButtonUndo": "rHpEv2",
+        "afterCtrlZ": "rHpEv2",
+        "redoCommandReturned": false,
+        "afterCtrlY": "rHpEv2",
+        "facadeBeforeCommandExecuteSawUndoRedo": [],
+        "log": {
+          "facade-before-undo": 3,
+          "facade-before-redo": 2
+        }
+      }
+    },
+    "undoRedoServiceLayer": {
+      "afterBold": "l8KpI7",
+      "undoCommandReturned": false,
+      "afterUndoCommand": "l8KpI7",
+      "afterUndoButton": "l8KpI7",
+      "afterCtrlZ": "l8KpI7",
+      "log": [
+        {
+          "layer": "service-before-undo-redo",
+          "id": "univer.command.undo"
+        },
+        {
+          "layer": "service-before-undo-redo",
+          "id": "univer.command.undo"
+        },
+        {
+          "layer": "service-before-undo-redo",
+          "id": "univer.command.undo"
+        }
+      ],
+      "editorTextAfterCtrlZ": "abc"
+    },
+    "richTextInCell": {
+      "wholeTextUnblocked": {
+        "commandsOnCtrlB": [
+          "sheet.command.set-range-bold",
+          "doc.command.set-inline-format-bold",
+          "doc.command.set-inline-format",
+          "doc.mutation.rich-text-editing",
+          "doc.mutation.rich-text-editing",
+          "doc.command.set-input-style"
+        ],
+        "cellRaw": {
+          "v": "abc",
+          "s": "-i0muF",
+          "t": 1
+        },
+        "cellStyle": {
+          "bl": 1,
+          "cl": {
+            "rgb": "#1B1C1F"
+          }
+        }
+      },
+      "partialTextUnblocked": {
+        "commandsOnCtrlB": [
+          "sheet.command.set-range-bold",
+          "doc.command.set-inline-format-bold",
+          "doc.command.set-inline-format",
+          "doc.mutation.rich-text-editing",
+          "doc.mutation.rich-text-editing",
+          "doc.command.set-input-style"
+        ],
+        "cellRaw": {
+          "p": {
+            "id": "__INTERNAL_EDITOR__DOCS_NORMAL",
+            "body": {
+              "dataStream": "abc\r\n",
+              "textRuns": [
+                {
+                  "st": 0,
+                  "ed": 1,
+                  "ts": {
+                    "cl": {
+                      "rgb": "#1B1C1F"
+                    }
+                  }
+                },
+                {
+                  "st": 1,
+                  "ed": 2,
+                  "ts": {
+                    "cl": {
+                      "rgb": "#1B1C1F"
+                    },
+                    "bl": 1
+                  }
+                },
+                {
+                  "st": 2,
+                  "ed": 3,
+                  "ts": {
+                    "cl": {
+                      "rgb": "#1B1C1F"
+                    }
+                  }
+                }
+              ],
+              "customBlocks": [],
+              "customDecorations": [],
+              "customRanges": [],
+              "paragraphs": [
+                {
+                  "startIndex": 3,
+                  "paragraphId": "para_Vzs8DAk6J2TU",
+                  "paragraphStyle": {
+                    "horizontalAlign": 0
+                  }
+                }
+              ],
+              "sectionBreaks": [
+                {
+                  "sectionId": "section_KsIMHFPe-3K_",
+                  "startIndex": 4
+                }
+              ]
+            },
+            "drawings": {},
+            "drawingsOrder": [],
+            "footers": {},
+            "headers": {},
+            "tableSource": {},
+            "documentStyle": {
+              "pageSize": {
+                "width": 80,
+                "height": null
+              },
+              "documentFlavor": 0,
+              "marginTop": 6,
+              "marginBottom": 2,
+              "marginRight": 2,
+              "marginLeft": 2,
+              "autoHyphenation": 1,
+              "doNotHyphenateCaps": 0,
+              "consecutiveHyphenLimit": 2,
+              "defaultHeaderId": "",
+              "defaultFooterId": "",
+              "evenPageHeaderId": "",
+              "evenPageFooterId": "",
+              "firstPageHeaderId": "",
+              "firstPageFooterId": "",
+              "evenAndOddHeaders": 0,
+              "useFirstPageHeaderFooter": 0,
+              "marginHeader": 30,
+              "marginFooter": 30,
+              "textStyle": {},
+              "defaultParagraphStyle": {
+                "horizontalAlign": 0
+              },
+              "paragraphLineGapDefault": 0,
+              "renderConfig": {
+                "horizontalAlign": 0,
+                "verticalAlign": 0,
+                "centerAngle": 0,
+                "vertexAngle": 0,
+                "wrapStrategy": 0,
+                "isRenderStyle": 1
+              }
+            }
+          }
+        },
+        "cellStyle": null
+      },
+      "partialTextDocCommandsCancelled": {
+        "commandsOnCtrlB": [
+          "sheet.command.set-range-bold",
+          "doc.command.set-inline-format-bold"
+        ],
+        "cellRaw": {
+          "v": "abc",
+          "s": "oDIHX5",
+          "t": 1
+        },
+        "cellStyle": {
+          "cl": {
+            "rgb": "#1B1C1F"
+          }
+        }
+      }
+    },
+    "readOnlyBackstop": {
+      "localCommandResult": false,
+      "afterLocal": null,
+      "remoteResult": true,
+      "afterRemote": {
+        "v": "remote",
+        "t": 1
+      },
+      "log": [
+        {
+          "layer": "service-backstop-scoped",
+          "id": "sheet.mutation.set-range-values",
+          "unitId": "wb-s1"
+        }
+      ]
+    }
+  }
+}

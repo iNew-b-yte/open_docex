@@ -1,0 +1,319 @@
+{
+  "action": "clear-content-delete-key",
+  "description": "Click D1, press Delete",
+  "variant": "lld",
+  "driver": "ui",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 0,
+          "actualColumn": 3,
+          "isMerged": false,
+          "startRow": 0,
+          "startColumn": 3,
+          "endRow": 0,
+          "endColumn": 3,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "after",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 0,
+          "actualColumn": 3,
+          "isMerged": false,
+          "startRow": 0,
+          "startColumn": 3,
+          "endRow": 0,
+          "endColumn": 3,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

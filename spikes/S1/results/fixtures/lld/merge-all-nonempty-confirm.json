@@ -1,0 +1,500 @@
+{
+  "action": "merge-all-nonempty-confirm",
+  "description": "Select A5:B6 (cells with data), merge all: Univer asks for confirmation; the dialog is accepted",
+  "variant": "lld",
+  "driver": "ui",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "sheet.mutation.set-range-values",
+    "sheet.mutation.add-worksheet-merge"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.add-worksheet-merge-all",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all"
+      ]
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.command.add-worksheet-merge",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge"
+      ],
+      "params": {
+        "selections": [
+          {
+            "startRow": 4,
+            "startColumn": 0,
+            "endRow": 5,
+            "endColumn": 1,
+            "startAbsoluteRefType": 0,
+            "endAbsoluteRefType": 0,
+            "rangeType": 0,
+            "unitId": "wb-s1",
+            "sheetId": "sh1"
+          }
+        ],
+        "unitId": "wb-s1",
+        "subUnitId": "sh1"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "4": {
+            "0": {
+              "v": "row5",
+              "t": 1
+            },
+            "1": null
+          },
+          "5": {
+            "0": null
+          }
+        },
+        "trigger": "sheet.command.add-worksheet-merge"
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "4": {
+            "0": {
+              "v": "row5",
+              "t": 1
+            },
+            "1": null
+          },
+          "5": {
+            "0": null
+          }
+        },
+        "trigger": "sheet.command.add-worksheet-merge"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "before",
+      "id": "sheet.mutation.add-worksheet-merge",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge",
+        "M:sheet.mutation.add-worksheet-merge"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "ranges": [
+          {
+            "startRow": 4,
+            "startColumn": 0,
+            "endRow": 5,
+            "endColumn": 1,
+            "startAbsoluteRefType": 0,
+            "endAbsoluteRefType": 0,
+            "rangeType": 0,
+            "unitId": "wb-s1",
+            "sheetId": "sh1"
+          }
+        ],
+        "trigger": "sheet.command.add-worksheet-merge"
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "after",
+      "id": "sheet.mutation.add-worksheet-merge",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge",
+        "M:sheet.mutation.add-worksheet-merge"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "ranges": [
+          {
+            "startRow": 4,
+            "startColumn": 0,
+            "endRow": 5,
+            "endColumn": 1,
+            "startAbsoluteRefType": 0,
+            "endAbsoluteRefType": 0,
+            "rangeType": 0,
+            "unitId": "wb-s1",
+            "sheetId": "sh1"
+          }
+        ],
+        "trigger": "sheet.command.add-worksheet-merge"
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "type": 3,
+        "selections": [
+          {
+            "range": {
+              "startRow": 4,
+              "startColumn": 0,
+              "endRow": 5,
+              "endColumn": 1,
+              "startAbsoluteRefType": 0,
+              "endAbsoluteRefType": 0,
+              "rangeType": 0,
+              "unitId": "wb-s1",
+              "sheetId": "sh1"
+            },
+            "style": null,
+            "primary": {
+              "startRow": 4,
+              "startColumn": 0,
+              "endRow": 5,
+              "endColumn": 1,
+              "actualRow": 4,
+              "actualColumn": 0,
+              "isMerged": true,
+              "isMergedMainCell": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "type": 3,
+        "selections": [
+          {
+            "range": {
+              "startRow": 4,
+              "startColumn": 0,
+              "endRow": 5,
+              "endColumn": 1,
+              "startAbsoluteRefType": 0,
+              "endAbsoluteRefType": 0,
+              "rangeType": 0,
+              "unitId": "wb-s1",
+              "sheetId": "sh1"
+            },
+            "style": null,
+            "primary": {
+              "startRow": 4,
+              "startColumn": 0,
+              "endRow": 5,
+              "endColumn": 1,
+              "actualRow": 4,
+              "actualColumn": 0,
+              "isMerged": true,
+              "isMergedMainCell": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "after",
+      "id": "sheet.command.add-worksheet-merge",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all",
+        "C:sheet.command.add-worksheet-merge"
+      ],
+      "params": {
+        "selections": [
+          {
+            "startRow": 4,
+            "startColumn": 0,
+            "endRow": 5,
+            "endColumn": 1,
+            "startAbsoluteRefType": 0,
+            "endAbsoluteRefType": 0,
+            "rangeType": 0,
+            "unitId": "wb-s1",
+            "sheetId": "sh1"
+          }
+        ],
+        "unitId": "wb-s1",
+        "subUnitId": "sh1"
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "after",
+      "id": "sheet.command.add-worksheet-merge-all",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.add-worksheet-merge-all"
+      ]
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      },
+      {
+        "startRow": 4,
+        "startColumn": 0,
+        "endRow": 5,
+        "endColumn": 1,
+        "startAbsoluteRefType": 0,
+        "endAbsoluteRefType": 0,
+        "rangeType": 0,
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

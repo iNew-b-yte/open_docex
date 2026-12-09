@@ -1,0 +1,645 @@
+{
+  "action": "sheet-copy",
+  "description": "Copy Sheet1 (sheet.command.copy-sheet)",
+  "variant": "lld",
+  "driver": "command",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "sheet.mutation.insert-sheet"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.command.copy-sheet",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.copy-sheet"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1"
+      }
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.mutation.insert-sheet",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "M:sheet.mutation.insert-sheet"
+      ],
+      "params": {
+        "index": 1,
+        "sheet": {
+          "id": "glzPf4M2wixOtfew8p-nO",
+          "name": "Sheet1 (Copy)",
+          "tabColor": "",
+          "hidden": 0,
+          "rowCount": 30,
+          "columnCount": 12,
+          "zoomRatio": 1,
+          "scrollTop": 0,
+          "scrollLeft": 0,
+          "defaultColumnWidth": 80,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "rowHeader": {
+            "width": 46,
+            "hidden": 0
+          },
+          "columnHeader": {
+            "height": 20,
+            "hidden": 0
+          },
+          "mergeData": [
+            {
+              "startRow": 0,
+              "startColumn": 4,
+              "endRow": 1,
+              "endColumn": 5
+            }
+          ],
+          "cellData": {
+            "0": {
+              "0": {
+                "v": 1,
+                "t": 2
+              },
+              "1": {
+                "v": 2,
+                "t": 2
+              },
+              "2": {
+                "v": 3,
+                "t": 2,
+                "f": "=A1+B1"
+              },
+              "3": {
+                "v": "hello",
+                "t": 1
+              }
+            },
+            "1": {
+              "0": {
+                "v": 99,
+                "t": 2,
+                "f": "=SUM(A1:B1)"
+              },
+              "1": {
+                "s": "st1",
+                "v": "styled",
+                "t": 1
+              }
+            },
+            "2": {
+              "0": {
+                "f": "=1+1"
+              }
+            },
+            "4": {
+              "0": {
+                "v": "row5",
+                "t": 1
+              },
+              "1": {
+                "v": 5,
+                "t": 2,
+                "f": "=A5"
+              }
+            },
+            "5": {
+              "0": {
+                "v": "row6",
+                "t": 1
+              }
+            }
+          },
+          "rowData": {},
+          "columnData": {
+            "6": {
+              "w": 140
+            }
+          }
+        },
+        "unitId": "wb-s1",
+        "trigger": "sheet.command.copy-sheet"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "sheet.operation.set-worksheet-active",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "M:sheet.mutation.insert-sheet",
+        "O:sheet.operation.set-worksheet-active"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "glzPf4M2wixOtfew8p-nO"
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "after",
+      "id": "sheet.mutation.insert-sheet",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "M:sheet.mutation.insert-sheet",
+        "O:sheet.operation.set-worksheet-active"
+      ],
+      "params": {
+        "index": 1,
+        "sheet": {
+          "id": "glzPf4M2wixOtfew8p-nO",
+          "name": "Sheet1 (Copy)",
+          "tabColor": "",
+          "hidden": 0,
+          "rowCount": 30,
+          "columnCount": 12,
+          "zoomRatio": 1,
+          "scrollTop": 0,
+          "scrollLeft": 0,
+          "defaultColumnWidth": 80,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "rowHeader": {
+            "width": 46,
+            "hidden": 0
+          },
+          "columnHeader": {
+            "height": 20,
+            "hidden": 0
+          },
+          "mergeData": [
+            {
+              "startRow": 0,
+              "startColumn": 4,
+              "endRow": 1,
+              "endColumn": 5
+            }
+          ],
+          "cellData": {
+            "0": {
+              "0": {
+                "v": 1,
+                "t": 2
+              },
+              "1": {
+                "v": 2,
+                "t": 2
+              },
+              "2": {
+                "v": 3,
+                "t": 2,
+                "f": "=A1+B1"
+              },
+              "3": {
+                "v": "hello",
+                "t": 1
+              }
+            },
+            "1": {
+              "0": {
+                "v": 99,
+                "t": 2,
+                "f": "=SUM(A1:B1)"
+              },
+              "1": {
+                "s": "st1",
+                "v": "styled",
+                "t": 1
+              }
+            },
+            "2": {
+              "0": {
+                "f": "=1+1"
+              }
+            },
+            "4": {
+              "0": {
+                "v": "row5",
+                "t": 1
+              },
+              "1": {
+                "v": 5,
+                "t": 2,
+                "f": "=A5"
+              }
+            },
+            "5": {
+              "0": {
+                "v": "row6",
+                "t": 1
+              }
+            }
+          },
+          "rowData": {},
+          "columnData": {
+            "6": {
+              "w": 140
+            }
+          }
+        },
+        "unitId": "wb-s1",
+        "trigger": "sheet.command.copy-sheet"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "O:sheet.operation.set-worksheet-active",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "glzPf4M2wixOtfew8p-nO",
+        "selections": [
+          {
+            "range": {
+              "startRow": 0,
+              "startColumn": 0,
+              "endRow": 0,
+              "endColumn": 0,
+              "rangeType": 0
+            },
+            "primary": {
+              "actualRow": 0,
+              "actualColumn": 0,
+              "startRow": 0,
+              "startColumn": 0,
+              "endRow": 0,
+              "endColumn": 0,
+              "isMerged": false,
+              "isMergedMainCell": false
+            },
+            "style": null
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "before",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "O:sheet.operation.set-worksheet-active",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 0,
+          "actualColumn": 0,
+          "isMerged": false,
+          "startRow": 0,
+          "startColumn": 0,
+          "endRow": 0,
+          "endColumn": 0,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "glzPf4M2wixOtfew8p-nO"
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "O:sheet.operation.set-worksheet-active",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "glzPf4M2wixOtfew8p-nO",
+        "selections": [
+          {
+            "range": {
+              "startRow": 0,
+              "startColumn": 0,
+              "endRow": 0,
+              "endColumn": 0,
+              "rangeType": 0
+            },
+            "primary": {
+              "actualRow": 0,
+              "actualColumn": 0,
+              "startRow": 0,
+              "startColumn": 0,
+              "endRow": 0,
+              "endColumn": 0,
+              "isMerged": false,
+              "isMergedMainCell": false
+            },
+            "style": null
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "after",
+      "id": "sheet.operation.set-worksheet-active",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "O:sheet.operation.set-worksheet-active",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "glzPf4M2wixOtfew8p-nO"
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "after",
+      "id": "sheet.command.copy-sheet",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.copy-sheet",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1"
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "after",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 0,
+          "actualColumn": 0,
+          "isMerged": false,
+          "startRow": 0,
+          "startColumn": 0,
+          "endRow": 0,
+          "endColumn": 0,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "glzPf4M2wixOtfew8p-nO"
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "glzPf4M2wixOtfew8p-nO",
+    "name": "Sheet1 (Copy)",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "s": "st1",
+          "v": "styled",
+          "t": 1
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 1,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "glzPf4M2wixOtfew8p-nO",
+      "name": "Sheet1 (Copy)"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

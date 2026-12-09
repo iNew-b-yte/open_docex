@@ -1,0 +1,5538 @@
+{
+  "action": "type-formula",
+  "description": "Click B3, type \"=A1+B1\", Enter (PO-30: a new formula with no cached value)",
+  "variant": "formula-ui",
+  "driver": "ui",
+  "univer": "1.5.2",
+  "error": null,
+  "mutationIds": [
+    "doc.mutation.rich-text-editing",
+    "sheet.mutation.set-range-values",
+    "formula.mutation.set-formula-data",
+    "formula.mutation.set-array-formula-data",
+    "formula.mutation.set-formula-calculation-start"
+  ],
+  "sheetBefore": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsBefore": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 1,
+      "phase": "before",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 2,
+          "actualColumn": 1,
+          "isMerged": false,
+          "startRow": 2,
+          "startColumn": 1,
+          "endRow": 2,
+          "endColumn": 1,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 1684
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 2013
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "after",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 2,
+          "actualColumn": 1,
+          "isMerged": false,
+          "startRow": 2,
+          "startColumn": 1,
+          "endRow": 2,
+          "endColumn": 1,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 10,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 677
+      }
+    },
+    {
+      "seq": 11,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 677
+      }
+    },
+    {
+      "seq": 12,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 13,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 745
+      }
+    },
+    {
+      "seq": 14,
+      "phase": "before",
+      "id": "sheet.operation.set-cell-edit-visible",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.set-cell-edit-visible"
+      ],
+      "params": {
+        "visible": true,
+        "eventType": 4,
+        "keycode": 0,
+        "initialValue": "=",
+        "unitId": "wb-s1"
+      }
+    },
+    {
+      "seq": 15,
+      "phase": "before",
+      "id": "sheet.operation.scroll-to-range",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:sheet.operation.scroll-to-range"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "range": {
+          "startRow": 2,
+          "startColumn": 1,
+          "endRow": 2,
+          "endColumn": 1
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "phase": "after",
+      "id": "sheet.operation.scroll-to-range",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:sheet.operation.scroll-to-range"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "range": {
+          "startRow": 2,
+          "startColumn": 1,
+          "endRow": 2,
+          "endColumn": 1
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 18,
+      "phase": "after",
+      "id": "sheet.operation.set-cell-edit-visible",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "visible": true,
+        "eventType": 4,
+        "keycode": 0,
+        "initialValue": "=",
+        "unitId": "wb-s1"
+      }
+    },
+    {
+      "seq": 19,
+      "phase": "before",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 20,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "=",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 1,
+            "endOffset": 1,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 21,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "=",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 22,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "=",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 23,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "=",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 1,
+            "endOffset": 1,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 24,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 677
+      }
+    },
+    {
+      "seq": 25,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 26,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 27,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 677
+      }
+    },
+    {
+      "seq": 28,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=",
+          "textRuns": []
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [],
+                  "dataStream": ""
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 30,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [],
+                  "dataStream": ""
+                },
+                "len": 1,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 31,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [],
+                  "dataStream": ""
+                },
+                "len": 1,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 32,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [],
+                  "dataStream": ""
+                },
+                "len": 1,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 33,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=",
+          "textRuns": []
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 35,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 36,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 37,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 38,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 39,
+      "phase": "after",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 40,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 677
+      }
+    },
+    {
+      "seq": 41,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 677
+      }
+    },
+    {
+      "seq": 42,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=",
+          "textRuns": []
+        }
+      }
+    },
+    {
+      "seq": 43,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=",
+          "textRuns": []
+        }
+      }
+    },
+    {
+      "seq": 44,
+      "phase": "before",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.insert-text"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 45,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 1
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "A",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 2,
+            "endOffset": 2,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 46,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 1
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "A",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 47,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 1
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "A",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 48,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 1
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "A",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 2,
+            "endOffset": 2,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 49,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 2,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 50,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 2
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 51,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 2,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 52,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 2,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 53,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 2,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 54,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 2,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 55,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 56,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 57,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 58,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 59,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 60,
+      "phase": "after",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 61,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 62,
+      "phase": "before",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.insert-text"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 63,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 2
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 3,
+            "endOffset": 3,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 64,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 2
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 65,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 2
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 66,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 2
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 3,
+            "endOffset": 3,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 67,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 68,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 3,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#AC94FA"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 3
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 69,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 535
+      }
+    },
+    {
+      "seq": 70,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 535
+      }
+    },
+    {
+      "seq": 71,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 3,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#AC94FA"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 3,
+                "oldBody": {
+                  "dataStream": "",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 2,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 2,
+                      "ed": 3,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 72,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 73,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 74,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 75,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 76,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 77,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 78,
+      "phase": "after",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 79,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 80,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 81,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 82,
+      "phase": "before",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.insert-text"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 83,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 3
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "+",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 4,
+            "endOffset": 4,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 84,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 3
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "+",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 85,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 3
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "+",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 86,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 3
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "+",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 4,
+            "endOffset": 4,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 87,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 88,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 3,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#AC94FA"
+                        },
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 3,
+                      "ed": 4,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 4
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 89,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 589
+      }
+    },
+    {
+      "seq": 90,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 589
+      }
+    },
+    {
+      "seq": 91,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 510
+      }
+    },
+    {
+      "seq": 92,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 93,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 94,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 95,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 96,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 97,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 98,
+      "phase": "after",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 99,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 100,
+      "phase": "before",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.insert-text"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 101,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 4
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "B",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 5,
+            "endOffset": 5,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 102,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 4
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "B",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 103,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 4
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "B",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 104,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 4
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "B",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 5,
+            "endOffset": 5,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 105,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 5,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 106,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 3,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#AC94FA"
+                        },
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 3,
+                      "ed": 5,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 5
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 107,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 643
+      }
+    },
+    {
+      "seq": 108,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 643
+      }
+    },
+    {
+      "seq": 109,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 564
+      }
+    },
+    {
+      "seq": 110,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 5,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 111,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 112,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 113,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 114,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 115,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 116,
+      "phase": "after",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 117,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 118,
+      "phase": "before",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.insert-text"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 119,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 5
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 6,
+            "endOffset": 6,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 120,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 5
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 121,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 5
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": null,
+        "debounce": true,
+        "trigger": "doc.command.insert-text",
+        "isSync": true,
+        "syncer": "__INTERNAL_EDITOR__DOCS_NORMAL"
+      }
+    },
+    {
+      "seq": 122,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "segmentId": "",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "len": 5
+              },
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "1",
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#1B1C1F"
+                        }
+                      }
+                    }
+                  ],
+                  "customRanges": [],
+                  "customDecorations": []
+                },
+                "len": 1
+              }
+            ]
+          }
+        ],
+        "textRanges": [
+          {
+            "startOffset": 6,
+            "endOffset": 6,
+            "collapsed": true
+          }
+        ],
+        "debounce": true,
+        "trigger": "doc.command.insert-text"
+      }
+    },
+    {
+      "seq": 123,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 6,
+              "ts": {
+                "cl": {
+                  "rgb": "#0DA471"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 124,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "r",
+                "body": {
+                  "textRuns": [
+                    {
+                      "st": 0,
+                      "ed": 1,
+                      "ts": {
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 1,
+                      "ed": 3,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#AC94FA"
+                        },
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 3,
+                      "ed": 4,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#000000"
+                        },
+                        "fs": 11
+                      }
+                    },
+                    {
+                      "st": 4,
+                      "ed": 6,
+                      "ts": {
+                        "cl": {
+                          "rgb": "#0DA471"
+                        },
+                        "fs": 11
+                      }
+                    }
+                  ],
+                  "dataStream": ""
+                },
+                "len": 6
+              }
+            ]
+          }
+        ],
+        "noHistory": true,
+        "trigger": "doc.command.replace-text-runs"
+      }
+    },
+    {
+      "seq": 125,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 697
+      }
+    },
+    {
+      "seq": 126,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 697
+      }
+    },
+    {
+      "seq": 127,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 618
+      }
+    },
+    {
+      "seq": 128,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 6,
+              "ts": {
+                "cl": {
+                  "rgb": "#0DA471"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 129,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 130,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 131,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 132,
+      "phase": "before",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 133,
+      "phase": "after",
+      "id": "doc.command.set-input-style",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections",
+        "C:doc.command.set-input-style"
+      ],
+      "params": {
+        "style": {}
+      }
+    },
+    {
+      "seq": 134,
+      "phase": "after",
+      "id": "doc.command.insert-text",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:doc.command.insert-text",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 617
+      }
+    },
+    {
+      "seq": 135,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 136,
+      "phase": "before",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 6,
+              "ts": {
+                "cl": {
+                  "rgb": "#0DA471"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 137,
+      "phase": "after",
+      "id": "doc.command.replace-text-runs",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:doc.command.replace-text-runs"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "body": {
+          "dataStream": "=A1+B1",
+          "textRuns": [
+            {
+              "st": 0,
+              "ed": 1,
+              "ts": {
+                "fs": 11
+              }
+            },
+            {
+              "st": 1,
+              "ed": 3,
+              "ts": {
+                "cl": {
+                  "rgb": "#AC94FA"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 3,
+              "ed": 4,
+              "ts": {
+                "cl": {
+                  "rgb": "#000000"
+                },
+                "fs": 11
+              }
+            },
+            {
+              "st": 4,
+              "ed": 6,
+              "ts": {
+                "cl": {
+                  "rgb": "#0DA471"
+                },
+                "fs": 11
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 138,
+      "phase": "before",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq"
+      ],
+      "params": {
+        "eventType": 4,
+        "keyCode": 13
+      }
+    },
+    {
+      "seq": 139,
+      "phase": "before",
+      "id": "sheet.operation.set-cell-edit-visible",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible"
+      ],
+      "params": {
+        "visible": false,
+        "eventType": 4,
+        "keycode": 13,
+        "isShift": false,
+        "unitId": "wb-s1"
+      }
+    },
+    {
+      "seq": 140,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "subUnitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "style": {
+          "strokeWidth": 1,
+          "stroke": "rgba(0, 0, 0, 0)",
+          "strokeActive": "rgba(0, 0, 0, 1)",
+          "fill": "rgba(0, 120, 212, 0.3)"
+        },
+        "isEditing": false,
+        "ranges": []
+      }
+    },
+    {
+      "seq": 141,
+      "phase": "before",
+      "id": "sheet.command.set-range-values",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values"
+      ],
+      "params": {
+        "subUnitId": "sh1",
+        "unitId": "wb-s1",
+        "range": {
+          "startRow": 2,
+          "startColumn": 1,
+          "endRow": 2,
+          "endColumn": 1
+        },
+        "value": {
+          "f": "=A1+B1",
+          "si": null,
+          "v": null,
+          "p": null
+        },
+        "redoUndoId": "gbmNH1"
+      }
+    },
+    {
+      "seq": 142,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "fromFormula": true
+      },
+      "depth": 5,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "f": "=A1+B1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          }
+        },
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 143,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1122
+      }
+    },
+    {
+      "seq": 144,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 1700
+      }
+    },
+    {
+      "seq": 145,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 2117
+      }
+    },
+    {
+      "seq": 146,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1122
+      }
+    },
+    {
+      "seq": 147,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 148,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "fromFormula": true
+      },
+      "depth": 6,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "f": "=A1+B1",
+              "si": null,
+              "v": null,
+              "t": null
+            }
+          }
+        },
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 149,
+      "phase": "before",
+      "id": "formula.mutation.set-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 6,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data"
+      ],
+      "params": {
+        "formulaData": {
+          "wb-s1": {
+            "sh1": {
+              "2": {
+                "1": {
+                  "f": "=A1+B1"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 150,
+      "phase": "before",
+      "id": "formula.mutation.set-array-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "remove": true
+      },
+      "depth": 7,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "arrayFormulaRange": {},
+        "arrayFormulaCellData": {},
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 151,
+      "phase": "before",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "f": "=A1+B1",
+              "si": null,
+              "v": null,
+              "p": null,
+              "ft": null,
+              "fd": null
+            }
+          }
+        },
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 152,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1122
+      }
+    },
+    {
+      "seq": 153,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 9,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_NORMAL",
+        "actions": [
+          "body",
+          {
+            "et": "text-x",
+            "e": [
+              {
+                "t": "i",
+                "body": {
+                  "dataStream": "=A1+B1\r\n",
+                  "textRuns": [
+                    {
+                      "ts": {},
+                      "st": 0,
+                      "ed": 6
+                    }
+                  ],
+                  "paragraphs": [
+                    {
+                      "startIndex": 6,
+                      "paragraphId": "para_w4GWzTS_8bPx",
+                      "paragraphStyle": {
+                        "horizontalAlign": 0
+                      }
+                    }
+                  ],
+                  "sectionBreaks": [
+                    {
+                      "sectionId": "section_wmWs8TXiMYJy",
+                      "startIndex": 7
+                    }
+                  ]
+                },
+                "len": 8
+              },
+              {
+                "t": "d",
+                "len": 8
+              }
+            ]
+          }
+        ],
+        "trigger": "doc.command-replace-snapshot"
+      }
+    },
+    {
+      "seq": 154,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 9,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 742
+      }
+    },
+    {
+      "seq": 155,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1122
+      }
+    },
+    {
+      "seq": 156,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 157,
+      "phase": "after",
+      "id": "sheet.mutation.set-range-values",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 8,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "M:sheet.mutation.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "cellValue": {
+          "2": {
+            "1": {
+              "f": "=A1+B1",
+              "si": null,
+              "v": null,
+              "p": null,
+              "ft": null,
+              "fd": null
+            }
+          }
+        },
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 158,
+      "phase": "after",
+      "id": "sheet.command.set-range-values",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 7,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "C:sheet.command.set-range-values",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "subUnitId": "sh1",
+        "unitId": "wb-s1",
+        "range": {
+          "startRow": 2,
+          "startColumn": 1,
+          "endRow": 2,
+          "endColumn": 1
+        },
+        "value": {
+          "f": "=A1+B1",
+          "si": null,
+          "v": null,
+          "p": null
+        },
+        "redoUndoId": "gbmNH1"
+      }
+    },
+    {
+      "seq": 159,
+      "phase": "after",
+      "id": "sheet.operation.set-cell-edit-visible",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 6,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:sheet.operation.set-cell-edit-visible",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "visible": false,
+        "eventType": 4,
+        "keycode": 13,
+        "isShift": false,
+        "unitId": "wb-s1"
+      }
+    },
+    {
+      "seq": 160,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:doc.operation.set-selections",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "subUnitId": "__INTERNAL_EDITOR__DOCS_FORMULA_BAR",
+        "segmentId": "",
+        "style": {
+          "strokeWidth": 1,
+          "stroke": "rgba(0, 0, 0, 0)",
+          "strokeActive": "rgba(0, 0, 0, 1)",
+          "fill": "rgba(0, 120, 212, 0.3)"
+        },
+        "isEditing": false,
+        "ranges": []
+      }
+    },
+    {
+      "seq": 161,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:doc.operation.set-selections",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 162,
+      "phase": "after",
+      "id": "formula.mutation.set-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 3,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "M:formula.mutation.set-formula-data",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "formulaData": {
+          "wb-s1": {
+            "sh1": {
+              "2": {
+                "1": {
+                  "f": "=A1+B1"
+                }
+              }
+            }
+          }
+        },
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 163,
+      "phase": "after",
+      "id": "formula.mutation.set-array-formula-data",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true,
+        "remove": true
+      },
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "M:formula.mutation.set-array-formula-data",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "arrayFormulaRange": {},
+        "arrayFormulaCellData": {},
+        "trigger": "sheet.command.set-range-values"
+      }
+    },
+    {
+      "seq": 164,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 165,
+      "phase": "before",
+      "id": "sheet.command.move-selection-enter-tab",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab"
+      ],
+      "params": {
+        "keycode": 13,
+        "direction": 2
+      }
+    },
+    {
+      "seq": 166,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "type": 2,
+        "selections": [
+          {
+            "range": {
+              "startRow": 3,
+              "startColumn": 1,
+              "endRow": 3,
+              "endColumn": 1,
+              "rangeType": 0
+            },
+            "primary": {
+              "startRow": 3,
+              "startColumn": 1,
+              "endRow": 3,
+              "endColumn": 1,
+              "actualRow": 3,
+              "actualColumn": 1,
+              "isMerged": false,
+              "isMergedMainCell": true
+            }
+          }
+        ],
+        "reveal": true
+      }
+    },
+    {
+      "seq": 167,
+      "phase": "before",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 3,
+          "actualColumn": 1,
+          "isMerged": false,
+          "startRow": 3,
+          "startColumn": 1,
+          "endRow": 3,
+          "endColumn": 1,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 168,
+      "phase": "before",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 169,
+      "phase": "before",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 1684
+      }
+    },
+    {
+      "seq": 170,
+      "phase": "after",
+      "id": "doc.mutation.rich-text-editing",
+      "type": "MUTATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot",
+        "M:doc.mutation.rich-text-editing"
+      ],
+      "params": {
+        "_truncated": 2018
+      }
+    },
+    {
+      "seq": 171,
+      "phase": "after",
+      "id": "doc.command-replace-snapshot",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "C:doc.command-replace-snapshot"
+      ],
+      "params": {
+        "_truncated": 1098
+      }
+    },
+    {
+      "seq": 172,
+      "phase": "before",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 173,
+      "phase": "before",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 744
+      }
+    },
+    {
+      "seq": 174,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 5,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 744
+      }
+    },
+    {
+      "seq": 175,
+      "phase": "after",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 4,
+      "stack": [
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "eventType": 4,
+        "keyCode": 13
+      }
+    },
+    {
+      "seq": 176,
+      "phase": "after",
+      "id": "doc.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 3,
+      "stack": [
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit",
+        "O:doc.operation.set-selections"
+      ],
+      "params": {
+        "_truncated": 676
+      }
+    },
+    {
+      "seq": 177,
+      "phase": "after",
+      "id": "sheet.operation.set-activate-cell-edit",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 2,
+      "stack": [
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections",
+        "O:sheet.operation.set-activate-cell-edit"
+      ],
+      "params": {
+        "scene": "[Scene]",
+        "engine": "[Engine2]",
+        "primary": {
+          "actualRow": 3,
+          "actualColumn": 1,
+          "isMerged": false,
+          "startRow": 3,
+          "startColumn": 1,
+          "endRow": 3,
+          "endColumn": 1,
+          "isMergedMainCell": false
+        },
+        "unitId": "wb-s1",
+        "sheetId": "sh1"
+      }
+    },
+    {
+      "seq": 178,
+      "phase": "after",
+      "id": "sheet.operation.set-selections",
+      "type": "OPERATION",
+      "options": {},
+      "depth": 1,
+      "stack": [
+        "C:sheet.command.move-selection-enter-tab",
+        "O:sheet.operation.set-selections"
+      ],
+      "params": {
+        "unitId": "wb-s1",
+        "subUnitId": "sh1",
+        "type": 2,
+        "selections": [
+          {
+            "range": {
+              "startRow": 3,
+              "startColumn": 1,
+              "endRow": 3,
+              "endColumn": 1,
+              "rangeType": 0
+            },
+            "primary": {
+              "startRow": 3,
+              "startColumn": 1,
+              "endRow": 3,
+              "endColumn": 1,
+              "actualRow": 3,
+              "actualColumn": 1,
+              "isMerged": false,
+              "isMergedMainCell": true
+            }
+          }
+        ],
+        "reveal": true
+      }
+    },
+    {
+      "seq": 179,
+      "phase": "after",
+      "id": "sheet.command.move-selection-enter-tab",
+      "type": "COMMAND",
+      "options": {},
+      "depth": 0,
+      "stack": [
+        "C:sheet.command.move-selection-enter-tab"
+      ],
+      "params": {
+        "keycode": 13,
+        "direction": 2
+      }
+    },
+    {
+      "seq": 180,
+      "phase": "before",
+      "id": "formula.mutation.set-formula-calculation-start",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 0,
+      "stack": [
+        "M:formula.mutation.set-formula-calculation-start"
+      ],
+      "params": {
+        "forceCalculation": false,
+        "dirtyRanges": [
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 2,
+              "endRow": 2,
+              "startColumn": 1,
+              "endColumn": 1
+            }
+          }
+        ],
+        "dirtyNameMap": {},
+        "dirtyDefinedNameMap": {},
+        "dirtySuperTableMap": {},
+        "dirtyUnitFeatureMap": {},
+        "dirtyUnitOtherFormulaMap": {},
+        "clearDependencyTreeCache": {},
+        "isCalculateTreeModel": false,
+        "calculationSettings": {
+          "wb-s1": {
+            "iterativeCalculation": false,
+            "maxIterations": 100,
+            "maxChange": 0.001
+          }
+        },
+        "rowData": {
+          "wb-s1": {
+            "sh1": {},
+            "sh2": {},
+            "sh3": {}
+          }
+        }
+      }
+    },
+    {
+      "seq": 181,
+      "phase": "after",
+      "id": "formula.mutation.set-formula-calculation-start",
+      "type": "MUTATION",
+      "options": {
+        "onlyLocal": true
+      },
+      "depth": 0,
+      "stack": [
+        "M:formula.mutation.set-formula-calculation-start"
+      ],
+      "params": {
+        "forceCalculation": false,
+        "dirtyRanges": [
+          {
+            "unitId": "wb-s1",
+            "sheetId": "sh1",
+            "range": {
+              "startRow": 2,
+              "endRow": 2,
+              "startColumn": 1,
+              "endColumn": 1
+            }
+          }
+        ],
+        "dirtyNameMap": {},
+        "dirtyDefinedNameMap": {},
+        "dirtySuperTableMap": {},
+        "dirtyUnitFeatureMap": {},
+        "dirtyUnitOtherFormulaMap": {},
+        "clearDependencyTreeCache": {},
+        "isCalculateTreeModel": false,
+        "calculationSettings": {
+          "wb-s1": {
+            "iterativeCalculation": false,
+            "maxIterations": 100,
+            "maxChange": 0.001
+          }
+        },
+        "rowData": {
+          "wb-s1": {
+            "sh1": {},
+            "sh2": {},
+            "sh3": {}
+          }
+        }
+      }
+    }
+  ],
+  "sheetAfter": {
+    "id": "sh1",
+    "name": "Sheet1",
+    "rowCount": 30,
+    "columnCount": 12,
+    "cellData": {
+      "0": {
+        "0": {
+          "v": 1,
+          "t": 2
+        },
+        "1": {
+          "v": 2,
+          "t": 2
+        },
+        "2": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        },
+        "3": {
+          "v": "hello",
+          "t": 1
+        }
+      },
+      "1": {
+        "0": {
+          "v": 99,
+          "t": 2,
+          "f": "=SUM(A1:B1)"
+        },
+        "1": {
+          "v": "styled",
+          "t": 1,
+          "s": "st1"
+        }
+      },
+      "2": {
+        "0": {
+          "f": "=1+1"
+        },
+        "1": {
+          "f": "=A1+B1"
+        }
+      },
+      "4": {
+        "0": {
+          "v": "row5",
+          "t": 1
+        },
+        "1": {
+          "v": 5,
+          "t": 2,
+          "f": "=A5"
+        }
+      },
+      "5": {
+        "0": {
+          "v": "row6",
+          "t": 1
+        }
+      }
+    },
+    "mergeData": [
+      {
+        "startRow": 0,
+        "endRow": 1,
+        "startColumn": 4,
+        "endColumn": 5
+      }
+    ],
+    "rowData": {},
+    "columnData": {
+      "6": {
+        "w": 140
+      }
+    },
+    "freeze": {
+      "xSplit": 0,
+      "ySplit": 0,
+      "startRow": -1,
+      "startColumn": -1
+    },
+    "hidden": 0,
+    "tabColor": "",
+    "showGridlines": 1
+  },
+  "sheetsAfter": [
+    {
+      "id": "sh1",
+      "name": "Sheet1"
+    },
+    {
+      "id": "sh2",
+      "name": "Sheet2"
+    },
+    {
+      "id": "sh3",
+      "name": "Sheet3"
+    }
+  ]
+}

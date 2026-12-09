@@ -21,7 +21,7 @@ These resolve the open questions raised in Parts 1–3. Each is also recorded in
 | PO-16 | **Unconfirmed changes after a reload with a new epoch:** `rev` persists across loads. For an old-epoch `resume`, the server replays the retained journal entries after the client's `rev`: an `ack` for each of the client's own entries and a `remote` for each other client's, in rev order. Only if those entries have already been trimmed does the client drop its unconfirmed changes and show "some changes could not be restored". | P1 Q2; P3 OQ-6 |
 | PO-17 | **Audit is delivered at least once.** After a crash, the Core re-emits journal entries it had not yet emitted, with `AuditEvent.replayed = true`. Adopters deduplicate by `(documentId, rev)`. | P2 Q7 |
 | PO-18 | **No undo or redo in V1–V5,** in either editor. This includes Univer's built-in undo, and the Ctrl+Z and Ctrl+Y keys are disabled. | P3 OQ-7 |
-| PO-19 | **HLD CL-16 revised:** Univer's formula engine plugin is registered with `notExecuteFormula: true`, and the sheets-formula plugins are not registered. There is still no recalculation before V6. | P3 OQ-8 |
+| PO-19 | **HLD CL-16 revised:** Univer's formula engine plugin is registered with `notExecuteFormula: true`. *(Revised 2026-12-09 after spike S1, project owner:)* `@univerjs/sheets-formula` (with `initialFormulaComputing: CalculationMode.NO_CALCULATION`) and `@univerjs/sheets-formula-ui` are registered too, because the cell editor and formula bar of `sheets-ui` need a component that only `sheets-formula-ui` provides (S1 F1). There is still no recalculation before V6. | P3 OQ-8; §0.5 S-54 |
 | PO-20 | **Paragraph formatting is supported:** spacing before and after, line height, and left, right and first-line indent on `paragraph` and `heading`. Paragraph borders and shading are unsupported. | P2 Q4a |
 | PO-21 | **Page number and page count fields** in the header and footer are supported. All other fields are unsupported. | P2 Q4c |
 | PO-22 | **EMF, WMF, TIFF and SVG images** are converted to PNG on import, through LibreOffice. The document opens editable with a notice that lists the converted images, which will be saved as PNG. | P2 Q6 |
@@ -146,6 +146,7 @@ These come from `docs/spikes/S2.md`, `docs/spikes/S3.md` and the V1-01 review. L
 | S-51 | **Windows CI: LibreOffice install is retried and verified (run 45640202792).** Chocolatey could not fetch `libreoffice-fresh` ("Unable to find package", 0/0 installed) and the step still passed, so every real-LibreOffice test failed on `test-windows` with "soffice was not found" (29 tests in 8 files; nothing else failed, and the two integration suites that failed in the run before passed). The step now tries up to 3 times, waits 15 s, 30 s between tries, and throws if `soffice.exe` is missing. | P1 §1.10; V1-00 |
 | S-52 | **V1 release gate gap-fills (V1-43).**<br>• **Version:** all three packages are at `0.1.0` (lockstep, `node scripts/set-version.mjs`). VERSION_PLAN.md says the npm number is chosen at publish time, The project owner confirmed 0.1.0 on 2026-11-27; it can still be changed with one command before a publish.<br>• **`@open-docex/shared/sheet`** is not exported in V1: `./sheet` pointed at `dist/sheet`, which does not exist until V2, so importing it failed with `ERR_MODULE_NOT_FOUND`. V2-01 adds the export back. (§1.2 and the §1.2 export table still list it; §0 wins.)<br>• **Tarballs:** each package ships `dist` without `dist/**/*.tsbuildinfo` (`files: ["dist", "!dist/**/*.tsbuildinfo"]`). Source maps are kept.<br>• **`release.yml`:** runs only on a `vX.Y.Z` tag or by hand (`dry_run` defaults to true). It checks versions, licences, `audit:prod`, build and tests, checks the tag against the package version, then publishes shared, server and client in that order with provenance. It needs the secret `NPM_TOKEN`. Nothing has been published.<br>• **Capacity proposal (V1-41), decided 2026-11-27 by the project owner: docs only.** No new server options in V1 (`limits.maxClientsPerDocument`, `limits.maxConnections` are not added) and the defaults stay. The measured limits are documented in the `backend/README.md` Capacity section.<br>• **0.1.1 (2026-11-27):** the project owner published 0.1.0 of all three packages on 2026-11-27, before the packages carried `keywords`, `repository`, `homepage`, `bugs` and `author`. A published version cannot be changed, so the metadata went out as lockstep **0.1.1** (no code change). Keywords avoid other companies' product names. The GitHub repository is public with Issues enabled, so the links resolve.<br>• **Checked:** `npm publish --dry-run` for each package, and a consumer test that installs the three packed tarballs into an empty project and runs the backend README quick start (engine start, create, 401, 403, upgrade, shutdown). | P1 §1.2, §1.10, §1.11; V1-43 |
 | S-53 | **Sheet OT gap-fills (V2-01), approved by the project owner 2026-12-08.**<br>• **L-4 value field in SC/LW:** `v` and `f` are one field. When two patches on the same cell both touch the value field, the later write replaces the whole field: a later patch gets an explicit `null` for every `v`/`f` key the earlier one set and it did not. The earlier patch loses its shared keys, and its unshared `v`/`f` keys become clears. When both patches name the same keys this is exactly the §9.5 LW rule. Needed for TP1 (for example `{v:7}` later against `{f:"A1+1"}` earlier).<br>• **Insert at the edge of a concurrent delete (accepted known corner, §9.5):** an insert at `p` against a delete of `[s, e)` on the same sheet and axis, with `s ≤ p ≤ e`, can leave merge, frozen-pane and formula-range extents different between the two orders when a range crosses that edge (45 of 8,649 pairs in the TP1 enumeration). Nothing is dropped, so no reload is triggered; cells, sizes and names agree. The server state is authoritative and clients converge to it on reload or resync. Pinned by `shared/test/sheet/tp1.test.ts` "known corners".<br>• **Smaller gap-fills:** `validateWorkbook` throws `DOCUMENT_FAULTED` and `assemble` re-throws its checks as `PROTOCOL_INVALID_MESSAGE`; it also checks non-overlapping merges, that each `s` names a defined style, and frozen sizes within bounds. `insertRows`/`insertCols` with `at == rowCount`/`colCount` appends. Merges are kept in `(r0, c0, r1, c1)` order. A quoted 3-D prefix (`'A:B'!A1`) and a quoted name with `[` are opaque. Non-ASCII letters are name characters at token boundaries. `orderKeyBetween` throws `RangeError` on invalid input (§9.9 lists no code); keys exceed the 64-character limit after about 320 inserts at one point. Extra internal files: `sheet/limits.ts`, `sheet/internal.ts`, `sheet/range.ts`, `sheet/order-key.ts`, `sheet/chunk.ts`. | P1 §9.5, §9.3, §9.6, §9.7; §0 L-4 |
+| S-54 | **Spike S1 outcomes (V2-S1, Univer 1.5.2), approved by the project owner 2026-12-09.** Report: `docs/spikes/S1.md`; corrections C1–C29 are applied in P3 §0 L6, §1, §12 and §15.<br>• **Cell editor (F1):** the original §12.1 plugin set cannot edit a cell, so `sheets-formula` (with `NO_CALCULATION`) and `sheets-formula-ui` are registered (PO-19 revised), plus `sheets-numfmt` to display number formats. Formula execution stays off.<br>• **Units:** `Sheet.colWidths` and `rowHeights` stay in pt (P1 §9.1). The bridge converts at 1 pt = 4/3 px in both directions (§12.2).<br>• **Freeze:** a freeze that is not top-left (made with a scrolled viewport) is cancelled by the bridge (§12.3).<br>• **Remote row heights:** after a remote `setCells`, the bridge runs Univer's auto-height locally (`onlyLocal`, never sent) for the touched rows (§12.3). Not probed in S1; V2-05 verifies it.<br>• **Licence:** `tslib@2.9.1` (0BSD) is a production dependency of `rxjs`, which Univer needs. When V2-05 adds `rxjs` to the client, it adds a `tslib@2.9.1` entry to `scripts/licence-exceptions.json`, approved by the project owner. 0BSD is not added to the allowlist.<br>• **Univer pin:** every `@univerjs/*` package is `1.5.2` (decided 2026-12-08); `@univerjs/icons` comes in transitively at its own version. | P3 §0 L6, §1, §12, §15; §0.1 PO-19; P1 §9.1 |
 
 ### 0.4 How to read Parts 1–3
 
@@ -1040,7 +1041,7 @@ export interface Sheet {
   rowCount: number; colCount: number;
   cells: Record<string, Record<string, Cell>>;             // row → col → cell; decimal keys; null-prototype in memory
   merges: RangeRect[];
-  colWidths: Record<string, number>; rowHeights: Record<string, number>;   // pt; absent = editor default (Part 3)
+  colWidths: Record<string, number>; rowHeights: Record<string, number>;   // pt; absent = editor default (Part 3); the Univer bridge converts 1 pt = 4/3 px (P3 §12.2)
   frozen: { rows: number; cols: number };
 }
 export interface Workbook { sheets: Sheet[]; styles: Record<string, Style> }   // sheets sorted by (order, id)
@@ -3051,7 +3052,7 @@ function toWire(e: unknown): WireError;
 | L3 | `Selection.map(doc, mapping: Mappable)` is public. Plugin specs support `filterTransaction` and `appendTransaction`, and the state checks appended transactions with `filterTransaction` too. | https://unpkg.com/prosemirror-state/dist/index.d.ts |
 | L4 | `Decoration.widget(pos, toDOM, { side, key, ignoreSelection, stopEvent })`: a negative `side` draws the widget before a cursor at `pos`, and `key` lets the view reuse the widget's DOM. Also available: `EditorView.composing`, `nodeDOM(pos)`, `setProps`, and the props `editable(state)` and `handleDOMEvents`. | https://unpkg.com/prosemirror-view@1.42.9/dist/index.d.ts |
 | L5 | `tableEditing()` runs `fixTables` in `appendTransaction` on every state change. Commands available: `addRowBefore/After`, `addColumnBefore/After`, `deleteRow/Column`, `mergeCells`, `splitCell`, `toggleHeaderRow`, `deleteTable`, `goToNextCell`, `isInTable`, `CellSelection`. | https://unpkg.com/prosemirror-tables@1.8.5/dist/index.js |
-| L6 | Univer `IExecutionOptions` has `fromCollab`, `onlyLocal`, `fromChangeset` and `syncOnly`. `onCommandExecuted(listener)` and `beforeCommandExecuted(listener)` receive `(commandInfo, options)`, and the service never reads `fromCollab` itself. If a `beforeCommandExecuted` listener throws `CustomCommandExecutionError` (or `CanceledError`, exported by `@univerjs/core`), `executeCommand`/`syncExecuteCommand` return `false`, i.e. the command is cancelled. | https://github.com/dream-num/univer/blob/dev/packages/core/src/services/command/command.service.ts |
+| L6 | Univer `IExecutionOptions` has `fromCollab`, `onlyLocal`, `fromChangeset` and `syncOnly`. `onCommandExecuted(listener)` and `beforeCommandExecuted(listener)` receive `(commandInfo, options)`, and the service never reads `fromCollab` itself. If a `beforeCommandExecuted` listener throws `CustomCommandExecutionError` (or `CanceledError`, exported by `@univerjs/core`), `executeCommand`/`syncExecuteCommand` return `false`, i.e. the command is cancelled. In 1.5.2 the service also has `onMutationExecutedForCollab(listener)` (called for mutations only), and `syncOnly` means the mutation is not executed and `onCommandExecuted` is not called; neither is needed (S1). | https://github.com/dream-num/univer/blob/dev/packages/core/src/services/command/command.service.ts |
 | L7 | Facade: `FUniver.newAPI(univer)` (`@univerjs/core/facade`); `univerAPI.addEvent(univerAPI.Event.CommandExecuted, ({id,type,params,options}) => …)`; `Event.BeforeCommandExecute` with `event.cancel = true`; `univerAPI.executeCommand/syncExecuteCommand(id, params, options)`; `FWorkbook.setEditable(false)`. | https://github.com/dream-num/univer/blob/dev/packages/core/src/facade/f-univer.ts , …/sheets/src/facade/f-workbook.ts |
 | L8 | **`UniverSheetsPlugin` is `@DependentOn(UniverFormulaEnginePlugin)`.** Both `UniverSheetsPlugin` and `UniverFormulaEnginePlugin` accept `notExecuteFormula?: boolean`. | https://github.com/dream-num/univer/blob/dev/packages/sheets/src/plugin.ts , …/engine-formula/src/config/config.ts |
 | L9 | Sheet mutation ids and params (Univer 1.5.2, dev branch) are listed in §12.3. In `set-range-values`, a `null` cell deletes the cell, and other values are merged into the old cell (`isOverrideStyle` replaces the style). | https://github.com/dream-num/univer/tree/dev/packages/sheets/src/commands/mutations , …/basics/interfaces/mutation-interface.ts |
@@ -3095,7 +3096,7 @@ frontend/
 - **Dependencies:**
   - `@open-docex/shared`.
   - ProseMirror packages, all MIT: `prosemirror-model`, `prosemirror-state`, `prosemirror-view`, `prosemirror-transform`, `prosemirror-commands`, `prosemirror-keymap`, `prosemirror-schema-list`, `prosemirror-tables`, `prosemirror-gapcursor`, `prosemirror-dropcursor`.
-  - V2 Univer packages, all Apache-2.0 and **pinned to the exact version** chosen in S1 (1.5.2 is current): `@univerjs/core`, `design`, `engine-render`, `engine-formula`, `ui`, `docs`, `docs-ui`, `sheets`, `sheets-ui`.
+  - V2 Univer packages, all Apache-2.0 and **pinned to the exact version** chosen in S1 (1.5.2 is current): `@univerjs/core`, `design`, `engine-render`, `engine-formula`, `ui`, `docs`, `docs-ui`, `sheets`, `sheets-ui`, `sheets-numfmt`, `sheets-formula` and `sheets-formula-ui` (S1, §0.5 S-54). `@univerjs/drawing`, `rpc`, `protocol`, `telemetry`, `themes`, `icons` and `@grpc/grpc-js` come in as transitive dependencies; `sheets-formula` pulls `rpc` into the bundle.
   - `rxjs` (Apache-2.0), a Univer peer dependency.
 - **Peer dependencies:** `react` and `react-dom` `^18.2.0 || ^19.0.0` **(LLD choice)**. This range sits inside Univer's peer range (L10).
 - **React stays internal (PO-12):**
@@ -3909,24 +3910,26 @@ univer.registerPlugin(UniverUIPlugin, { container: hostEl, header: true, footer:
 univer.registerPlugin(UniverDocsPlugin); univer.registerPlugin(UniverDocsUIPlugin)        // cell editor
 univer.registerPlugin(UniverSheetsPlugin, { notExecuteFormula: true })
 univer.registerPlugin(UniverSheetsUIPlugin, { menu: hiddenMenus() })
-// NOT registered: @univerjs/sheets-formula, sheets-formula-ui, numfmt-ui, conditional-formatting,
-//                 data-validation, drawing, thread-comment, filter, sort, hyper-link (advanced = unsupported, PO-15)
+univer.registerPlugin(UniverSheetsNumfmtPlugin)                                   // displays n { pattern }
+univer.registerPlugin(UniverSheetsFormulaPlugin, { initialFormulaComputing: CalculationMode.NO_CALCULATION })
+univer.registerPlugin(UniverSheetsFormulaUIPlugin, { menu: hiddenMenus() })     // the cell editor component (S1 F1, PO-19)
+// NOT registered: numfmt-ui, conditional-formatting, data-validation, drawing, thread-comment, filter, sort,
+//                 hyper-link (advanced = unsupported, PO-15)
+// Never pass notExecuteFormula to UniverSheetsFormulaPlugin: in 1.5.2 it means the engine runs in a worker
+// and needs IRPCChannelService.
 univer.createUnit(UniverInstanceType.UNIVER_SHEET, workbookToUniver(snapshot, unitId))
 api ← FUniver.newAPI(univer)   // + side-effect import '@univerjs/sheets/facade'
 ```
 
 **CL-16 note:**
 - Univer's sheets plugin cannot run without `UniverFormulaEnginePlugin` (L8).
-- This LLD therefore registers it with `notExecuteFormula: true` and leaves out the sheets-formula plugins. The intended behaviour is the same as CL-16: no live recalculation, and cells show the last saved value.
+- This LLD therefore registers it with `notExecuteFormula: true`. The sheets-formula plugins are registered (with `NO_CALCULATION`) only because the cell editor needs `sheets-formula-ui` (PO-19, revised 2026-12-09). The intended behaviour is the same as CL-16: no live recalculation, and cells show the last saved value.
 - This needs the HLD wording change in **OQ-8**.
-- **VERIFY IN SPIKE S1** that:
-  - no recalculation happens;
-  - a cell `{ v, f }` displays `v`;
-  - the formula bar shows `f`.
+- Verified in S1 (Univer 1.5.2): with `UniverFormulaEnginePlugin` `notExecuteFormula: true` no recalculation happens, a cell `{ v, f }` displays `v`, and the formula bar shows `f` only when the cell editor component is present (C1).
 
-**Read-only and view mode:** `api.getActiveWorkbook().setEditable(false)` (L7). As a backstop, the bridge's `beforeCommandExecuted` cancels every non-collab mutation while read-only (§12.6).
+**Read-only and view mode:** `api.getActiveWorkbook().setEditable(false)` (L7). As a backstop, the bridge's `beforeCommandExecuted` cancels every non-collab mutation while read-only (§12.6). `setEditable(false)` blocks the UI and commands (`executeCommand` returns `false`) but not a mutation called directly or a `fromCollab` one, which is why the backstop stays (S1).
 
-**Destroy:** `univer.dispose()`. **VERIFY IN SPIKE S1** that this also unmounts Univer's own React root.
+**Destroy:** `univer.dispose()`. Verified in S1 with React 18.3.1 and 19.3.1: it empties the host element and removes Univer's two `body`-level containers.
 
 ### 12.2 Load mapping (`src/sheet/mapping.ts`)
 
@@ -3949,9 +3952,10 @@ export declare function univerToStyle(u: IStyleData): Style;
 | borders | `bd { t, r, b, l: { s, cl } }` |
 | horizontal / vertical alignment | `ht` / `vt` |
 | wrap | `tb` (WrapStrategy) |
-| number format | `n { pattern }` (if Part 1's `Style` has it; editing UI is OQ-10) |
+| number format | `n { pattern }` (if Part 1's `Style` has it; editing UI is OQ-10). Displayed only with `UniverSheetsNumfmtPlugin` (§12.1). |
 
-- Fields that Univer has but our `Style` lacks (`tr`, `td`, `pd`, `ol`, `bbl`, `va`) are dropped when mapping a local change.
+- Fields that Univer has but our `Style` lacks (`eastAsiaFontFamily`, `tr`, `td`, `pd`, `ol`, `bbl`, `va`, `stf`, the diagonal borders, theme colours, and border styles other than the six) are dropped when mapping a local change. A Univer style with no `Style` equivalent (a border style such as `HAIR`) is dropped, and colours are normalised to `#rrggbb` (S1).
+- **Sizes:** `colWidths` and `rowHeights` are in pt (P1 §9.1), and Univer's `colWidth`, `rowHeight` and column/row data `w`/`h` are in px. The bridge converts at **1 pt = 4/3 px**: pt × 4/3 on load and on apply, px × 3/4 on capture (§0.5 S-54).
 - Styles are compared as canonical JSON (sorted keys). The bridge keeps `styleIndex: Map<canonicalJson, styleId>`, built from `shadow.styles`.
 
 ### 12.3 Local Univer mutation → `SheetOp`
@@ -3959,17 +3963,19 @@ export declare function univerToStyle(u: IStyleData): Style;
 **Capture:**
 - The bridge listens with `api.addEvent(Event.CommandExecuted, e ⇒ …)` (L7).
 - It captures only events where `e.type === CommandType.MUTATION`, `!e.options?.fromCollab`, `!e.options?.onlyLocal`, and `applyingRemote === false`.
-- Mutations are **grouped per top-level command**. A group opens at `BeforeCommandExecute` for a `COMMAND` at stack depth 0 and closes at its `CommandExecuted`. A `queueMicrotask` fallback closes the group otherwise. **VERIFY IN SPIKE S1** that the nesting order holds for async commands.
+- Mutations are **grouped per top-level command**. A group opens at `BeforeCommandExecute` for a `COMMAND` that has no `COMMAND` below it on the execution stack; `OPERATION`s below it are ignored. The bridge keeps this stack itself, because `CommandExecuted` events are not strictly nested (async commands: S1 saw 28 of 58 recorded actions out of order), but an outermost COMMAND's `CommandExecuted` always follows its mutations' (79 of 79). A mutation with no COMMAND on the stack (an operation or a direct call) is closed by the `queueMicrotask` fallback.
+- Only mutations whose id starts `sheet.mutation.` and whose `params.unitId` is the workbook's unit are captured; `doc.mutation.*` and `formula.mutation.*` are ignored (S1).
 
 **Read-after-apply (LLD choice):** cell content is never interpreted from mutation params. After the group, the bridge reads the affected cells from the worksheet, so merge semantics such as partial styles (L9) are already resolved.
 ```
 cellOut(ws, r, c): ICellData | undefined → our Cell | null:
-  u ← ws.getCellRaw(r, c)  (VERIFY S1: exact accessor) ; if empty: null
+  u ← ws.getCellRaw(r, c)  (confirmed in S1; undefined for an empty cell) ; if empty: null
   style ← u.s ? univerToStyle(workbook.getStyles().getStyleByCell(u)) : undefined
   sid ← style ? (styleIndex.get(canon(style)) ?? defineNew(style)) : undefined     // defineNew emits defineStyle first
-  return { v: u.v ?? undefined, f: u.f || undefined, s: sid }                       // u.p (rich text) → plain text; OQ-10
+  v ← u.v ?? (u.p ? u.p.body.dataStream without the trailing '\r\n' : undefined)       // u.p (rich text) → plain text; OQ-10
+  return { v, f: u.f ? stripLeadingEquals(u.f) : undefined, s: sid }
 ```
-New style ids are `${clientId}.${n}` **(LLD choice)**: unique per client, with no hashing and no collisions. A style equal to an existing one reuses that id.
+New style ids are `${clientId}.${n}` **(LLD choice)**: unique per client, with no hashing and no collisions. A style equal to an existing one reuses that id. A style that consists only of `cl` equal to the theme colour `gray.900` (`#1B1C1F`) is treated as no style, because the cell editor adds it to every typed value (S1).
 
 | Univer mutation id (L9) | Params used | Emitted `SheetOp`s (in order) |
 |---|---|---|
@@ -3978,35 +3984,37 @@ New style ids are `${clientId}.${n}` **(LLD choice)**: unique per client, with n
 | `sheet.mutation.remove-rows` | `range` | `deleteRows{ at, count }` |
 | `sheet.mutation.insert-col` / `sheet.mutation.remove-col` | `range.startColumn..endColumn` | `insertCols` / `deleteCols` (+ `setCells` for new columns) |
 | `sheet.mutation.add-worksheet-merge` / `sheet.mutation.remove-worksheet-merge` | `ranges[]` | `mergeCells` / `unmergeCells`, one per range. **Skipped inside a group that contains a structural mutation**, because the server derives merges from the structural op |
-| `sheet.mutation.set-worksheet-col-width` | `ranges`, `colWidth` | `setColWidth{ col, width }` per column (read after apply) |
-| `sheet.mutation.set-worksheet-row-height` | `ranges`, `rowHeight` | `setRowHeight{ row, height }` per row |
-| `sheet.mutation.set-frozen` | `startRow`, `startColumn`, `xSplit`, `ySplit` | `setFrozen{ rows: ySplit, cols: xSplit }` (top-left freeze only; **VERIFY S1**) |
+| `sheet.mutation.set-worksheet-col-width` | `ranges`, `colWidth` | `setColWidth{ col, width }` per column (read after apply; px → pt, §12.2) |
+| `sheet.mutation.set-worksheet-row-height` | `ranges`, `rowHeight` | `setRowHeight{ row, height }` per row (px → pt, §12.2) |
+| `sheet.mutation.set-frozen` | `startRow`, `startColumn`, `xSplit`, `ySplit` | `setFrozen{ rows: ySplit, cols: xSplit }` when `startRow === ySplit` (or `ySplit === 0`) and `startColumn === xSplit` (or `xSplit === 0`). Otherwise the pane is scrolled off the top-left (`startRow − ySplit > 0` is what a freeze made with a scrolled viewport sends) and the bridge cancels the command (S1; §0.5 S-54) |
 | `sheet.mutation.insert-sheet` | `index`, `sheet` | `addSheet{ sheetId: sheet.id, name, index, rowCount, colCount }` + `setCells` for any content |
-| `sheet.mutation.remove-sheet` | `subUnitId` | `removeSheet` |
-| `sheet.mutation.set-worksheet-name` | `subUnitId`, `name` | `renameSheet` |
-| `sheet.mutation.set-worksheet-order` | `subUnitId`, `toOrder` | `moveSheet{ sheetId, toIndex }` |
-| `sheet.mutation.move-range` (drag or cut-paste) | `from` / `to` ranges | `setCells` for both ranges (read after apply) |
-| `sheet.mutation.set-worksheet-row-count` / `…-column-count` | new count | an increase becomes `insertRows` / `insertCols` at the old end; a decrease becomes `deleteRows` / `deleteCols` at the end (**VERIFY S1**) |
-| `sheet.mutation.set.numfmt` / `sheet.mutation.remove.numfmt` | ranges | `setCells` (style changed) if number formats are in scope; otherwise blocked (OQ-10) |
-| `sheet.mutation.set-worksheet-row-auto-height`, `…-row-is-auto-height` | — | **local only, not mapped** (each client computes auto heights; **VERIFY S1**) |
+| `sheet.mutation.remove-sheet` | `subUnitId`, `subUnitName` | `removeSheet` |
+| `sheet.mutation.set-worksheet-name` | `subUnitId`, `name`, `oldName` | `renameSheet` |
+| `sheet.mutation.set-worksheet-order` | `subUnitId`, `fromOrder`, `toOrder` | `moveSheet{ sheetId, toIndex }` |
+| `sheet.mutation.move-range` (drag or cut-paste) | `fromRange` / `toRange` (`from` / `to` are cell maps `{ value, subUnitId }`) | `setCells` for both ranges (read after apply) |
+| `sheet.mutation.set-worksheet-row-count` / `…-column-count` | the new absolute count (`rowCount` / `columnCount`) | compared with the shadow's count: an increase becomes `insertRows` / `insertCols` at the old end; a decrease becomes `deleteRows` / `deleteCols` at the end. A decrease does not delete the cells below the new count in Univer, so the bridge reads them after apply or rejects the decrease. The 'add rows at the end' action (`sheet.command.append-row`) emits `insert-row` at the end instead (S1) |
+| `sheet.mutation.set.numfmt` / `sheet.mutation.remove.numfmt` | `values` and `refMap` / `ranges` | `setCells` (style changed) if number formats are in scope; otherwise blocked (OQ-10) |
+| `sheet.mutation.set-worksheet-row-auto-height`, `…-row-is-auto-height` | — | **local only, not mapped.** `set-worksheet-row-auto-height` runs inside local style commands and `…-row-is-auto-height` inside `set-row-height`; neither is mapped and the backstop must not cancel them. Univer does not run an auto-height after a remote `setCells`, so the bridge runs it locally (`onlyLocal`, never sent) for the touched rows (§0.5 S-54; not probed in S1, V2-05 verifies it) |
 | anything else, e.g. `set-row-hidden`, `set-col-hidden`, `set-row-data`, `set-col-data` (row/col styles), `move-rows`, `move-columns`, `set-tab-color`, `set-worksheet-hidden`, `toggle-gridlines`, range themes, protection | — | **blocked** (§12.6) |
+
+Mutation params also carry `trigger` (S1).
 
 After a group with a structural op, the bridge calls `SheetSyncClient.onLocalOps(ops)` and then `reconcileDerived(sheetIds)` (§12.4).
 
 ### 12.4 `SheetOp` → Univer (remote, `fromCollab`)
 
-Ops are applied **synchronously** with `api.syncExecuteCommand(id, params, { fromCollab: true })`, with `applyingRemote = true` for the duration, so follow-up mutations that Univer controllers run synchronously are not captured.
+Ops are applied **synchronously** with `api.syncExecuteCommand(id, params, { fromCollab: true })`, with `applyingRemote = true` for the duration, so follow-up mutations that Univer controllers run synchronously are not captured. S1 found no follow-up mutation after any remote mutation with the original plugin set; with `sheets-formula` registered, a remote `insert-row` is followed by `formula.mutation.set-formula-calculation-start` (`onlyLocal`). The `applyingRemote` flag stays as a guard. A `fromCollab` flag on a command is not passed to the mutations inside it, so the bridge applies mutations, not commands.
 
 | `SheetOp` | Univer mutation and params |
 |---|---|
-| `setCells` | `sheet.mutation.set-range-values { unitId, subUnitId, isOverrideStyle: true, cellValue: { r: { c: cell == null ? null : { v, f: f ?? null, s: s ? styleToUniver(shadow.styles[s]) : null, p: null, si: null } } } }` (explicit nulls clear stale keys; **VERIFY S1**) |
+| `setCells` | `sheet.mutation.set-range-values { unitId, subUnitId, isOverrideStyle: true, cellValue: { r: { c: cell == null ? null : { v, f: f ?? null, s: s ? styleToUniver(shadow.styles[s]) : null, p: null, si: null } } } }` (confirmed in S1: explicit nulls clear `f`, `s`, `p` and `si`; a `null` cell deletes the cell; `t` is not sent, Univer sets it from the type of `v`). The `f` sent is `'=' + f`. |
 | `defineStyle` | none (styles are inlined by `setCells`); update `styleIndex` |
 | `insertRows` / `deleteRows` | `sheet.mutation.insert-row` / `sheet.mutation.remove-rows { range: { startRow: at, endRow: at + count − 1, startColumn: 0, endColumn: colCount − 1 } }` |
 | `insertCols` / `deleteCols` | `sheet.mutation.insert-col` / `sheet.mutation.remove-col` (same range shape on columns) |
 | `mergeCells` / `unmergeCells` | `sheet.mutation.add-worksheet-merge` / `sheet.mutation.remove-worksheet-merge { ranges: [range] }` |
-| `setColWidth` / `setRowHeight` | `sheet.mutation.set-worksheet-col-width { ranges, colWidth }` / `sheet.mutation.set-worksheet-row-height { ranges, rowHeight }` |
-| `setFrozen` | `sheet.mutation.set-frozen { startRow: rows, startColumn: cols, ySplit: rows, xSplit: cols }` |
-| `addSheet` / `removeSheet` | `sheet.mutation.insert-sheet { index, sheet: emptyWorksheetData(...) }` / `sheet.mutation.remove-sheet { subUnitId, subUnitName }` |
+| `setColWidth` / `setRowHeight` | `sheet.mutation.set-worksheet-col-width { ranges, colWidth }` / `sheet.mutation.set-worksheet-row-height { ranges, rowHeight }` (pt → px, §12.2) |
+| `setFrozen` | `sheet.mutation.set-frozen { startRow: rows, startColumn: cols, ySplit: rows, xSplit: cols }`; send `-1` for `startRow` or `startColumn` when `rows` or `cols` is 0, as Univer does (S1) |
+| `addSheet` / `removeSheet` | `sheet.mutation.insert-sheet { index, sheet: mergeWorksheetSnapshotWithDefault({ id, name, rowCount, columnCount }) }` (from `@univerjs/core`; the mutation adds no defaults, and a sheet without `freeze` makes it throw: S1) / `sheet.mutation.remove-sheet { subUnitId, subUnitName }` |
 | `renameSheet` / `moveSheet` | `sheet.mutation.set-worksheet-name { name }` / `sheet.mutation.set-worksheet-order { fromOrder, toOrder }` |
 
 **`reconcileDerived(sheetIds)`** runs after every structural op, local or remote:
@@ -4014,7 +4022,9 @@ Ops are applied **synchronously** with `api.syncExecuteCommand(id, params, { fro
 - So, for **every** sheet (because of cross-sheet references), it compares `f` of each formula cell in `shadow` (already shifted by the shared `SheetOtType.apply` / `shiftFormulaReferences`) with Univer, and writes the differences through `set-range-values` with `fromCollab: true`.
 - For the affected sheet it does the same for the merge list: remove stale merges and add missing ones.
 - Cost is O(formula cells + merges).
+- Univer does not adjust the freeze for a remote insert or delete, so the reconcile step also writes `set-frozen` from the shadow (S1).
 - The derived writes are never sent, because the server derives the same changes (PO-9).
+- With `sheets-formula` registered, a local structural command also emits `set-range-values` with options `{}` that rewrite shifted formulas; the capture must not send them (S1).
 
 **`reconcileSheets(ids)`** is the slow repair path used after a cancelled mutation or a dropped op. It rewrites the cells in the touched ranges, the merges, the sizes and the freeze from `shadow`.
 
@@ -4026,23 +4036,28 @@ export declare function mapRangeThroughOp(r: IRange, sheetId: string, op: SheetO
 - `insertRows{at, count}`: rows ≥ `at` shift by `+count`. A range that spans `at` grows.
 - `deleteRows`: deleted rows are removed from the range. A range that is fully deleted collapses to row `min(at, rowCount − 1)`.
 - Columns follow the same rules.
-- `removeSheet` of the active sheet: no range is restored. Univer activates another sheet (**VERIFY S1**).
+- `removeSheet` of the active sheet: no range is restored. Univer activates the next sheet in order and selects A1 (S1).
 
-Capture and restore use `SheetsSelectionsService.getCurrentSelections()` / `setSelections(...)` (L9 source), reached through the facade's injector. **VERIFY S1** whether Univer already moves the selection on `fromCollab` insert and remove mutations; if it does, `restoreSelection` becomes a no-op.
+Capture and restore use `SheetsSelectionsService.getCurrentSelections()` / `setSelections(...)` (L9 source), reached through the facade's injector. Univer 1.5.2 does not move the selection on `fromCollab` mutations, so `restoreSelection` is required. A local structural command does move it (S1).
 
-If the cell editor is open on a cell that a remote op deletes, the bridge closes the editor without committing (**VERIFY S1** for the operation id). A remote `setCells` on the cell being edited leaves the editor open. When the user commits, that later edit wins [§6].
+If the cell editor is open on a cell that a remote op deletes, the bridge closes the editor without committing: `syncExecuteCommand('sheet.operation.set-cell-edit-visible', { visible: false, eventType: 4, keycode: 27, unitId })`. The editor does not close by itself, and a later Enter commits into whatever cell is then at that index. It does follow a remote shift of rows above it (S1). A remote `setCells` on the cell being edited leaves the editor open. When the user commits, that later edit wins [§6].
 
 ### 12.6 Blocked features and the cached-value display
 
 - **Blocking (`src/sheet/blocked.ts`):**
-  1. `hiddenMenus()` hides the Univer menu items for features we cannot represent. **VERIFY S1** for the exact menu ids.
-  2. A `BeforeCommandExecute` listener sets `event.cancel = true` for blocked command ids (L7).
-  3. Backstop: a `beforeCommandExecuted` listener throws `CanceledError` for any `MUTATION` whose id is not in the §12.3 allowlist and that is not `fromCollab`, `onlyLocal` or `fromChangeset`. While read-only, it throws for every such mutation. If a command was partly applied, the group-close hook runs `reconcileSheets`.
-  4. Univer's undo and redo (`univer.command.undo` / `univer.command.redo`) are cancelled the same way, because undo is B2 (V6, OQ-7).
+  1. `hiddenMenus()` hides the Univer menu items for features we cannot represent, as `{ [id]: { hidden: true } }` passed as `menu` to the UI plugins. Menu ids (S1, Univer 1.5.2):
+     - hide/unhide rows and columns: `sheet.command.hide-row-confirm`, `sheet.command.set-selected-rows-visible`, `sheet.command.hide-col-confirm`, `sheet.command.set-selected-cols-visible`;
+     - tab colour: `sheet.command.set-tab-color`; gridline toggle: `sheet.command.toggle-gridlines`; hide a sheet: `sheet.command.set-worksheet-hidden`;
+     - undo and redo: `univer.command.undo`, `univer.command.redo`;
+     - rich text in a cell: `doc.command.set-inline-format-bold`, `…-italic`, `…-underline`, `…-strikethrough`, `…-subscript`, `…-superscript`, `…-fontsize`, `…-font-family`, `…-text-color`, `…-text-background-color`, `doc.command.set-paragraph-named-style`, `doc.command.order-list`, `doc.command.bullet-list`, `doc.command.check-list`, `doc.command.align-action`;
+     - not in L-17 but not mapped by V2: `sheet.command.copy-sheet` (it only runs `insert-sheet`, so it could be mapped instead), and protection: `sheet.contextMenu.permission`, `sheet.command.add-range-protection-from-toolbar`, `…-from-sheet-bar`, `sheet.command.delete-worksheet-protection-from-sheet-bar`, `sheet.command.change-sheet-protection-from-sheet-bar`, `sheet.command.view-sheet-permission-from-sheet-bar`.
+  2. A `BeforeCommandExecute` listener sets `event.cancel = true` for blocked command ids (L7). This includes `doc.command.set-inline-format-*`, `order-list`, `bullet-list`, `check-list`, `align-action` and `set-paragraph-named-style` (rich text, S1).
+  3. Backstop: a `beforeCommandExecuted` listener throws `CanceledError` for any `MUTATION` whose `params.unitId` is the workbook's unit id, whose id is not in the allowlist (the §12.3 ids plus the two auto-height ids), and that is not `fromCollab`, `onlyLocal` or `fromChangeset`. Mutations on other units, such as the cell editor's `doc.mutation.rich-text-editing`, are never cancelled (S1). While read-only, it throws for every such mutation. If a command was partly applied, the group-close hook runs `reconcileSheets`.
+  4. Univer's undo and redo (`univer.command.undo` / `univer.command.redo`, including Ctrl+Z and Ctrl+Y) are cancelled in `beforeCommandExecuted` (throw `CanceledError`), or with `api.addEvent(Event.BeforeUndo / BeforeRedo)` and `event.cancel = true`, because undo is B2 (V6, OQ-7). The facade's `BeforeCommandExecute` and `CommandExecuted` never receive them (S1). Their menu items are hidden by `hiddenMenus()`.
 - **Cached values (CL-16):**
-  - Cells are created with `{ v, f }`, and with no executing formula engine Univer renders `v` (**VERIFY S1**).
+  - Cells are created with `{ v, f }`, and with no executing formula engine Univer renders `v` (verified in S1).
   - A shift in a formula reference changes `f` but not `v`, as on the server.
-  - What a cell shows when a user types a **new** formula (`f` without `v`) is **OQ-9**. The mapping keeps `f` and leaves `v` unset.
+  - When a user types a **new** formula, Univer stores `{ f: '=…' }` with no `v`: the cell is blank in the grid and the formula bar shows `=…` (S1). Its "not calculated" display is PO-30. The mapping keeps `f` and leaves `v` unset.
 
 **Tests (V2):**
 - Unit with a **fake facade**: an event emitter that replays recorded `CommandExecuted` sequences captured during S1.
@@ -4143,7 +4158,7 @@ All components read state through `useSession()` and render only text and React 
 | Univer | Content is cell data only (HLD §14). Rich text in a cell (`p`) is flattened to plain text (OQ-10). |
 | Tokens | Never logged. They never appear in `ClientError` or in events. `getToken` is called just in time. The documentation warns about query-string tokens (HLD §14). |
 | Errors | The client only receives `{ code, retryable, message }` (HLD §11.1). The UI prefers `labels.errors[code]` over `message`. |
-| CSP for adopters (documentation) | `connect-src wss:`, `img-src blob:`. ProseMirror style attributes and Univer need `style-src 'unsafe-inline'`. **VERIFY S1** for Univer's exact needs. |
+| CSP for adopters (documentation) | `connect-src wss:` (or the engine's origin), `img-src blob: data:`, `style-src 'unsafe-inline'` (ProseMirror style attributes; Univer injects inline `<style>` elements), `script-src 'self'`. Univer needs no `unsafe-eval` and no web font (S1). |
 
 **Tests:**
 - A remote step adding `link{href:'javascript:alert(1)'}` renders without an `href`.

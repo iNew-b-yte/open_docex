@@ -1,0 +1,171 @@
+{
+  "probe": "07-po30",
+  "univer": "1.5.2",
+  "checks": {
+    "typedNewFormula": {
+      "=A1+B1": {
+        "cell": {
+          "raw": {
+            "f": "=A1+B1"
+          },
+          "cellThroughInterceptors": {
+            "f": "=A1+B1"
+          },
+          "displayValue": "",
+          "value": null,
+          "formula": "=A1+B1"
+        },
+        "formulaBar": "=A1+B1",
+        "committedMutationParams": {
+          "unitId": "wb-s1",
+          "subUnitId": "sh1",
+          "cellValue": {
+            "10": {
+              "1": {
+                "f": "=A1+B1",
+                "si": null,
+                "v": null,
+                "t": null
+              }
+            }
+          },
+          "trigger": "sheet.command.set-range-values"
+        }
+      },
+      "=SUM(A1:B1)": {
+        "cell": {
+          "raw": {
+            "f": "=SUM(A1:B1)"
+          },
+          "cellThroughInterceptors": {
+            "f": "=SUM(A1:B1)"
+          },
+          "displayValue": "",
+          "value": null,
+          "formula": "=SUM(A1:B1)"
+        },
+        "formulaBar": "=SUM(A1:B1)",
+        "committedMutationParams": {
+          "unitId": "wb-s1",
+          "subUnitId": "sh1",
+          "cellValue": {
+            "11": {
+              "1": {
+                "f": "=SUM(A1:B1)",
+                "si": null,
+                "v": null,
+                "t": null
+              }
+            }
+          },
+          "trigger": "sheet.command.set-range-values"
+        }
+      },
+      "=1+1": {
+        "cell": {
+          "raw": {
+            "f": "=1+1"
+          },
+          "cellThroughInterceptors": {
+            "f": "=1+1"
+          },
+          "displayValue": "",
+          "value": null,
+          "formula": "=1+1"
+        },
+        "formulaBar": "=1+1",
+        "committedMutationParams": {
+          "unitId": "wb-s1",
+          "subUnitId": "sh1",
+          "cellValue": {
+            "12": {
+              "1": {
+                "f": "=1+1",
+                "si": null,
+                "v": null,
+                "t": null
+              }
+            }
+          },
+          "trigger": "sheet.command.set-range-values"
+        }
+      },
+      "=UNKNOWNFN(1)": {
+        "cell": {
+          "raw": {
+            "f": "=UNKNOWNFN(1)"
+          },
+          "cellThroughInterceptors": {
+            "f": "=UNKNOWNFN(1)"
+          },
+          "displayValue": "",
+          "value": null,
+          "formula": "=UNKNOWNFN(1)"
+        },
+        "formulaBar": "=UNKNOWNFN(1)",
+        "committedMutationParams": {
+          "unitId": "wb-s1",
+          "subUnitId": "sh1",
+          "cellValue": {
+            "13": {
+              "1": {
+                "f": "=UNKNOWNFN(1)",
+                "si": null,
+                "v": null,
+                "t": null
+              }
+            }
+          },
+          "trigger": "sheet.command.set-range-values"
+        }
+      },
+      "=A1&\"x\"": {
+        "cell": {
+          "raw": {
+            "f": "=A1&\"x\""
+          },
+          "cellThroughInterceptors": {
+            "f": "=A1&\"x\""
+          },
+          "displayValue": "",
+          "value": null,
+          "formula": "=A1&\"x\""
+        },
+        "formulaBar": "=A1&\"x\"",
+        "committedMutationParams": {
+          "unitId": "wb-s1",
+          "subUnitId": "sh1",
+          "cellValue": {
+            "14": {
+              "1": {
+                "f": "=A1&\"x\"",
+                "si": null,
+                "v": null,
+                "t": null
+              }
+            }
+          },
+          "trigger": "sheet.command.set-range-values"
+        }
+      }
+    },
+    "loadedCells": {
+      "fWithoutV_A3": {
+        "display": "",
+        "value": null,
+        "raw": {
+          "f": "=1+1"
+        }
+      },
+      "vAndF_C1": {
+        "display": "3",
+        "value": 3,
+        "raw": {
+          "v": 3,
+          "t": 2,
+          "f": "=A1+B1"
+        }
+      }
+    }
+  }
+}
