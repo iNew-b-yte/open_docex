@@ -576,7 +576,7 @@
             "after": "sheet.mutation.set-range-values",
             "expectedTop": "doc.operation.set-selections",
             "stack": [
-              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-y6tr",
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-BVuD",
               "sheet.operation.set-cell-edit-visible",
               "doc.operation.set-selections",
               "sheet.command.set-range-values",
@@ -589,7 +589,7 @@
             "after": "sheet.command.set-range-values",
             "expectedTop": "doc.operation.set-selections",
             "stack": [
-              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-y6tr",
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-BVuD",
               "sheet.operation.set-cell-edit-visible",
               "doc.operation.set-selections",
               "sheet.command.set-range-values",
@@ -601,7 +601,7 @@
             "after": "sheet.operation.set-cell-edit-visible",
             "expectedTop": "doc.operation.set-selections",
             "stack": [
-              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-y6tr",
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-BVuD",
               "sheet.operation.set-cell-edit-visible",
               "doc.operation.set-selections",
               "doc.operation.set-selections"
@@ -609,10 +609,10 @@
           },
           {
             "seq": 79,
-            "after": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-y6tr",
+            "after": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-BVuD",
             "expectedTop": "doc.operation.set-selections",
             "stack": [
-              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-y6tr",
+              "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-BVuD",
               "sheet.command.move-selection-enter-tab",
               "sheet.operation.set-selections",
               "sheet.operation.set-activate-cell-edit",
@@ -625,7 +625,7 @@
           {
             "mutation": "sheet.mutation.set-range-values",
             "stackAtMutation": [
-              "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-y6tr",
+              "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-BVuD",
               "O:sheet.operation.set-cell-edit-visible",
               "O:doc.operation.set-selections",
               "C:sheet.command.set-range-values",
@@ -711,7 +711,7 @@
     "typedCellRaw": {
       "plainText": {
         "v": "plain",
-        "s": "Y-iPss",
+        "s": "NY9vzY",
         "t": 1
       },
       "formula": {

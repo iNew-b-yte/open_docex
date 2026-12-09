@@ -4285,12 +4285,12 @@
     {
       "seq": 138,
       "phase": "before",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
       "type": "OPERATION",
       "options": {},
       "depth": 0,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG"
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq"
       ],
       "params": {
         "eventType": 4,
@@ -4305,7 +4305,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible"
       ],
       "params": {
@@ -4324,7 +4324,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections"
       ],
@@ -4336,7 +4336,7 @@
           "strokeWidth": 1,
           "stroke": "rgba(0, 0, 0, 0)",
           "strokeActive": "rgba(0, 0, 0, 1)",
-          "fill": "rgba(0, 120, 215, 0.3)"
+          "fill": "rgba(0, 120, 212, 0.3)"
         },
         "isEditing": false,
         "ranges": []
@@ -4350,7 +4350,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values"
@@ -4370,7 +4370,7 @@
           "v": null,
           "p": null
         },
-        "redoUndoId": "ywiCK-"
+        "redoUndoId": "gbmNH1"
       }
     },
     {
@@ -4384,7 +4384,7 @@
       },
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4415,7 +4415,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4435,7 +4435,7 @@
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4456,7 +4456,7 @@
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4477,7 +4477,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4497,7 +4497,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4520,7 +4520,7 @@
       },
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4554,7 +4554,7 @@
       },
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4588,7 +4588,7 @@
       },
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4611,7 +4611,7 @@
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4646,7 +4646,7 @@
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4668,7 +4668,7 @@
       "options": {},
       "depth": 9,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4700,7 +4700,7 @@
                   "paragraphs": [
                     {
                       "startIndex": 6,
-                      "paragraphId": "para_BGqi02eP3JEo",
+                      "paragraphId": "para_w4GWzTS_8bPx",
                       "paragraphStyle": {
                         "horizontalAlign": 0
                       }
@@ -4708,7 +4708,7 @@
                   ],
                   "sectionBreaks": [
                     {
-                      "sectionId": "section_YxHwpJnjHRNZ",
+                      "sectionId": "section_wmWs8TXiMYJy",
                       "startIndex": 7
                     }
                   ]
@@ -4733,7 +4733,7 @@
       "options": {},
       "depth": 9,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4756,7 +4756,7 @@
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4778,7 +4778,7 @@
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4800,7 +4800,7 @@
       "options": {},
       "depth": 8,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4836,7 +4836,7 @@
       "options": {},
       "depth": 7,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "C:sheet.command.set-range-values",
@@ -4860,7 +4860,7 @@
           "v": null,
           "p": null
         },
-        "redoUndoId": "ywiCK-"
+        "redoUndoId": "gbmNH1"
       }
     },
     {
@@ -4871,7 +4871,7 @@
       "options": {},
       "depth": 6,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:sheet.operation.set-cell-edit-visible",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections",
@@ -4895,7 +4895,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:doc.operation.set-selections",
         "O:doc.operation.set-selections",
         "M:formula.mutation.set-formula-data",
@@ -4910,7 +4910,7 @@
           "strokeWidth": 1,
           "stroke": "rgba(0, 0, 0, 0)",
           "strokeActive": "rgba(0, 0, 0, 1)",
-          "fill": "rgba(0, 120, 215, 0.3)"
+          "fill": "rgba(0, 120, 212, 0.3)"
         },
         "isEditing": false,
         "ranges": []
@@ -4924,7 +4924,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:doc.operation.set-selections",
         "M:formula.mutation.set-formula-data",
         "M:formula.mutation.set-array-formula-data",
@@ -4944,7 +4944,7 @@
       },
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "M:formula.mutation.set-formula-data",
         "M:formula.mutation.set-array-formula-data",
         "O:doc.operation.set-selections"
@@ -4975,7 +4975,7 @@
       },
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "M:formula.mutation.set-array-formula-data",
         "O:doc.operation.set-selections"
       ],
@@ -4993,7 +4993,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "O:doc.operation.set-selections"
       ],
       "params": {
@@ -5008,7 +5008,7 @@
       "options": {},
       "depth": 1,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab"
       ],
       "params": {
@@ -5024,7 +5024,7 @@
       "options": {},
       "depth": 2,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections"
       ],
@@ -5064,7 +5064,7 @@
       "options": {},
       "depth": 3,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit"
@@ -5094,7 +5094,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5112,7 +5112,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5131,7 +5131,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5150,7 +5150,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5168,7 +5168,7 @@
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5186,7 +5186,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5205,7 +5205,7 @@
       "options": {},
       "depth": 5,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",
@@ -5219,12 +5219,12 @@
     {
       "seq": 175,
       "phase": "after",
-      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+      "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
       "type": "OPERATION",
       "options": {},
       "depth": 4,
       "stack": [
-        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-9xIG",
+        "O:sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-Fqtq",
         "C:sheet.command.move-selection-enter-tab",
         "O:sheet.operation.set-selections",
         "O:sheet.operation.set-activate-cell-edit",

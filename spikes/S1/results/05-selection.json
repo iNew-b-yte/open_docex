@@ -401,7 +401,7 @@
       "openText": "draft",
       "escOperations": [
         {
-          "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard-ZfV-",
+          "id": "sheet.operation.editor-__INTERNAL_EDITOR__DOCS_NORMAL-keyboard--SnE",
           "params": {
             "eventType": 4,
             "keyCode": 27
@@ -502,7 +502,7 @@
       "commitAfterRemoteDelete": {
         "r13c1": {
           "v": "late",
-          "s": "EnxRv4",
+          "s": "W2yitQ",
           "t": 1
         },
         "r14c1": null,
@@ -512,7 +512,7 @@
         "r15c1": null,
         "r16c1": {
           "v": "orphan",
-          "s": "EnxRv4",
+          "s": "W2yitQ",
           "t": 1
         },
         "r17c1": null,
@@ -534,7 +534,7 @@
         "cellAfterCommit": {
           "v": "mine",
           "t": 1,
-          "s": "EnxRv4"
+          "s": "W2yitQ"
         }
       }
     },
