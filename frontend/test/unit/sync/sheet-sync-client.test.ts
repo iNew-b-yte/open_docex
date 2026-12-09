@@ -91,7 +91,9 @@ describe('SheetSyncClient.start', () => {
   });
 });
 
-describe('SheetSyncClient.onLocalOps and flush', () => {
+// `flush` is private: it runs after `onLocalOps` (coalesced), `onAck`, `onReconnected` and
+// `setReadOnly(false)`, so its batching rules are tested here through `onLocalOps`.
+describe('SheetSyncClient.onLocalOps and the flush it schedules (§8, maxBatchOps)', () => {
   it('applies local ops to the shadow, buffers them and sends them as one batch', async () => {
     const server = new FakeSheetServer();
     const a = client(server);
@@ -558,7 +560,51 @@ describe('SheetSyncClient.onSubmitError (§16)', () => {
   });
 });
 
-describe('SheetSyncClient.onDisconnected and onReconnected (§6.1)', () => {
+describe('SheetSyncClient.onDisconnected (§6.1)', () => {
+  it('keeps the in-flight batch (its fate is unknown) and the buffer, and does not resend while disconnected', async () => {
+    const server = new FakeSheetServer();
+    const a = client(server);
+    server.holdInbox = true;
+    await a.edit(set(2, 2, { v: 'X' }));
+    await a.edit(set(3, 3, { v: 'Y' }));
+    a.disconnect();
+    expect(a.client.exportOrphans()).toMatchObject({ baseRev: 0, inflightSeq: 1, inflightCount: 1 });
+    expect(a.client.exportOrphans()?.pending).toHaveLength(2);
+    expect(a.sent).toHaveLength(1);
+    expect(a.client.resumeInfo()).toEqual({ epoch: server.epoch, rev: 0 });
+  });
+
+  it('cancels the QUEUE_FULL retry: a batch is not resent while disconnected, the resume resends it instead', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const server = new FakeSheetServer();
+    const a = client(server);
+    server.queueFull = 1;
+    await a.edit(set(2, 2, { v: 'X' }));
+    await a.deliver();
+    a.disconnect();
+    vi.advanceTimersByTime(20_000);
+    expect(a.sent).toHaveLength(1);
+    await a.resume();
+    expect(a.sent).toHaveLength(2);
+    await settle(a);
+    expectConverged(server, a);
+  });
+
+  it('while a rescue is in flight the activity stays "restoring"', async () => {
+    const server = new FakeSheetServer();
+    const a = client(server);
+    server.holdInbox = true;
+    await a.edit(set(2, 2, { v: 'X' }));
+    server.inbox.splice(0);
+    server.commitFrom(OTHER, [insRows(0, 1)]);
+    server.restart();
+    await a.reload();
+    a.disconnect();
+    expect(a.activity.at(-1)).toBe('restoring');
+  });
+});
+
+describe('SheetSyncClient.onReconnected (§6.1)', () => {
   it('(a) committed before the drop: the replayed ack confirms it and the duplicate ack is ignored', async () => {
     const server = new FakeSheetServer();
     const a = client(server);
@@ -632,22 +678,6 @@ describe('SheetSyncClient.onDisconnected and onReconnected (§6.1)', () => {
     expectConverged(server, a);
   });
 
-  it('does not resend a QUEUE_FULL batch while disconnected; the resume resends instead', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const server = new FakeSheetServer();
-    const a = client(server);
-    server.queueFull = 1;
-    await a.edit(set(2, 2, { v: 'X' }));
-    await a.deliver();
-    a.disconnect();
-    vi.advanceTimersByTime(20_000);
-    expect(a.sent).toHaveLength(1);
-    await a.resume();
-    expect(a.sent).toHaveLength(2);
-    await settle(a);
-    expectConverged(server, a);
-  });
-
   it('a gap after the resume (a missed remote) requests a reload', async () => {
     const server = new FakeSheetServer();
     const a = client(server);
@@ -668,7 +698,7 @@ describe('SheetSyncClient.onDisconnected and onReconnected (§6.1)', () => {
   });
 });
 
-describe('SheetSyncClient.exportOrphans and restoreOrphans (§6.2, §0 PO-16)', () => {
+describe('SheetSyncClient.exportOrphans (§6.2)', () => {
   it('exports nothing when nothing is pending', () => {
     const a = client(new FakeSheetServer());
     expect(a.client.exportOrphans()).toBeNull();
@@ -692,6 +722,29 @@ describe('SheetSyncClient.exportOrphans and restoreOrphans (§6.2, §0 PO-16)', 
     });
   });
 
+  it('exports a rescue that is in flight as it was sent, marked rescueSent, and nothing after destroy', async () => {
+    const server = new FakeSheetServer();
+    const a = client(server);
+    server.holdInbox = true;
+    await a.edit(set(2, 2, { v: 'X' }));
+    server.inbox.splice(0);
+    server.commitFrom(OTHER, [insRows(0, 1)]);
+    server.restart();
+    await a.reload(); // N = 1 > R = 0: the rescue is on the wire
+    expect(a.client.exportOrphans()).toEqual({
+      epoch: server.epoch,
+      baseRev: 0,
+      inflightSeq: 1,
+      inflightCount: 1,
+      pending: [set(2, 2, { v: 'X' })],
+      rescueSent: true,
+    });
+    a.client.destroy();
+    expect(a.client.exportOrphans()).toBeNull();
+  });
+});
+
+describe('SheetSyncClient.restoreOrphans (§6.2, §0 PO-16)', () => {
   it('N == R: replays the orphans in Univer and the shadow, and sends them with a fresh clientSeq', async () => {
     const server = new FakeSheetServer();
     const a = client(server);
@@ -1044,7 +1097,7 @@ describe('SheetSyncClient.setReadOnly (§7.3, §0 L-15)', () => {
   });
 });
 
-describe('SheetSyncClient.resumeInfo and destroy', () => {
+describe('SheetSyncClient.resumeInfo', () => {
   it('reports the epoch and the confirmed rev, and nothing after destroy', async () => {
     const server = new FakeSheetServer(baseWorkbook(), 4);
     const a = client(server);
@@ -1054,9 +1107,26 @@ describe('SheetSyncClient.resumeInfo and destroy', () => {
     expect(a.client.resumeInfo()).toEqual({ epoch: server.epoch, rev: 5 });
     a.client.destroy();
     expect(a.client.resumeInfo()).toBeNull();
-    expect(a.client.exportOrphans()).toBeNull();
   });
 
+  it('is null before the first start', () => {
+    const idle = new SheetSyncClient({
+      bridge: () => new FakeBridge(baseWorkbook()),
+      workbook: baseWorkbook,
+      mapSelection: mapSel,
+      clientId: newClientId(),
+      send: () => true,
+      emit: () => undefined,
+      reload: () => undefined,
+      notify: () => undefined,
+      onError: () => undefined,
+    });
+    expect(idle.resumeInfo()).toBeNull();
+    expect(idle.exportOrphans()).toBeNull();
+  });
+});
+
+describe('SheetSyncClient.destroy', () => {
   it('does not send after destroy, and a pending QUEUE_FULL retry does not fire', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const server = new FakeSheetServer();
