@@ -897,6 +897,26 @@ describe('SheetSyncClient.restoreOrphans (§6.2, §0 PO-16)', () => {
     expect(cellAt(server.wb, S1, 3, 2)).toEqual({ v: 'X' });
   });
 
+  it.each([
+    ['a wrong rev', 9, [set(3, 2, { v: 'X' })], 'ack-rev'],
+    ['a committed that is not a list of ops', 2, [{ type: 'nope' }], 'bad-step'],
+    ['a committed that does not apply to the loaded workbook', 2, [setCells('no-such-sheet', { r: 0, c: 0, v: 1 })], 'rescue-apply'],
+  ] as const)('a rescue ack with %s reloads and unlocks Univer', async (_name, rev, committed, reason) => {
+    const server = new FakeSheetServer();
+    const a = client(server);
+    server.holdInbox = true;
+    await a.edit(set(2, 2, { v: 'X' }));
+    server.inbox.splice(0);
+    server.commitFrom(OTHER, [insRows(0, 1)]);
+    server.restart();
+    await a.reload(); // N = 1 > R = 0: the rescue is on the wire
+    expect(a.bridge.readOnly).toBe(true);
+    a.client.onAck({ type: 'ack', clientSeq: 1, rev, committed: [...committed] });
+    expect(a.reloads).toEqual([{ reason, discard: false }]);
+    expect(a.bridge.readOnly).toBe(false);
+    expect(a.activity.at(-1)).toBe('idle');
+  });
+
   it('N > R with a duplicate ack: the in-flight batch was committed; buffered ops are lost with a notice', async () => {
     const server = new FakeSheetServer();
     const a = client(server);
