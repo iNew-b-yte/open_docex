@@ -43,6 +43,20 @@ describe('FodsMapper.import: sheets', () => {
     expect(new Set(orders).size).toBe(3);
   });
 
+  it('spreads the order keys over the key space, so that 1,024 sheets still pass validation and a sheet can be inserted anywhere', async () => {
+    for (const n of [1, 2, 5, 61, 62, 200, 1024]) {
+      const body = Array.from({ length: n }, (_, i) => table(`S${String(i)}`, row(str('a')))).join('');
+      const r = await importFods({ body });
+      const orders = r.wb.sheets.map((s) => s.order);
+      expect(orders, String(n)).toHaveLength(n);
+      expect([...orders].sort(), String(n)).toEqual(orders); // code-unit order is file order
+      expect(new Set(orders).size, String(n)).toBe(n);
+      for (const k of orders) expect(k, String(n)).toMatch(/^[0-9A-Za-z]{1,2}$/);
+      for (const k of orders) expect(k.endsWith('0'), String(n)).toBe(false);
+      expect(() => SheetOtType.deserializeSnapshot(r.snapshot), String(n)).not.toThrow();
+    }
+  });
+
   it('gives different ids on every import (they are random, not derived from the file)', async () => {
     const a = await importFods({ body: table('Data', row(str('a'))) });
     const b = await importFods({ body: table('Data', row(str('a'))) });
@@ -445,6 +459,18 @@ describe('FodsMapper.import: hardening', () => {
     const flatXmlPath = join(dir, 'a.fods');
     writeFileSync(flatXmlPath, fods(one(str('a'))));
     await expect(new FodsMapper().import({ format: 'ods', flatXmlPath, assetDir: dir, limits: { soffice: '', timeoutMs: 1, maxFlatXmlBytes: 100, maxFileBytes: 1 }, lo: {} as never })).rejects.toMatchObject({ code: 'DOCUMENT_TOO_LARGE' });
+  });
+
+  it('refuses a file with more than 1024 sheets', async () => {
+    const body = Array.from({ length: 1025 }, (_, i) => table(`S${String(i)}`, row(str('a')))).join('');
+    await expect(importFods({ body })).rejects.toMatchObject({ code: 'DOCUMENT_TOO_LARGE' });
+    const ok = Array.from({ length: 1024 }, (_, i) => table(`S${String(i)}`, row(str('a')))).join('');
+    expect((await importFods({ body: ok })).wb.sheets).toHaveLength(1024);
+  });
+
+  it('refuses more than 2,000,000 populated cells, before it builds them', async () => {
+    const rows = row(flt(1, ' table:number-columns-repeated="2000"'), ' table:number-rows-repeated="1001"');
+    await expect(importFods({ body: table('Data', rows) })).rejects.toMatchObject({ code: 'DOCUMENT_TOO_LARGE' });
   });
 
   it('keeps __proto__ and similar names as ordinary sheet names and does not pollute anything', async () => {

@@ -22,7 +22,7 @@ import { once } from 'node:events';
 import type { Writable } from 'node:stream';
 import { newRandomId } from '@open-docex/shared/ids';
 import type { UnsupportedFinding } from '@open-docex/shared/protocol';
-import { isShiftableFormula, orderKeyBetween, SheetOtType } from '@open-docex/shared/sheet';
+import { isShiftableFormula, SheetOtType } from '@open-docex/shared/sheet';
 import type { BorderStyle, Cell, CellErrorCode, CellValue, RangeRect, Style, Workbook } from '@open-docex/shared/sheet';
 import { engineError } from '../errors/engine-error.js';
 import type { ImportJobResult } from './codec-pool.js';
@@ -862,6 +862,19 @@ function readFrozen(settings: XmlNode | undefined): Map<string, { rows: number; 
 // Import
 // ---------------------------------------------------------------------------------------------
 
+const ORDER_DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+
+/**
+ * The order key of sheet `i` of `n`, in file order (§9.6: "the codec assigns keys in file order"). Keys are spread over
+ * the key space, so a sheet can later be inserted between two of them without a long key, which appending one key after
+ * the other with `orderKeyBetween(prev, null)` would not give (the key grows by a digit every few sheets, and 64 is the limit).
+ * A key is one digit up to 61 sheets, otherwise two; it never ends in `0` and sorts in code-unit order.
+ */
+function sheetOrderKey(i: number, n: number): string {
+  if (n <= 61) return ORDER_DIGITS.charAt(Math.floor(((i + 1) * 62) / (n + 1)));
+  return ORDER_DIGITS.charAt(1 + Math.floor(i / 61)) + ORDER_DIGITS.charAt(1 + (i % 61));
+}
+
 interface ColGroup {
   start: number;
   count: number;
@@ -1171,11 +1184,12 @@ class Importer {
     if (row === undefined || sheet === undefined) return;
     sheet.rowCursor += row.count;
     if (row.buf.length === 0 && row.merges.length === 0) return;
+    // The cap is checked before anything is placed, so a huge repeated row never fills memory first.
+    this.#cellCount += (row.buf.length + row.merges.length) * Math.max(0, Math.min(row.count, MAX_ROWS - row.start));
+    if (this.#cellCount > MAX_CELLS) throw engineError('DOCUMENT_TOO_LARGE', { message: 'The sheet has too many cells' });
     for (let rr = 0; rr < row.count; rr += 1) {
       const r = row.start + rr;
       if (r >= MAX_ROWS) break;
-      this.#cellCount += row.buf.length + row.merges.length;
-      if (this.#cellCount > MAX_CELLS) throw engineError('DOCUMENT_TOO_LARGE', { message: 'The sheet has too many cells' });
       if (row.buf.length > 0) {
         const rk = String(r);
         const dest = (sheet.cells[rk] ??= {});
@@ -1202,8 +1216,7 @@ class Importer {
     if (this.sheets.length === 0) throw fail('The file has no sheets');
     const frozen = readFrozen(this.settings);
     const out: unknown[] = [];
-    let prev: string | null = null;
-    for (const acc of this.sheets) {
+    for (const [index, acc] of this.sheets.entries()) {
       const rowCount = clamp(Math.max(acc.lastRow + 1, MIN_ROWS), 1, MAX_ROWS);
       const colCount = clamp(Math.max(acc.lastCol + 1, MIN_COLS), 1, MAX_COLS);
 
@@ -1231,11 +1244,10 @@ class Importer {
 
       const merges = [...acc.merges].sort((a, b) => a.r0 - b.r0 || a.c0 - b.c0 || a.r1 - b.r1 || a.c1 - b.c1);
       const fz = frozen.get(acc.name);
-      prev = orderKeyBetween(prev, null);
       out.push({
         id: newRandomId(),
         name: acc.name,
-        order: prev,
+        order: sheetOrderKey(index, this.sheets.length),
         rowCount,
         colCount,
         cells: acc.cells,
