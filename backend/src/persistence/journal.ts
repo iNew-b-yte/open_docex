@@ -27,6 +27,7 @@ import path from 'node:path';
 import { crc32 } from 'node:zlib';
 import { OpenDocexError } from '@open-docex/shared/errors';
 import type { ClientId } from '@open-docex/shared/ids';
+import type { SupersededCell } from '../api/events.js';
 import { engineError } from '../errors/engine-error.js';
 import { noopLogger, type Logger } from '../log/logger.js';
 import { fsyncDir } from './atomic-file.js';
@@ -50,6 +51,14 @@ export interface JournalEntry {
   x: boolean;
   /** The applied ops. */
   o: unknown[];
+  /**
+   * Sheet batches only (LLD Part 2 §15, §0.5 S-58): the cells the batch's `setCells` ops
+   * overwrote, with their previous content, in op order. It exists so that an audit event
+   * re-emitted after a crash carries the same `superseded` as the live one (PO-17, R-19).
+   * Optional: entries written without it, and every text entry, read as before. It is for the
+   * audit only; the op history in memory does not keep it.
+   */
+  s?: SupersededCell[];
 }
 
 /** The fsync policy (`JournalConfig.fsync`, HLD CL-5). */
@@ -104,7 +113,20 @@ function isEntry(e: unknown): e is JournalEntry {
     typeof o['u'] === 'string' &&
     typeof o['t'] === 'number' &&
     typeof o['x'] === 'boolean' &&
-    Array.isArray(o['o'])
+    Array.isArray(o['o']) &&
+    (o['s'] === undefined || (Array.isArray(o['s']) && o['s'].every(isSupersededCell)))
+  );
+}
+
+function isSupersededCell(x: unknown): x is SupersededCell {
+  if (typeof x !== 'object' || x === null) return false;
+  const c = x as Record<string, unknown>;
+  const prev = c['previous'];
+  return (
+    typeof c['sheetId'] === 'string' &&
+    Number.isSafeInteger(c['row']) &&
+    Number.isSafeInteger(c['col']) &&
+    (prev === null || (typeof prev === 'object' && !Array.isArray(prev)))
   );
 }
 

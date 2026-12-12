@@ -9,7 +9,8 @@
  *   background, in order per document; `auditEmittedRev` never moves backwards.
  * - **Boot replay (R-19):** {@link AuditEmitter.replayPending} / {@link AuditEmitter.replayAll}
  *   re-emit journal entries with `rev > auditEmittedRev`, flagged `replayed: true`, then advance
- *   `auditEmittedRev`. Entries at or below it are never re-emitted.
+ *   `auditEmittedRev`. Entries at or below it are never re-emitted. A sheet entry's stored
+ *   `superseded` values (journal field `s`, §0.5 S-58) go into the re-emitted event.
  * - **Disabled** (`audit.enable` false, the default): nothing is sent and `auditEmittedRev` does
  *   not move, because nothing was handed off. Replay is skipped while disabled.
  *
@@ -178,7 +179,8 @@ export class AuditEmitter implements AuditSink {
   }
 }
 
-function toEvent(documentId: DocumentId, kind: AuditEvent['kind'], e: JournalEntry): AuditEvent {
+/** The re-emitted event for one journal entry (boot replay, R-19). `sessionId` is `null`: the session is gone. */
+export function toEvent(documentId: DocumentId, kind: AuditEvent['kind'], e: JournalEntry): AuditEvent {
   return {
     documentId,
     kind,
@@ -190,6 +192,9 @@ function toEvent(documentId: DocumentId, kind: AuditEvent['kind'], e: JournalEnt
     clientSeq: e.q,
     sessionId: null,
     ops: e.o,
+    // A sheet entry stores the values its batch overwrote (§15, S-58), so a replayed event
+    // carries what the live one did. Text entries and entries written without `s` have none.
+    ...(e.s !== undefined ? { superseded: e.s } : {}),
     replayed: true,
   };
 }

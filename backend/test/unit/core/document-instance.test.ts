@@ -65,11 +65,12 @@ describe('DocumentInstance: first load', () => {
     await waitFor(() => expect(h.sink.of(sid, 'error')[0]?.code).toBe('DOCUMENT_TOO_LARGE'));
   });
 
-  it('a sheet format fails with DOCUMENT_UNSUPPORTED_CONTENT in V1', async () => {
-    const h = await harness();
+  it('a sheet format whose import returns a text model fails with CONVERSION_FAILED (the kinds must match)', async () => {
+    const h = await harness(); // the text FakeCodec
     const id = h.file('s.xlsx', 'x');
     const sid = h.join(id, 'edit', 'xlsx');
-    await waitFor(() => expect(h.sink.of(sid, 'error')[0]?.code).toBe('DOCUMENT_UNSUPPORTED_CONTENT'));
+    await waitFor(() => expect(h.sink.of(sid, 'error')[0]?.code).toBe('CONVERSION_FAILED'));
+    expect(h.registry.get(id)).toBeUndefined();
   });
 });
 

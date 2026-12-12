@@ -45,7 +45,7 @@ import type { QueueAdapter } from '../queue/queue-adapter.js';
 import { RecoveryManager, type RecoveryResolution } from '../recovery/recovery-manager.js';
 import { STORAGE_CALL_TIMEOUT_MS } from '../storage/storage-adapter.js';
 import { CoreRuntime, type CoreServiceContext, type CoreServices } from './core-runtime.js';
-import { textKindPolicy } from './kind-policy.js';
+import { sheetKindPolicy, textKindPolicy, type BlankSheet } from './kind-policy.js';
 import type { DocumentRegistry } from './registry.js';
 import type { CodecSeam, FlushSeam } from './seams.js';
 
@@ -62,6 +62,12 @@ export interface CoreWiringOptions {
   codecEntry?: URL;
   /** Replaces `import(url)` for the worker config module, so a test can hand over a config object. */
   importModule?: (url: string) => Promise<unknown>;
+  /**
+   * The blank spreadsheet that `documents.create` exports for `kind: 'sheet'`. No document defines
+   * one (PO-26 and R-20 cover text page settings only), so production passes none and a sheet
+   * `documents.create` fails with `CONFIG_INVALID` until the project owner decides. Tests pass one.
+   */
+  blankSheet?: BlankSheet;
 }
 
 /** What {@link createCoreWiring} returns. */
@@ -89,6 +95,7 @@ interface Parts {
   recovery?: RecoveryManager;
   audit?: AuditEmitter;
   registry?: DocumentRegistry;
+  blankSheet?: BlankSheet;
 }
 
 const TEXT_FORMATS: ReadonlySet<string> = new Set(['docx', 'odt']);
@@ -178,7 +185,7 @@ function flushWithShutdown(parts: Parts, scheduler: FlushScheduler): FlushSeam {
 
 /** Builds the real services and the API wrapper (see the module comment). */
 export function createCoreWiring(o: CoreWiringOptions = {}): CoreWiring {
-  const parts: Parts = {};
+  const parts: Parts = o.blankSheet !== undefined ? { blankSheet: o.blankSheet } : {};
 
   const services: CoreServices = {
     ...(o.importModule !== undefined ? { importModule: o.importModule } : {}),
@@ -296,7 +303,7 @@ async function callApi(parts: Parts, method: string, args: unknown): Promise<unk
   const p = booted(parts);
   switch (method) {
     case 'documents.create':
-      return createDocument(p, parseCreateArgs(args));
+      return createDocument(p, parseCreateArgs(args), parts.blankSheet);
     case 'documents.allowUnsupportedEdit':
       return allowUnsupportedEdit(p, docIdOf(args));
     case 'documents.info': {
@@ -330,14 +337,18 @@ async function callApi(parts: Parts, method: string, args: unknown): Promise<unk
   }
 }
 
-/** `documents.create` (HLD §10.6): export the kind's empty snapshot, then `storage.create`. */
-async function createDocument(p: ReturnType<typeof booted>, a: CreateDocumentArgs): Promise<{ ref: unknown }> {
-  if (a.kind !== 'text') throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Spreadsheets need V2.' });
+/**
+ * `documents.create` (HLD §10.6): export the kind's empty snapshot, then `storage.create`. A sheet
+ * uses the sheet policy's empty snapshot (§0.5 S-55), built from `blankSheet` (see
+ * {@link CoreWiringOptions.blankSheet}).
+ */
+async function createDocument(p: ReturnType<typeof booted>, a: CreateDocumentArgs, blankSheet?: BlankSheet): Promise<{ ref: unknown }> {
   const cfg = p.ctx.config;
   const c = cfg.load.chunk;
-  const policy = textKindPolicy({ textBlocks: c.textBlocks, sheetRows: c.sheetRows, maxBytes: c.maxBytes }, cfg.blankDocument.page);
-  const model = serializeModel('text', policy.emptySnapshot());
-  const bytes = await p.codec.export({ kind: 'text', format: a.format, model, assetDir: tmpRoot(cfg.dataDir) });
+  const limits = { textBlocks: c.textBlocks, sheetRows: c.sheetRows, maxBytes: c.maxBytes };
+  const policy = a.kind === 'sheet' ? sheetKindPolicy(limits, blankSheet) : textKindPolicy(limits, cfg.blankDocument.page);
+  const model = serializeModel(a.kind, policy.emptySnapshot());
+  const bytes = await p.codec.export({ kind: a.kind, format: a.format, model, assetDir: tmpRoot(cfg.dataDir) });
   const adapter = p.ctx.router.forCreate(a.target);
   const ac = new AbortController();
   const clock = p.ctx.clock;

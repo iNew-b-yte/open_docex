@@ -5,7 +5,9 @@
  *   model, rev, dedupe table and history.
  * - **Intake** (`onSubmit`) rejects what it can without the queue, then enqueues.
  * - **The FIFO loop** (`#deliver`) processes one envelope at a time in this order:
- *   journal → ack → broadcast → audit → queue ack (N1).
+ *   journal → ack → broadcast → audit → queue ack (N1). A sheet batch is applied one op at a
+ *   time (the kind policy), so the audit event carries the `superseded` cell values (§15), and
+ *   the journal entry stores them for replay (§0.5 S-58).
  * - **Fault isolation:** an op-level throw (validate, rebase, apply) rejects only that
  *   envelope. Journal or snapshot I/O failures and broken invariants fault this instance only;
  *   other instances keep running.
@@ -45,7 +47,7 @@ import type { SnapshotFile, SnapshotStore } from '../persistence/snapshot-store.
 import type { QueueAdapter, QueueConsumer, QueueDelivery } from '../queue/queue-adapter.js';
 import { STORAGE_CALL_TIMEOUT_MS, type StorageAdapter, type StorageRef } from '../storage/storage-adapter.js';
 import { DedupeTable } from './dedupe-table.js';
-import type { KindPolicy } from './kind-policy.js';
+import type { KindPolicy, RebaseApplyResult } from './kind-policy.js';
 import { LoadStreamer } from './load-streamer.js';
 import { historyMaxOps, OpHistory } from './op-history.js';
 import type { AuditSink, Clock, CodecSeam, CoreSink, FlushSeam, FlushTarget } from './seams.js';
@@ -248,7 +250,7 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
     if (run.length > 0 && (run.at(-1) as JournalEntry).r === s) {
       this.history.reset((run[0] as JournalEntry).f);
       for (const e of run) {
-        this.history.push(e);
+        this.history.push(withoutSuperseded(e));
         dedupe.record(e.c, e.q, e.r);
       }
     }
@@ -267,7 +269,7 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
       if (r.dropped > 0) throw engineError('DOCUMENT_FAULTED', { message: 'A journal entry did not apply cleanly.' });
       model = r.snapshot;
       rev = e.r;
-      this.history.push(e);
+      this.history.push(withoutSuperseded(e));
       dedupe.record(e.c, e.q, e.r);
     }
     this.model = model;
@@ -512,7 +514,7 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
       return d.ack();
     }
     // 5: validate, check assets, rebase and apply. An op-level throw rejects only this batch.
-    let result: { snapshot: S; applied: O[]; dropped: number };
+    let result: RebaseApplyResult<S, O>;
     let over: O[];
     try {
       const ops = this.policy.ot.validateOps(env.ops);
@@ -541,7 +543,9 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
       x: over.length > 0 || result.dropped > 0,
       o: result.applied,
     };
-    await (this.#journal as Journal).append(entry);
+    // A sheet batch also stores the values it overwrote, so that a replayed audit event carries
+    // them (§15, S-58). The history keeps `entry`, without them.
+    await (this.#journal as Journal).append(result.superseded === undefined ? entry : { ...entry, s: result.superseded });
     // 7: commit in memory.
     this.model = result.snapshot;
     this.rev = entry.r;
@@ -571,8 +575,8 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
         }),
       );
     }
-    // 10: audit. An all-dropped batch moves no rev, so it has no audit event: (documentId, rev)
-    // is the adopters' dedupe key (PO-17).
+    // 10: audit, with the superseded values of a sheet batch (§15). An all-dropped batch moves no
+    // rev, so it has no audit event: (documentId, rev) is the adopters' dedupe key (PO-17).
     if (result.applied.length > 0) {
       this.#d.audit.emit({
         documentId: this.documentId,
@@ -585,6 +589,7 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
         clientSeq: entry.q,
         sessionId: sid,
         ops: result.applied,
+        ...(result.superseded !== undefined ? { superseded: result.superseded } : {}),
         replayed: false,
       });
     }
@@ -844,6 +849,15 @@ export class DocumentInstance<S = unknown, O = unknown> implements FlushTarget, 
   #send(sessionId: string, msg: ServerMessage): void {
     sendTo(this.#d.sink, sessionId, msg);
   }
+}
+
+/**
+ * `e` without its audit-only `s` field (§15, S-58), so that the in-memory history window does not
+ * hold the previous values of every overwritten cell. An entry without `s` is returned as is.
+ */
+export function withoutSuperseded(e: JournalEntry): JournalEntry {
+  if (e.s === undefined) return e;
+  return { f: e.f, r: e.r, c: e.c, q: e.q, u: e.u, t: e.t, x: e.x, o: e.o };
 }
 
 function codeOf(err: unknown): string {

@@ -119,15 +119,17 @@ describe('createCoreWiring: the engine API', () => {
     await t.runtime.shutdown(1000);
   });
 
-  it('documents.create rejects a bad argument with CONFIG_INVALID, and a sheet until V2', async () => {
+  it('documents.create rejects a bad argument with CONFIG_INVALID', async () => {
     const t = await setup();
     await t.boot();
     await expect(t.main.call('documents.create', { kind: 'text', format: 'xlsx', name: 'x', target: 'storage' })).rejects.toMatchObject({
       code: 'CONFIG_INVALID',
     });
-    await expect(t.main.call('documents.create', { kind: 'sheet', format: 'xlsx', name: 'x', target: 'storage' })).rejects.toMatchObject({
-      code: 'DOCUMENT_UNSUPPORTED_CONTENT',
+    // The sheet kind is wired since V2 (core-entry-sheet.test.ts); a mismatch is still refused first.
+    await expect(t.main.call('documents.create', { kind: 'sheet', format: 'docx', name: 'x', target: 'storage' })).rejects.toMatchObject({
+      code: 'CONFIG_INVALID',
     });
+    expect(t.codec.exports).toEqual([]);
     await t.runtime.shutdown(1000);
   });
 

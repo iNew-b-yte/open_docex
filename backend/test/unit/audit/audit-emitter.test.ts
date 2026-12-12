@@ -4,7 +4,7 @@ import path from 'node:path';
 import { asDocumentId, type ClientId } from '@open-docex/shared/ids';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { AuditEvent } from '../../../src/api/events.js';
-import { AuditEmitter } from '../../../src/audit/audit-emitter.js';
+import { AuditEmitter, toEvent } from '../../../src/audit/audit-emitter.js';
 import { Journal, type JournalEntry } from '../../../src/persistence/journal.js';
 import { docKeyOf, journalDir } from '../../../src/persistence/layout.js';
 import { MetaStore, type DocumentMeta } from '../../../src/persistence/meta-store.js';
@@ -257,5 +257,74 @@ describe('boot replay (R-19)', () => {
     await writeFile(file, text.replace('"k":"', '"k":"0'));
     expect(await make().replayAll()).toBe(1);
     expect(sent.map((e) => e.documentId)).toEqual([DOC]);
+  });
+});
+
+describe('toEvent: the re-emitted event of one journal entry', () => {
+  const superseded = [
+    { sheetId: 'sheet-one', row: 0, col: 1, previous: null },
+    { sheetId: 'sheet-one', row: 0, col: 1, previous: { v: 'first' } },
+  ];
+
+  it('builds the event of a text entry without a superseded key, as before', () => {
+    const e = toEvent(DOC, 'text', entry(0));
+    expect(e).toEqual({
+      documentId: DOC,
+      kind: 'text',
+      rev: 1,
+      fromRev: 0,
+      at: 1000,
+      userId: 'user-1',
+      clientId: CLIENT,
+      clientSeq: 1,
+      sessionId: null,
+      ops: [{ op: 0 }],
+      replayed: true,
+    });
+    expect(e).not.toHaveProperty('superseded');
+  });
+
+  it('carries the entry’s stored superseded values into the event (§15, S-58)', () => {
+    const e = toEvent(DOC, 'sheet', { ...entry(0), s: superseded });
+    expect(e.superseded).toEqual(superseded);
+    expect(e).toMatchObject({ kind: 'sheet', replayed: true, sessionId: null, rev: 1, fromRev: 0 });
+  });
+
+  it('carries an empty list as an empty list', () => {
+    expect(toEvent(DOC, 'sheet', { ...entry(0), s: [] }).superseded).toEqual([]);
+  });
+
+  it('an entry written without the field gives an event without it (it is not made up)', () => {
+    expect(toEvent(DOC, 'sheet', entry(0))).not.toHaveProperty('superseded');
+  });
+});
+
+describe('boot replay of sheet entries (R-19, S-58)', () => {
+  const sup = (n: number) => [{ sheetId: 'sheet-one', row: n, col: 0, previous: n === 0 ? null : { v: `old${String(n)}` } }];
+  const sheetEntry = (f: number, n: number): JournalEntry => ({ ...entry(f), s: sup(n) });
+
+  it('re-emits the superseded values stored in each entry, in order, with replayed true', async () => {
+    await writeJournal([sheetEntry(0, 0), sheetEntry(1, 1), sheetEntry(2, 2)]);
+    await store.put(meta({ kind: 'sheet', format: 'xlsx', auditEmittedRev: 1, rev: 3 }));
+    expect(await make().replayPending(DOC)).toBe(2);
+    expect(sent.map((e) => [e.rev, e.kind, e.replayed, e.superseded])).toEqual([
+      [2, 'sheet', true, sup(1)],
+      [3, 'sheet', true, sup(2)],
+    ]);
+  });
+
+  it('replays entries of a text document and of a sheet without the field, with no superseded key', async () => {
+    await writeJournal([entry(0), entry(1)]);
+    await store.put(meta({ kind: 'sheet', format: 'xlsx', rev: 2 }));
+    expect(await make().replayPending(DOC)).toBe(2);
+    expect(sent.every((e) => !('superseded' in e))).toBe(true);
+  });
+
+  it('a live event is passed on with its superseded values unchanged', async () => {
+    await store.put(meta({ kind: 'sheet', format: 'xlsx' }));
+    const e: AuditEvent = { ...live(1), kind: 'sheet', superseded: sup(1) };
+    make().emit(e);
+    expect(sent).toEqual([e]);
+    expect(sent[0]?.superseded).toBe(e.superseded);
   });
 });
