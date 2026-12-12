@@ -56,6 +56,8 @@ export type ReloadReason =
   | 'rescue-apply'
   /** The document became read-only while changes were pending (§0 L-15). */
   | 'read-only'
+  /** Sheets: an `ack.committed` that differs from the in-flight ops; it violates C-6 (LLD Part 3 §8, §0.5 S-56). */
+  | 'sheet-commit-mismatch'
   | ErrorCode;
 
 /** A notice the sync client asks the UI to show: a key of `labels.restore` (§6.2, §0 PO-16, L-15). */
