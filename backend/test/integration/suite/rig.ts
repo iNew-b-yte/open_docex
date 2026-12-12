@@ -3,8 +3,9 @@
 // that a scenario is written once and runs in both modes.
 //
 // What differs by mode stays inside this file:
-// - **Where the Core runs.** Main mode: in this process, over `LocalFsStorage`, with the fake text
-//   codec (or the real `CodecService`). Worker mode: a forked, compiled Core (`npm run build`).
+// - **Where the Core runs.** Main mode: in this process, over `LocalFsStorage`, with the fake
+//   codec (text and sheets) or the real `CodecService`. Worker mode: a forked, compiled Core
+//   (`npm run build`).
 // - **A crash.** Worker mode kills the Core process and lets the Supervisor restart it. Main mode
 //   has no process to kill, so it stops the engine with the codec's export switched off (nothing
 //   is flushed, the journal and meta stay as they were) and boots a new engine on the same data
@@ -22,6 +23,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { OpenDocexError } from '@open-docex/shared/errors';
 import type { ClientId, DocumentId } from '@open-docex/shared/ids';
+import type { FileFormat } from '@open-docex/shared/protocol';
+import { SheetOtType, type Workbook } from '@open-docex/shared/sheet';
 import { textSchema } from '@open-docex/shared/text';
 import { createEngineWith } from '../../../src/api/create-engine.js';
 import type { Engine } from '../../../src/api/engine-facade.js';
@@ -44,10 +47,11 @@ const RIG_WAIT_MS = 60_000;
 const waitFor = <T>(check: () => T | Promise<T>): Promise<T> => pollFor(check, RIG_WAIT_MS);
 import type { WiredCodec } from '../../../src/core/core-entry.js';
 import type { CoreServiceContext } from '../../../src/core/core-runtime.js';
-import { buildWorkerConfig, createSuiteCodec, flagOn, type SuiteSettings } from '../fixtures/suite-env.mjs';
+import { BLANK_SHEET, buildWorkerConfig, createSuiteCodec, flagOn, type SuiteSettings } from '../fixtures/suite-env.mjs';
 import { dist, fixtures, haveDist, plainFork } from '../worker-harness.js';
 import { TestClient, type Loaded } from '../test-client.js';
 import { loadedText } from './doc-helpers.js';
+import { loadedWorkbook } from './sheet-helpers.js';
 
 export { haveDist };
 
@@ -100,6 +104,8 @@ export class Rig {
   dataDir: string;
   /** documentId → storage ref, read by `authorize`. */
   readonly refs = new Map<string, StorageRef>();
+  /** documentId → file format, read by `authorize`. A document with no entry is a `docx`. */
+  readonly formats = new Map<string, FileFormat>();
   readonly events: RecordedEvents = { engine: [], storage: [], error: [], fatal: [], document: [] };
   /** Audit events seen by the listener (see {@link Rig.listenToAudit}). */
   readonly audit: AuditEvent[] = [];
@@ -161,7 +167,14 @@ export class Rig {
           : () => createSuiteCodec({ textSchema, page: resolveWorkerConfig({}).blankDocument.page, ctlDir: this.ctlDir });
       this.engine = await createEngineWith(
         { mode: 'main', workerConfigModule: SELF, http: { server: this.#server }, authorize },
-        { core: { codec, importModule: () => Promise.resolve({ default: buildWorkerConfig({ LocalFsStorage, settings }) }) } },
+        {
+          core: {
+            codec,
+            importModule: () => Promise.resolve({ default: buildWorkerConfig({ LocalFsStorage, settings }) }),
+            // The suite's blank spreadsheet is test data; the real-LibreOffice runs get none, like production.
+            ...(this.#o.codec === 'lo' ? {} : { blankSheet: BLANK_SHEET }),
+          },
+        },
       );
     } else {
       const real = this.#o.codec === 'lo';
@@ -322,6 +335,32 @@ export class Rig {
     return ref;
   }
 
+  /** Puts a workbook in storage as `<documentId>.<format>` (the fake codec's file is the model as JSON) and registers it. */
+  async addSheetFile(documentId: string, wb: Workbook, format: 'xlsx' | 'ods' = 'xlsx'): Promise<string> {
+    const ref = `${documentId}.${format}`;
+    await writeFile(path.join(this.storageRoot, ref), JSON.stringify(SheetOtType.serializeSnapshot(wb)));
+    this.refs.set(documentId, ref);
+    this.formats.set(documentId, format);
+    return ref;
+  }
+
+  /** Copies a fixture spreadsheet into storage and registers it. */
+  async addSheetFixture(documentId: string, file: string, format: 'xlsx' | 'ods'): Promise<string> {
+    const ref = `${documentId}.${format}`;
+    await copyFile(file, path.join(this.storageRoot, ref));
+    this.refs.set(documentId, ref);
+    this.formats.set(documentId, format);
+    return ref;
+  }
+
+  /** `documents.create` of a blank spreadsheet, registered for `authorize`. */
+  async createBlankSheet(documentId: string, format: 'xlsx' | 'ods' = 'xlsx', target: 'storage' | 'local' = 'storage'): Promise<StorageRef> {
+    const { ref } = await this.engine.documents.create({ kind: 'sheet', format, name: 'Blank', target });
+    this.refs.set(documentId, ref);
+    this.formats.set(documentId, format);
+    return ref;
+  }
+
   /** The storage file of a document (a string ref in the built-in storage). */
   storagePath(documentId: string): string {
     const ref = this.refs.get(documentId);
@@ -344,6 +383,20 @@ export class Rig {
     await waitFor(async () => {
       const now = await this.storedText(documentId);
       if (now !== text) throw new Error(`storage holds ${JSON.stringify(now)}, not ${JSON.stringify(text)}`);
+    });
+  }
+
+  /** The workbook in storage (fake codec: the file is the model as JSON). */
+  async storedWorkbook(documentId: string): Promise<Workbook> {
+    return SheetOtType.deserializeSnapshot(JSON.parse(await this.storedText(documentId)));
+  }
+
+  /** Waits until the stored workbook satisfies `check` (it returns normally or does not throw): a flush happened. */
+  async waitStoredWorkbook(documentId: string, check: (wb: Workbook) => void): Promise<Workbook> {
+    return waitFor(async () => {
+      const wb = await this.storedWorkbook(documentId);
+      check(wb);
+      return wb;
     });
   }
 
@@ -451,13 +504,21 @@ export class Rig {
     return text;
   }
 
+  /** The workbook as a fresh view session loads it. */
+  async workbookOf(documentId: string): Promise<Workbook> {
+    const { c, load } = await this.join(documentId, 'reader', { access: 'view' });
+    const wb = loadedWorkbook(load);
+    await c.close();
+    return wb;
+  }
+
   #authorize(ctx: AuthorizeContext): AuthorizeResult | { deny: 401 } | null {
     const header = ctx.request.headers.authorization;
     if (header === undefined) return { deny: 401 };
     const [access, userId] = header.replace('Bearer ', '').split(':');
     const ref = this.refs.get(ctx.documentId);
     if (ref === undefined || (access !== 'edit' && access !== 'view') || userId === undefined) return null;
-    return { userId, access, document: { ref, format: 'docx' } };
+    return { userId, access, document: { ref, format: this.formats.get(ctx.documentId) ?? 'docx' } };
   }
 }
 

@@ -160,12 +160,10 @@ export const openScenarios: Scenario[] = [
     },
   },
   {
-    name: '10.6 documents.create rejects a kind and format that do not match, and spreadsheets in V1',
+    name: '10.6 documents.create rejects a kind and format that do not match, and a missing name',
     run: async (rig) => {
       await expect(rig.engine.documents.create({ kind: 'text', format: 'xlsx', name: 'x', target: 'storage' })).rejects.toMatchObject({ code: 'CONFIG_INVALID' });
-      await expect(rig.engine.documents.create({ kind: 'sheet', format: 'xlsx', name: 'x', target: 'storage' })).rejects.toMatchObject({
-        code: 'DOCUMENT_UNSUPPORTED_CONTENT',
-      });
+      await expect(rig.engine.documents.create({ kind: 'sheet', format: 'docx', name: 'x', target: 'storage' })).rejects.toMatchObject({ code: 'CONFIG_INVALID' });
       await expect(rig.engine.documents.create({ kind: 'text', format: 'docx', name: '', target: 'storage' })).rejects.toMatchObject({ code: 'CONFIG_INVALID' });
     },
   },
