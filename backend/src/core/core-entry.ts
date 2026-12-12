@@ -63,9 +63,8 @@ export interface CoreWiringOptions {
   /** Replaces `import(url)` for the worker config module, so a test can hand over a config object. */
   importModule?: (url: string) => Promise<unknown>;
   /**
-   * The blank spreadsheet that `documents.create` exports for `kind: 'sheet'`. No document defines
-   * one (PO-26 and R-20 cover text page settings only), so production passes none and a sheet
-   * `documents.create` fails with `CONFIG_INVALID` until the project owner decides. Tests pass one.
+   * Overrides the blank spreadsheet that `documents.create` exports for `kind: 'sheet'`
+   * (default `DEFAULT_BLANK_SHEET`). Production passes none; tests use it for a small marker blank.
    */
   blankSheet?: BlankSheet;
 }

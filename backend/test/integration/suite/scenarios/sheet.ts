@@ -9,7 +9,6 @@ import { appendOp } from '../doc-helpers.js';
 import { id } from '../helpers.js';
 import type { Scenario } from '../register.js';
 import { cellAt, insertRows, loadedWorkbook, setCells, SHEET, workbookWith } from '../sheet-helpers.js';
-import { BLANK_SHEET } from '../../fixtures/suite-env.mjs';
 
 /** No flush before a crash: the quiet period is a minute. */
 const NO_FLUSH = { flush: { quietMs: 60_000, maxIntervalMs: 300_000 } };
@@ -21,10 +20,10 @@ export const sheetScenarios: Scenario[] = [
       const ref = await rig.createBlankSheet('blank');
       expect(typeof ref).toBe('string');
       expect(ref).toMatch(/\.xlsx$/);
-      // The codec got the sheet policy's empty snapshot: one empty sheet, as the suite's blank defines it.
+      // The codec got the sheet policy's empty snapshot: one empty sheet, the built-in blank.
       const stored = await rig.storedWorkbook('blank');
       expect(stored.sheets).toHaveLength(1);
-      expect(stored.sheets[0]).toMatchObject({ name: BLANK_SHEET.name, rowCount: BLANK_SHEET.rowCount, colCount: BLANK_SHEET.colCount, merges: [] });
+      expect(stored.sheets[0]).toMatchObject({ name: 'Sheet1', rowCount: 1000, colCount: 26, merges: [] });
       expect(Object.keys(stored.sheets[0]?.cells ?? {})).toEqual([]);
 
       const { c, load } = await rig.join('blank', 'alice');
@@ -46,7 +45,7 @@ export const sheetScenarios: Scenario[] = [
       expect(local).toMatch(/\.ods$/);
       const { load } = await rig.join('blank', 'alice');
       expect(load.start).toMatchObject({ kind: 'sheet', rev: 0 });
-      expect(loadedWorkbook(load).sheets[0]).toMatchObject({ name: BLANK_SHEET.name });
+      expect(loadedWorkbook(load).sheets[0]).toMatchObject({ name: 'Sheet1' });
     },
   },
   {

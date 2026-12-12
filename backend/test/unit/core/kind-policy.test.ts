@@ -6,6 +6,7 @@ import { SheetOtType, type SheetOp, type Workbook } from '@open-docex/shared/she
 import { describe, expect, it, vi } from 'vitest';
 import { resolveWorkerConfig } from '../../../src/api/validate-options.js';
 import {
+  DEFAULT_BLANK_SHEET,
   genericRebaseApply,
   sheetKindPolicy,
   sheetSupersededOf,
@@ -88,8 +89,12 @@ describe('sheetKindPolicy: emptySnapshot', () => {
     expect(p.emptySnapshot().sheets[0]?.id).not.toBe(p.emptySnapshot().sheets[0]?.id);
   });
 
-  it('throws CONFIG_INVALID when no blank is defined', () => {
-    expect(codeOf(() => sheetKindPolicy(LIMITS).emptySnapshot())).toBe('CONFIG_INVALID');
+  it('with no blank given builds the built-in one: one sheet "Sheet1" of 1000 rows and 26 columns', () => {
+    expect(DEFAULT_BLANK_SHEET).toEqual({ name: 'Sheet1', rowCount: 1000, colCount: 26 });
+    const wb = sheetKindPolicy(LIMITS).emptySnapshot();
+    expect(wb.sheets).toHaveLength(1);
+    expect(wb.sheets[0]).toMatchObject({ name: 'Sheet1', rowCount: 1000, colCount: 26, merges: [] });
+    expect(Object.keys(wb.sheets[0]?.cells ?? {})).toEqual([]);
   });
 
   it.each<[string, BlankSheet]>([

@@ -74,9 +74,9 @@ describe('DocumentInstanceFactory.policyFor', () => {
     expect(f.policyFor('sheet').chunkLimits).toMatchObject({ sheetRows: 500, maxBytes: 262_144 });
   });
 
-  it('builds the sheet policy without a blank workbook: instances never need one', async () => {
+  it('gives the sheet policy the built-in blank workbook, and no assets', async () => {
     const { f } = await factory();
-    expect(codeOf(() => f.policyFor('sheet').emptySnapshot())).toBe('CONFIG_INVALID');
+    expect(f.policyFor('sheet').emptySnapshot()).toMatchObject({ sheets: [{ name: 'Sheet1', rowCount: 1000, colCount: 26 }] });
     expect(f.policyFor('sheet').assetRefs([])).toEqual([]);
   });
 

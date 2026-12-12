@@ -4,9 +4,9 @@
 import { textSchema } from '@open-docex/shared/text';
 import { resolveWorkerConfig } from '../../../dist/api/validate-options.js';
 import { main } from '../../../dist/core/core-entry.js';
-import { BLANK_SHEET, createSuiteCodec } from './suite-env.mjs';
+import { createSuiteCodec } from './suite-env.mjs';
 
 const { ctlDir } = JSON.parse(process.env.ODX_SUITE);
 const codec = createSuiteCodec({ textSchema, page: resolveWorkerConfig({}).blankDocument.page, ctlDir });
 
-main({ codec: () => codec, blankSheet: BLANK_SHEET });
+main({ codec: () => codec });

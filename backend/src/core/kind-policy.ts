@@ -149,8 +149,7 @@ export function textKindPolicy(chunkLimits: ChunkLimits, blankPage: PageSettings
 
 /**
  * What a blank spreadsheet holds (LLD Part 2 §2.6 `documents.create`, HLD §10.6): one empty sheet.
- * Nothing in the BRD, HLD or LLD says what these three values are (PO-26 and R-20 cover text page
- * settings only), so no default is built in: see {@link sheetKindPolicy}.
+ * The built-in value is {@link DEFAULT_BLANK_SHEET} (project owner, 2026-12-12).
  */
 export interface BlankSheet {
   /** The sheet's name: 1–31 characters (Part 1 §9.3). */
@@ -160,6 +159,9 @@ export interface BlankSheet {
   /** 1 to 16 384. */
   colCount: number;
 }
+
+/** The blank spreadsheet: one sheet "Sheet1" of 1000 rows and 26 columns (§0.5 S-58 follow-up; matches the §14.6 import minimum). */
+export const DEFAULT_BLANK_SHEET: BlankSheet = Object.freeze({ name: 'Sheet1', rowCount: 1000, colCount: 26 });
 
 /**
  * `supersededOf` of the sheet policy (§15): for a `setCells` op, one entry per cell it names, with
@@ -177,19 +179,15 @@ export function sheetSupersededOf(before: Workbook, op: SheetOp): SupersededCell
  * batch one op at a time to capture superseded values ({@link supersedingRebaseApply}).
  *
  * @param chunkLimits the configured limits; a sheet chunk uses `sheetRows` and `maxBytes`.
- * @param blank what `emptySnapshot()` builds. It is optional, because the blank workbook is not
- *   defined yet (see {@link BlankSheet}); loading and editing never call `emptySnapshot()`. Without
- *   it, `emptySnapshot()` throws `CONFIG_INVALID`.
+ * @param blank what `emptySnapshot()` builds; default {@link DEFAULT_BLANK_SHEET}. A blank outside
+ *   the §9.3 limits makes `emptySnapshot()` throw `CONFIG_INVALID`.
  */
-export function sheetKindPolicy(chunkLimits: ChunkLimits, blank?: BlankSheet): KindPolicy<Workbook, SheetOp> {
+export function sheetKindPolicy(chunkLimits: ChunkLimits, blank: BlankSheet = DEFAULT_BLANK_SHEET): KindPolicy<Workbook, SheetOp> {
   return {
     kind: 'sheet',
     ot: SheetOtType,
     chunkLimits,
     emptySnapshot(): Workbook {
-      if (blank === undefined) {
-        throw engineError('CONFIG_INVALID', { message: 'blank spreadsheet: the sheet name and size are not defined.' });
-      }
       try {
         // `deserializeSnapshot` checks the §9.3 limits and builds the null-prototype dictionaries.
         return SheetOtType.deserializeSnapshot({

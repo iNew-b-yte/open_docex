@@ -1,6 +1,6 @@
 // documents.create for the sheet kind (LLD Part 2 §2.6, HLD §10.6, §0.5 S-55): the sheet policy's
 // empty snapshot goes through the codec and into storage. The blank workbook's content is test
-// data here (see `TEST_BLANK`): no document defines it, so the Core has no built-in one.
+// data where `blankSheet` overrides the built-in one (`DEFAULT_BLANK_SHEET`: "Sheet1", 1000 x 26).
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -21,11 +21,11 @@ afterEach(async () => {
   for (const d of dirs.splice(0)) await rm(d, { recursive: true, force: true });
 });
 
-async function setup(o: { storage?: FakeStorage; blankSheet?: CoreWiringOptions['blankSheet']; noBlank?: boolean } = {}) {
+async function setup(o: { storage?: FakeStorage; blankSheet?: CoreWiringOptions['blankSheet']; } = {}) {
   const dataDir = await mkdtemp(path.join(tmpdir(), 'odx-entry-sheet-'));
   dirs.push(dataDir);
   const codec = new FakeSheetCodec();
-  const blank = o.noBlank === true ? undefined : (o.blankSheet ?? TEST_BLANK);
+  const blank = o.blankSheet;
   const wiring = createCoreWiring({
     codec: () => codec,
     importModule: () => Promise.resolve({ default: { dataDir, ...(o.storage !== undefined ? { storage: o.storage } : {}) } }),
@@ -41,7 +41,7 @@ type Created = { ref: string };
 
 describe('documents.create with kind sheet', () => {
   it('exports the sheet policy’s empty snapshot through the codec and creates the file in the built-in local storage', async () => {
-    const t = await setup();
+    const t = await setup({ blankSheet: TEST_BLANK });
     await t.boot();
     const made = (await t.main.call('documents.create', { kind: 'sheet', format: 'xlsx', name: 'Budget', target: 'storage' })) as Created;
     expect(typeof made.ref).toBe('string');
@@ -88,15 +88,14 @@ describe('documents.create with kind sheet', () => {
     await t.runtime.shutdown(1000);
   });
 
-  it('fails with CONFIG_INVALID when no blank spreadsheet is defined, and exports and creates nothing', async () => {
+  it('with no blankSheet seam (production) exports the built-in blank: one sheet "Sheet1", 1000 rows, 26 columns', async () => {
     const storage = new FakeStorage();
-    const t = await setup({ storage, noBlank: true });
+    const t = await setup({ storage });
     await t.boot();
-    await expect(t.main.call('documents.create', { kind: 'sheet', format: 'xlsx', name: 'x', target: 'storage' })).rejects.toMatchObject({ code: 'CONFIG_INVALID' });
-    expect(t.codec.exports).toEqual([]);
-    expect(storage.calls).toEqual([]);
-    // A text document is not affected by the missing sheet blank.
-    await expect(t.main.call('documents.create', { kind: 'text', format: 'docx', name: 'x', target: 'storage' })).resolves.toBeDefined();
+    await expect(t.main.call('documents.create', { kind: 'sheet', format: 'xlsx', name: 'x', target: 'storage' })).resolves.toBeDefined();
+    const wb = SheetOtType.deserializeSnapshot(t.codec.exports[0]?.model);
+    expect(wb.sheets).toHaveLength(1);
+    expect(wb.sheets[0]).toMatchObject({ name: 'Sheet1', rowCount: 1000, colCount: 26 });
     await t.runtime.shutdown(1000);
   });
 

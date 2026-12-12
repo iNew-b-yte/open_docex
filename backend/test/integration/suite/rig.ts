@@ -47,7 +47,7 @@ const RIG_WAIT_MS = 60_000;
 const waitFor = <T>(check: () => T | Promise<T>): Promise<T> => pollFor(check, RIG_WAIT_MS);
 import type { WiredCodec } from '../../../src/core/core-entry.js';
 import type { CoreServiceContext } from '../../../src/core/core-runtime.js';
-import { BLANK_SHEET, buildWorkerConfig, createSuiteCodec, flagOn, type SuiteSettings } from '../fixtures/suite-env.mjs';
+import { buildWorkerConfig, createSuiteCodec, flagOn, type SuiteSettings } from '../fixtures/suite-env.mjs';
 import { dist, fixtures, haveDist, plainFork } from '../worker-harness.js';
 import { TestClient, type Loaded } from '../test-client.js';
 import { loadedText } from './doc-helpers.js';
@@ -167,14 +167,7 @@ export class Rig {
           : () => createSuiteCodec({ textSchema, page: resolveWorkerConfig({}).blankDocument.page, ctlDir: this.ctlDir });
       this.engine = await createEngineWith(
         { mode: 'main', workerConfigModule: SELF, http: { server: this.#server }, authorize },
-        {
-          core: {
-            codec,
-            importModule: () => Promise.resolve({ default: buildWorkerConfig({ LocalFsStorage, settings }) }),
-            // The suite's blank spreadsheet is test data; the real-LibreOffice runs get none, like production.
-            ...(this.#o.codec === 'lo' ? {} : { blankSheet: BLANK_SHEET }),
-          },
-        },
+        { core: { codec, importModule: () => Promise.resolve({ default: buildWorkerConfig({ LocalFsStorage, settings }) }) } },
       );
     } else {
       const real = this.#o.codec === 'lo';

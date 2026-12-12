@@ -47,13 +47,6 @@ export function textOfModel(model) {
   return (body?.content ?? []).map(textOfNode).join('\n');
 }
 
-/**
- * The blank spreadsheet that `documents.create` exports in this suite. It is test data: no
- * document defines the product's blank workbook (PO-26 and R-20 cover text page settings only), so
- * the Core has no built-in one, and both modes pass this one through the Core's `blankSheet` seam.
- */
-export const BLANK_SHEET = { name: 'Tab', rowCount: 7, colCount: 5 };
-
 const isSheetFormat = (format) => format === 'xlsx' || format === 'ods';
 
 /**
