@@ -35,7 +35,7 @@ import type { DocumentMeta } from '../../../src/persistence/meta-store.js';
 import { docKeyOf, metaPath, snapshotPath } from '../../../src/persistence/layout.js';
 import { LocalFsStorage } from '../../../src/storage/local-fs-storage.js';
 import type { StorageRef } from '../../../src/storage/storage-adapter.js';
-import { realCodec } from '../../unit/core/in-process-pool.js';
+import { realFormatCodec } from '../../unit/core/sheet-real-codec.js';
 import { waitFor as pollFor } from '../../wait-for.js';
 
 /**
@@ -163,7 +163,7 @@ export class Rig {
     if (this.mode === 'main') {
       const codec =
         this.#o.codec === 'lo'
-          ? (c: CoreServiceContext): WiredCodec => withExportFlag(realCodec(c), this.ctlDir)
+          ? (c: CoreServiceContext): WiredCodec => withExportFlag(realFormatCodec(c), this.ctlDir)
           : () => createSuiteCodec({ textSchema, page: resolveWorkerConfig({}).blankDocument.page, ctlDir: this.ctlDir });
       this.engine = await createEngineWith(
         { mode: 'main', workerConfigModule: SELF, http: { server: this.#server }, authorize },
