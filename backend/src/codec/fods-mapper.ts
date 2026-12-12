@@ -47,10 +47,15 @@ const MAX_FORMULA = 8192;
 /** Most sheets and most populated cells one import accepts (resource caps, HLD §14). */
 const MAX_SHEETS = 1024;
 const MAX_CELLS = 2_000_000;
-/** A repeated empty cell that only carries a style is kept only up to this many cells. */
-const MAX_STYLED_EMPTY = 1024;
+/**
+ * An empty cell that only carries a style is kept only when it covers at most this many cells (its columns repeated times
+ * its rows repeated). A larger block is column or row formatting, which the model has no place for (L-17).
+ */
+const MAX_STYLED_EMPTY = 256;
 /** A column group at least this wide is "the rest of the sheet": its width is the default. */
 const DEFAULT_COLUMN_GROUP = 64;
+/** LibreOffice's own default column width, 2.258 cm, used when no group is wide enough to be the default. */
+const LO_DEFAULT_COLUMN_WIDTH_PT = 64;
 
 const ERROR_CODES: ReadonlySet<string> = new Set<CellErrorCode>(['#NULL!', '#DIV/0!', '#VALUE!', '#REF!', '#NAME?', '#NUM!', '#N/A']);
 /** The `text_style` font-family rule of the text schema (§8.1), which §9.3 reuses for styles. */
@@ -656,6 +661,8 @@ class StyleResolver {
   readonly #byName = new Map<string, string | undefined>();
   readonly #byKey = new Map<string, string>();
   readonly #reportedFormats = new Set<string>();
+  /** How many used cell styles hold a `style:map` (a conditional style). */
+  conditionalStyles = 0;
   #baseStyle: MergedStyle | undefined;
 
   constructor(
@@ -682,7 +689,15 @@ class StyleResolver {
     if (this.book.defaultCell !== undefined) chain.unshift(this.book.defaultCell);
     const m: MergedStyle = { cell: {}, para: {}, text: {}, dataStyle: undefined, maps: [] };
     for (const d of chain) {
-      Object.assign(m.cell, d.cell);
+      // The default style of LibreOffice's xlsx import has `fo:wrap-option="wrap"`, which no cell shows as wrapped text in Excel.
+      const cellProps: Attrs = { ...d.cell };
+      if (d === this.book.defaultCell) delete cellProps['fo:wrap-option'];
+      // A style that names the font in one spelling replaces the other spelling it inherits, and a border
+      // shorthand replaces the inherited sides.
+      if ('style:font-name' in d.text && !('fo:font-family' in d.text)) delete m.text['fo:font-family'];
+      if ('fo:font-family' in d.text && !('style:font-name' in d.text)) delete m.text['style:font-name'];
+      if ('fo:border' in d.cell) for (const side of ['top', 'right', 'bottom', 'left']) delete m.cell[`fo:border-${side}`];
+      Object.assign(m.cell, cellProps);
       Object.assign(m.para, d.para);
       Object.assign(m.text, d.text);
       if (d.dataStyle !== undefined) m.dataStyle = d.dataStyle;
@@ -691,12 +706,18 @@ class StyleResolver {
     return m;
   }
 
+  /** Whether the cell style shows its number as TRUE or FALSE (LibreOffice reads a `FALSE()` result as 0 with this format). */
+  hasBooleanFormat(name: string | undefined): boolean {
+    const data = name === undefined ? undefined : this.#merged(name).dataStyle;
+    return data !== undefined && this.book.dataStyles.get(data)?.name === 'number:boolean-style';
+  }
+
   /** The model style id for an ODF cell style name, or `undefined` when the style adds nothing. */
   idFor(name: string | undefined): string | undefined {
     if (name === undefined) return undefined;
     if (this.#byName.has(name)) return this.#byName.get(name);
     const m = this.#merged(name);
-    if (m.maps.length > 0) this.detector.report('conditional-formatting', 1, 'style:map');
+    if (m.maps.length > 0) this.conditionalStyles += 1;
     const style = this.#toStyle(m);
     let id: string | undefined;
     if (style !== null) {
@@ -730,22 +751,18 @@ class StyleResolver {
     return out;
   }
 
-  #toStyle(m: MergedStyle): Style | null {
+  /** Every property of a merged style, whether or not it differs from the default style. */
+  #raw(m: MergedStyle, report: boolean): Style {
     const t = textInfo(m.text, this.book.fonts);
-    const b = textInfo(this.#base.text, this.book.fonts);
     const out: Style = {};
-    const font: NonNullable<Style['font']> = {};
-    if (t.family !== undefined && t.family !== b.family) font.family = t.family;
-    if (t.size !== undefined && t.size !== b.size) font.size = t.size;
-    if (t.bold !== b.bold) font.bold = t.bold;
-    if (t.italic !== b.italic) font.italic = t.italic;
-    if (t.underline !== b.underline) font.underline = t.underline;
-    if (t.strike !== b.strike) font.strike = t.strike;
-    if (t.color !== undefined && t.color !== b.color) font.color = t.color;
-    if (Object.keys(font).length > 0) out.font = font;
+    const font: NonNullable<Style['font']> = { bold: t.bold, italic: t.italic, underline: t.underline, strike: t.strike };
+    if (t.family !== undefined) font.family = t.family;
+    if (t.size !== undefined) font.size = t.size;
+    if (t.color !== undefined) font.color = t.color;
+    out.font = font;
 
     const bg = m.cell['fo:background-color'];
-    if (bg !== undefined && COLOR_RE.test(bg) && bg.toLowerCase() !== this.#base.cell['fo:background-color']?.toLowerCase()) out.fill = { color: bg.toLowerCase() };
+    if (bg !== undefined && COLOR_RE.test(bg)) out.fill = { color: bg.toLowerCase() };
 
     const border: NonNullable<Style['border']> = {};
     for (const side of ['top', 'right', 'bottom', 'left'] as const) {
@@ -754,31 +771,63 @@ class StyleResolver {
     }
     if (Object.keys(border).length > 0) out.border = border;
 
-    const align: NonNullable<Style['align']> = {};
-    const source = m.cell['style:text-align-source'];
+    const align: NonNullable<Style['align']> = { v: 'bottom', wrap: m.cell['fo:wrap-option'] === 'wrap' };
     const ta = m.para['fo:text-align'];
-    if (ta !== undefined && source !== 'value-type') {
+    if (ta !== undefined && m.cell['style:text-align-source'] !== 'value-type') {
       if (ta === 'start' || ta === 'left') align.h = 'left';
       else if (ta === 'end' || ta === 'right') align.h = 'right';
       else if (ta === 'center' || ta === 'justify') align.h = ta;
     }
     const va = m.cell['style:vertical-align'];
-    if (va === 'top' || va === 'middle') align.v = va;
-    if (m.cell['fo:wrap-option'] === 'wrap') align.wrap = true;
-    if (Object.keys(align).length > 0) out.align = align;
+    if (va === 'top' || va === 'middle' || va === 'bottom') align.v = va;
+    out.align = align;
 
     if (m.dataStyle !== undefined) {
       const node = this.book.dataStyles.get(m.dataStyle);
       if (node !== undefined) {
         const f = dataStyleToExcel(node);
         if (f === null) {
-          if (!this.#reportedFormats.has(m.dataStyle)) {
+          if (report && !this.#reportedFormats.has(m.dataStyle)) {
             this.#reportedFormats.add(m.dataStyle);
             this.detector.report('number-format', 1, node.name);
           }
         } else if (f.code !== null && f.code.length <= 255) out.numFmt = f.code;
       }
     }
+    return out;
+  }
+
+  /** What a cell style adds to the document's default cell style, or `null` when it adds nothing. */
+  #toStyle(m: MergedStyle): Style | null {
+    const s = this.#raw(m, true);
+    const b = this.#raw(this.#base, false);
+    const out: Style = {};
+    const font: NonNullable<Style['font']> = {};
+    const bf = b.font ?? {};
+    const sf = s.font ?? {};
+    if (sf.family !== undefined && sf.family !== bf.family) font.family = sf.family;
+    if (sf.size !== undefined && sf.size !== bf.size) font.size = sf.size;
+    if (sf.bold !== bf.bold && sf.bold !== undefined) font.bold = sf.bold;
+    if (sf.italic !== bf.italic && sf.italic !== undefined) font.italic = sf.italic;
+    if (sf.underline !== bf.underline && sf.underline !== undefined) font.underline = sf.underline;
+    if (sf.strike !== bf.strike && sf.strike !== undefined) font.strike = sf.strike;
+    if (sf.color !== undefined && sf.color !== bf.color) font.color = sf.color;
+    if (Object.keys(font).length > 0) out.font = font;
+    if (s.fill !== undefined && s.fill.color !== b.fill?.color) out.fill = s.fill;
+    const border: NonNullable<Style['border']> = {};
+    for (const side of ['top', 'right', 'bottom', 'left'] as const) {
+      const line = s.border?.[side];
+      if (line !== undefined && JSON.stringify(line) !== JSON.stringify(b.border?.[side])) border[side] = line;
+    }
+    if (Object.keys(border).length > 0) out.border = border;
+    const align: NonNullable<Style['align']> = {};
+    const sa = s.align ?? {};
+    const ba = b.align ?? {};
+    if (sa.h !== undefined && sa.h !== ba.h) align.h = sa.h;
+    if (sa.v !== undefined && sa.v !== ba.v) align.v = sa.v;
+    if (sa.wrap !== undefined && sa.wrap !== ba.wrap) align.wrap = sa.wrap;
+    if (Object.keys(align).length > 0) out.align = align;
+    if (s.numFmt !== undefined && s.numFmt !== b.numFmt) out.numFmt = s.numFmt;
     return Object.keys(out).length === 0 ? null : out;
   }
 }
@@ -977,6 +1026,13 @@ class Importer {
 
   #beginSheet(attrs: Attrs): void {
     if (this.sheets.length >= MAX_SHEETS) throw engineError('DOCUMENT_TOO_LARGE', { message: 'Too many sheets' });
+    // LibreOffice holds the cached cells of a reference to another workbook in an extra sheet named
+    // `'file:///…'#Sheet1` with the style `ta_extref`. It is not a sheet of the document, and the
+    // reference itself is reported as `external-link`.
+    if (attrs['table:style-name'] === 'ta_extref') {
+      this.#cur = undefined;
+      return;
+    }
     const name = attrs['table:name'];
     if (name === undefined || name === '') throw fail('A sheet has no name');
     const style = attrs['table:style-name'];
@@ -1091,8 +1147,12 @@ class Importer {
     if (v === '' && raw === undefined) v = undefined;
     const populated = v !== undefined || f !== undefined;
     if (cell.covered && !populated) return;
-    let s = this.styleResolver.idFor(a['table:style-name'] ?? this.#defaultStyleAt(sheet, c0));
-    if (!populated && (s === undefined || rep * row.count > MAX_STYLED_EMPTY)) return;
+    const columnStyle = this.#defaultStyleAt(sheet, c0);
+    const styleName = a['table:style-name'] ?? columnStyle;
+    if (typeof v === 'number' && this.styleResolver.hasBooleanFormat(styleName)) v = v !== 0;
+    let s = this.styleResolver.idFor(styleName);
+    // An empty cell that only has its column's style is column formatting, which the model has no place for.
+    if (!populated && (s === undefined || a['table:style-name'] === undefined || a['table:style-name'] === columnStyle || rep * row.count > MAX_STYLED_EMPTY)) return;
     const vt = a['office:value-type'];
     if (typeof v === 'number' && (vt === 'date' || vt === 'time')) {
       s = this.styleResolver.withDefaultNumFmt(s, vt === 'time' ? 'hh:mm:ss' : (a['office:date-value'] ?? '').includes('T') ? 'yyyy-mm-dd hh:mm:ss' : 'yyyy-mm-dd');
@@ -1156,9 +1216,10 @@ class Importer {
           def = g.width;
         }
       }
+      const defaultWidth = snap(def ?? LO_DEFAULT_COLUMN_WIDTH_PT);
       const colWidths: Record<string, number> = {};
       for (const g of acc.cols) {
-        if (g.width === null || g.width === def) continue;
+        if (g.width === null || snap(g.width) === defaultWidth) continue;
         const w = clamp(snap(g.width), 0, 2000);
         for (let c = g.start; c < Math.min(g.start + g.count, colCount); c += 1) colWidths[String(c)] = w;
       }
@@ -1200,6 +1261,11 @@ async function readFods(i: { flatXmlPath: string; maxBytes: number }): Promise<I
     imp.handlers,
   );
   const snapshot = imp.build();
+  // A conditional format is written both as `calcext:conditional-formats` and as conditional styles;
+  // the styles count only when the format element is missing.
+  if (imp.styleResolver.conditionalStyles > 0 && !imp.detector.has('conditional-formatting')) {
+    imp.detector.report('conditional-formatting', imp.styleResolver.conditionalStyles, 'style:map');
+  }
   const findings: UnsupportedFinding[] = imp.detector.finish();
   return { kind: 'sheet', snapshot, findings, assetIds: [] };
 }
@@ -1311,7 +1377,8 @@ class Exporter {
     if (st.align?.v !== undefined) cell.push(`style:vertical-align="${st.align.v}"`);
     if (st.align?.h !== undefined) {
       cell.push('style:text-align-source="fix"');
-      para.push(`fo:text-align="${st.align.h}"`);
+      // `start` and `end`, as LibreOffice writes them: it does not read `right` in a cell style back as an alignment.
+      para.push(`fo:text-align="${st.align.h === 'left' ? 'start' : st.align.h === 'right' ? 'end' : st.align.h}"`);
     }
     const f = st.font;
     if (f !== undefined) {

@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SheetOtType } from '@open-docex/shared/sheet';
 import type { Style, Workbook } from '@open-docex/shared/sheet';
@@ -90,10 +93,11 @@ describe('FodsMapper.import: columns and rows', () => {
     expect(w).toEqual({ '0': 85, '3': 85, '4': 85 }); // 3 cm = 85.04 pt snapped to 1/4 pt; 2.258 cm is the default
   });
 
-  it('records every explicit width when no group is wide enough to be a default', async () => {
-    const body = table('Data', '<table:table-column table:style-name="co1"/><table:table-column table:style-name="co2"/>' + row(str('a')));
-    const r = await importFods({ body, auto: colStyles });
-    expect(r.wb.sheets[0]?.colWidths).toEqual({ '0': 85, '1': 64 });
+  it('records every explicit width when no group is wide enough to be a default, except LibreOffice\'s own default of 2.258 cm', async () => {
+    const auto = colStyles + '<style:style style:name="co3" style:family="table-column"><style:table-column-properties style:column-width="4cm"/></style:style>';
+    const body = table('Data', '<table:table-column table:style-name="co1"/><table:table-column table:style-name="co2"/><table:table-column table:style-name="co3"/>' + row(str('a')));
+    const r = await importFods({ body, auto });
+    expect(r.wb.sheets[0]?.colWidths).toEqual({ '0': 85, '2': 113.5 });
   });
 
   it('records row heights only for rows that are not optimal, and never expands repeated empty rows', async () => {
@@ -215,6 +219,22 @@ describe('FodsMapper.import: values', () => {
   });
 });
 
+describe('FodsMapper.import: LibreOffice artefacts', () => {
+  it('does not read the cache sheet of a reference to another workbook (style ta_extref) as a sheet', async () => {
+    const cache = "<table:table table:name=\"'file:///other.xlsx'#Sheet1\" table:style-name=\"ta_extref\"><table:table-source xlink:type=\"simple\" xlink:href=\"/other.xlsx\" table:table-name=\"Sheet1\"/>" + row(flt(7)) + '</table:table>';
+    const r = await importFods({ body: table('Data', row(flt(1))) + cache });
+    expect(r.wb.sheets.map((s) => s.name)).toEqual(['Data']);
+    expect(r.findings).toEqual([{ feature: 'other', count: 1, detail: 'external-link' }]);
+  });
+
+  it('reads a number that has a boolean format as a boolean (LibreOffice reads a FALSE() result as 0)', async () => {
+    const auto = '<number:boolean-style style:name="N99"><number:boolean/></number:boolean-style><style:style style:name="ce1" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N99"/>';
+    const r = await importFods({ body: table('Data', row(formula('FALSE()', 0, ' table:style-name="ce1"') + formula('TRUE()', 1, ' table:style-name="ce1"') + flt(0))), auto });
+    expect(r.wb.sheets[0]?.cells['0']).toEqual({ '0': { v: false, f: 'FALSE()' }, '1': { v: true, f: 'TRUE()' }, '2': { v: 0 } });
+    expect(r.wb.styles).toEqual({});
+  });
+});
+
 describe('FodsMapper.import: formulas', () => {
   it('keeps the A1 formula and the cached value', async () => {
     const r = await importFods(one(flt(2) + formula('[.A1]*2', 4) + formula('SUM([.A1:.B1])', 6) + formula("[$'My Sheet'.A1]+[$'O''Neil'.A1]", 30)));
@@ -309,10 +329,47 @@ describe('FodsMapper.import: cell styles', () => {
     expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))?.fill).toEqual({ color: '#ffff99' });
   });
 
+  it('does not keep an empty cell that only has the style of its column (column formatting)', async () => {
+    const body = table('Data', '<table:table-column table:default-cell-style-name="ceHead"/>' + row(flt(1)) + row(empty(' table:style-name="ceHead"')) + row(empty()) + row(empty(' table:style-name="ceWrap"')));
+    const r = await importFods({ body, auto });
+    expect(Object.keys(r.wb.sheets[0]?.cells ?? {})).toEqual(['0', '3']); // the value cell, and the cell with a style of its own
+  });
+
   it('gives a cell without a style the default style of its column', async () => {
     const body = table('Data', '<table:table-column table:default-cell-style-name="ceNum"/>' + row(flt(5)));
     const r = await importFods({ body, auto });
     expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))?.numFmt).toBe('#,##0.00');
+  });
+
+  it('ignores the fo:wrap-option of LibreOffice\'s default cell style, which Excel does not show as wrapped text', async () => {
+    const styles = '<style:style style:name="Default" style:family="table-cell"/>';
+    const a = '<style:style style:name="ceW" style:family="table-cell" style:parent-style-name="Default"><style:table-cell-properties fo:wrap-option="wrap"/></style:style><style:style style:name="ceN" style:family="table-cell" style:parent-style-name="Default"><style:text-properties fo:font-weight="bold"/></style:style>';
+    const body = table('Data', row(str('a', ' table:style-name="ceW"') + str('b', ' table:style-name="ceN"')));
+    const r = await importFods({ body, auto: a, styles, defaultCell: '<style:table-cell-properties fo:wrap-option="wrap"/>' });
+    const c = sheet0(r.wb).cells['0'] ?? {};
+    expect(styleOf(r.wb, c['0'])).toEqual({ align: { wrap: true } }); // a cell style that asks for wrapping
+    expect(styleOf(r.wb, c['1'])).toEqual({ font: { bold: true } }); // the default style's wrap-option is not inherited
+  });
+
+  it('a style that names its font with style:font-name replaces the fo:font-family it inherits', async () => {
+    const styles = '<style:style style:name="Default" style:family="table-cell"><style:text-properties style:font-name="Arial" fo:font-family="Arial"/></style:style>';
+    const a = '<style:style style:name="ceSerif" style:family="table-cell" style:parent-style-name="Default"><style:text-properties style:font-name="DejaVu Serif" fo:font-size="12pt"/></style:style>';
+    const r = await importFods({ body: table('Data', row(str('a', ' table:style-name="ceSerif"'))), auto: a, styles });
+    expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))).toEqual({ font: { family: 'DejaVu Serif', size: 12 } });
+  });
+
+  it('a border shorthand replaces the sides it inherits, and the default style is the baseline for wrap, alignment and borders', async () => {
+    const styles =
+      '<style:style style:name="Default" style:family="table-cell"><style:table-cell-properties fo:wrap-option="wrap" fo:border-top="0.74pt solid #ff0000" style:vertical-align="top"/></style:style>';
+    const a =
+      '<style:style style:name="ceA" style:family="table-cell" style:parent-style-name="Default"><style:table-cell-properties fo:border="none"/></style:style>' +
+      '<style:style style:name="ceB" style:family="table-cell" style:parent-style-name="Default"><style:table-cell-properties fo:wrap-option="no-wrap" style:vertical-align="bottom"/></style:style>' +
+      '<style:style style:name="ceC" style:family="table-cell" style:parent-style-name="Default"/>';
+    const r = await importFods({ body: table('Data', row(str('a', ' table:style-name="ceA"') + str('b', ' table:style-name="ceB"') + str('c', ' table:style-name="ceC"'))), auto: a, styles });
+    const c = sheet0(r.wb).cells['0'] ?? {};
+    expect(styleOf(r.wb, c['0'])).toBeUndefined(); // no border at all is "no border" in the model, which is the same as no style
+    expect(styleOf(r.wb, c['1'])).toEqual({ align: { v: 'bottom', wrap: false } });
+    expect(c['2']).toEqual({ v: 'c' });
   });
 
   it('drops a font family that the schema would reject', async () => {
@@ -384,9 +441,6 @@ describe('FodsMapper.import: hardening', () => {
   });
 
   it('rejects a flat XML larger than the limit', async () => {
-    const { mkdtempSync, writeFileSync } = await import('node:fs');
-    const { tmpdir } = await import('node:os');
-    const { join } = await import('node:path');
     const dir = mkdtempSync(join(tmpdir(), 'fods-big-'));
     const flatXmlPath = join(dir, 'a.fods');
     writeFileSync(flatXmlPath, fods(one(str('a'))));
@@ -592,5 +646,3 @@ describe('FodsMapper: export then import gives the same workbook', () => {
   });
 });
 
-// Keep the fods builder exported helper referenced so an unused import is a compile error, not a silent change.
-void fods;

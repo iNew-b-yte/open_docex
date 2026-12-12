@@ -127,6 +127,19 @@ const cases: Case[] = [
     expected: [known('charts', 'draw:object')],
   },
   {
+    name: 'a chart whose draw:object starts with an empty loext:p, as LibreOffice writes it',
+    doc: withExtra('<table:shapes><draw:frame><draw:object><loext:p/><office:document office:mimetype="application/vnd.oasis.opendocument.chart"><chart/></office:document></draw:object></draw:frame></table:shapes>'),
+    expected: [known('charts', 'draw:object')],
+  },
+  {
+    name: 'a conditional format written as calcext:conditional-formats and as a conditional style counts once',
+    doc: {
+      body: table('Data', row(str('x', ' table:style-name="ce1"')), '<calcext:conditional-formats><calcext:conditional-format calcext:target-range-address="Data.A1:Data.A3"/></calcext:conditional-formats>'),
+      auto: '<style:style style:name="ce1" style:family="table-cell" style:parent-style-name="Default"><style:map style:condition="cell-content()&gt;1" style:apply-style-name="ce2"/></style:style>',
+    },
+    expected: [known('conditional-formatting', 'calcext:conditional-formats')],
+  },
+  {
     name: 'a shape',
     doc: withExtra('<table:shapes><draw:custom-shape draw:name="s"><text:p>in a shape</text:p></draw:custom-shape></table:shapes>'),
     expected: [known('text-boxes', 'draw:custom-shape')],
@@ -217,6 +230,18 @@ describe('UnsupportedDetector.report: the S-43 mapping to the shared union', () 
   it('never puts document text in a detail', async () => {
     const r = await importFods({ body: table('Data', row('<table:table-cell office:value-type="string"><text:p>SECRET TEXT</text:p><office:annotation><text:p>SECRET NOTE</text:p></office:annotation></table:table-cell>')) });
     expect(JSON.stringify(r.findings)).not.toContain('SECRET');
+  });
+});
+
+describe('UnsupportedDetector.has', () => {
+  it('tells whether an id was reported, for a union member and for an other id', () => {
+    const d = new UnsupportedDetector({ mode: 'sheet' });
+    expect(d.has('pivot')).toBe(false);
+    d.report('pivot');
+    d.report('autofilter');
+    expect(d.has('pivot')).toBe(true);
+    expect(d.has('autofilter')).toBe(true);
+    expect(d.has('protection')).toBe(false);
   });
 });
 

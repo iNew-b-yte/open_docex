@@ -161,6 +161,27 @@ describe('a1ToOdf', () => {
     expect(a1ToOdf('Data!A1', 'Data')).toBe('[$Data.A1]'); // a qualified reference to the host sheet stays qualified
   });
 
+  it('quotes a sheet name the way LibreOffice does: a plain identifier bare, anything else in quotes', () => {
+    const cases: Array<[name: string, a1: string, odf: string]> = [
+      ['Sheet1', 'Sheet1!A1', '[$Sheet1.A1]'],
+      ['A_B', 'A_B!A1', '[$A_B.A1]'],
+      ['Äb', 'Äb!A1', '[$Äb.A1]'],
+      ['Q1', "'Q1'!A1", "[$'Q1'.A1]"], // looks like a cell
+      ['a1', "'a1'!A1", "[$'a1'.A1]"],
+      ['R1C1', 'R1C1!A1', "[$'R1C1'.A1]"], // looks like an R1C1 address: quoted in ODF only
+      ['TRUE', "'TRUE'!A1", "[$'TRUE'.A1]"],
+      ['2024', "'2024'!A1", "[$'2024'.A1]"],
+      ['Sheet.1', 'Sheet.1!A1', "[$'Sheet.1'.A1]"], // a dot: quoted in ODF only
+      ['My-Sheet', "'My-Sheet'!A1", "[$'My-Sheet'.A1]"],
+      ['Data 2', "'Data 2'!A1", "[$'Data 2'.A1]"],
+      ["It's", "'It''s'!A1", "[$'It''s'.A1]"],
+    ];
+    for (const [name, a1, odf] of cases) {
+      expect(a1ToOdf(a1, 'Data'), name).toBe(odf);
+      expect(odfToA1(odf, 'Data').formula, name).toBe(a1);
+    }
+  });
+
   it('turns a #REF! reference into #REF!', () => {
     expect(a1ToOdf('Sheet2!#REF!', 'Data')).toBe('#REF!');
     expect(a1ToOdf('SUM(#REF!)+1', 'Data')).toBe('SUM(#REF!)+1');

@@ -22,6 +22,8 @@ export interface Fods {
   settings?: string;
   /** Before `office:body`, for example `office:scripts`. */
   head?: string;
+  /** Extra children of the default `table-cell` style (`style:default-style`). */
+  defaultCell?: string;
 }
 
 export function fods(p: Fods): string {
@@ -30,7 +32,7 @@ export function fods(p: Fods): string {
     (p.head ?? '') +
     (p.settings === undefined ? '' : `<office:settings>${p.settings}</office:settings>`) +
     '<office:font-face-decls><style:font-face style:name="Arial" svg:font-family="Arial"/><style:font-face style:name="DejaVu Serif" svg:font-family="\'DejaVu Serif\'"/></office:font-face-decls>' +
-    `<office:styles><style:default-style style:family="table-cell"><style:text-properties style:font-name="Arial" fo:font-size="10pt"/></style:default-style><style:style style:name="Default" style:family="table-cell"/>${p.styles ?? ''}</office:styles>` +
+    `<office:styles><style:default-style style:family="table-cell"><style:text-properties style:font-name="Arial" fo:font-size="10pt"/>${p.defaultCell ?? ''}</style:default-style><style:style style:name="Default" style:family="table-cell"/>${p.styles ?? ''}</office:styles>` +
     `<office:automatic-styles>${p.auto ?? ''}</office:automatic-styles>` +
     `<office:body><office:spreadsheet>${p.body}</office:spreadsheet></office:body></office:document>`
   );

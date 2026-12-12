@@ -301,6 +301,8 @@ export class UnsupportedDetector implements UnsupportedDetectorApi {
         this.#pendingObject = null;
         return;
       }
+      // LibreOffice writes an empty `loext:p` before the embedded document of a sheet object.
+      if (this.#mode === 'sheet' && name.startsWith('loext:') && ctx.depth === pending.depth + 1) return;
       this.#flushObject();
     }
     if (this.#skipDepth !== null) {
@@ -308,6 +310,11 @@ export class UnsupportedDetector implements UnsupportedDetectorApi {
       this.#skipDepth = null;
     }
     this.#classify(name, attrs, ctx);
+  }
+
+  /** Whether `id` has been reported at least once. */
+  has(id: FindingId): boolean {
+    return this.#groups.has(UNION_MEMBER[id] ?? `other:${id}`);
   }
 
   finish(): UnsupportedFinding[] {
