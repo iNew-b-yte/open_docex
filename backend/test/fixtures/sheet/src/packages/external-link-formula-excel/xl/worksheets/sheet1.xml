@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>linked</t></is></c><c r="B1"><f>[1]Sheet1!$A$1+1</f><v>8</v></c></row></sheetData></worksheet>

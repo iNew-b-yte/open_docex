@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sheet fixture (V2-02): every V2 content row of LLD Part 2 §14.6, shaped like the FodsMapper export writer.
+     Hand-written for open_docex (MIT). build-fixtures.mjs turns it into content.fods, content.ods and content.xlsx with LibreOffice. -->
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.spreadsheet">
+ <office:settings>
+  <config:config-item-set config:name="ooo:view-settings">
+   <config:config-item-map-indexed config:name="Views">
+    <config:config-item-map-entry>
+     <config:config-item config:name="ViewId" config:type="string">view1</config:config-item>
+     <config:config-item-map-named config:name="Tables">
+      <config:config-item-map-entry config:name="Data">
+       <config:config-item config:name="HorizontalSplitMode" config:type="short">2</config:config-item>
+       <config:config-item config:name="VerticalSplitMode" config:type="short">2</config:config-item>
+       <config:config-item config:name="HorizontalSplitPosition" config:type="int">1</config:config-item>
+       <config:config-item config:name="VerticalSplitPosition" config:type="int">1</config:config-item>
+       <config:config-item config:name="ActiveSplitRange" config:type="short">2</config:config-item>
+       <config:config-item config:name="PositionLeft" config:type="int">0</config:config-item>
+       <config:config-item config:name="PositionRight" config:type="int">1</config:config-item>
+       <config:config-item config:name="PositionTop" config:type="int">0</config:config-item>
+       <config:config-item config:name="PositionBottom" config:type="int">1</config:config-item>
+      </config:config-item-map-entry>
+     </config:config-item-map-named>
+    </config:config-item-map-entry>
+   </config:config-item-map-indexed>
+  </config:config-item-set>
+ </office:settings>
+ <office:font-face-decls>
+  <style:font-face style:name="Liberation Sans" svg:font-family="'Liberation Sans'" style:font-family-generic="swiss"/>
+  <style:font-face style:name="DejaVu Serif" svg:font-family="'DejaVu Serif'" style:font-family-generic="roman"/>
+ </office:font-face-decls>
+ <office:styles>
+  <style:default-style style:family="table-cell">
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt"/>
+  </style:default-style>
+  <style:style style:name="Default" style:family="table-cell"/>
+ </office:styles>
+ <office:automatic-styles>
+  <number:number-style style:name="N10">
+   <number:number number:decimal-places="2" number:min-integer-digits="1" number:grouping="true"/>
+  </number:number-style>
+  <number:percentage-style style:name="N11">
+   <number:number number:decimal-places="1" number:min-integer-digits="1"/>
+   <number:text>%</number:text>
+  </number:percentage-style>
+  <number:currency-style style:name="N12">
+   <number:currency-symbol number:language="en" number:country="US">$</number:currency-symbol>
+   <number:number number:decimal-places="2" number:min-integer-digits="1" number:grouping="true"/>
+  </number:currency-style>
+  <number:date-style style:name="N13">
+   <number:year number:style="long"/>
+   <number:text>-</number:text>
+   <number:month number:style="long"/>
+   <number:text>-</number:text>
+   <number:day number:style="long"/>
+  </number:date-style>
+  <number:time-style style:name="N14">
+   <number:hours number:style="long"/>
+   <number:text>:</number:text>
+   <number:minutes number:style="long"/>
+   <number:text>:</number:text>
+   <number:seconds number:style="long"/>
+  </number:time-style>
+  <style:style style:name="co1" style:family="table-column"><style:table-column-properties fo:break-before="auto" style:column-width="3cm"/></style:style>
+  <style:style style:name="co2" style:family="table-column"><style:table-column-properties fo:break-before="auto" style:column-width="2cm"/></style:style>
+  <style:style style:name="co3" style:family="table-column"><style:table-column-properties fo:break-before="auto" style:column-width="2.5cm"/></style:style>
+  <style:style style:name="co4" style:family="table-column"><style:table-column-properties fo:break-before="auto" style:column-width="2.258cm"/></style:style>
+  <style:style style:name="ro1" style:family="table-row"><style:table-row-properties style:row-height="0.8cm" style:use-optimal-row-height="false" fo:break-before="auto"/></style:style>
+  <style:style style:name="ro2" style:family="table-row"><style:table-row-properties style:row-height="1.2cm" style:use-optimal-row-height="false" fo:break-before="auto"/></style:style>
+  <style:style style:name="ro3" style:family="table-row"><style:table-row-properties style:row-height="0.452cm" style:use-optimal-row-height="true" fo:break-before="auto"/></style:style>
+  <style:style style:name="ceHead" style:family="table-cell" style:parent-style-name="Default">
+   <style:table-cell-properties fo:background-color="#ffff99" style:vertical-align="middle" fo:border-top="1.5pt solid #000000" fo:border-bottom="1.5pt solid #000000" fo:border-left="0.75pt solid #000000" fo:border-right="0.75pt solid #000000"/>
+   <style:paragraph-properties fo:text-align="center"/>
+   <style:text-properties fo:font-weight="bold" fo:color="#cc0000"/>
+  </style:style>
+  <style:style style:name="ceItalic" style:family="table-cell" style:parent-style-name="Default">
+   <style:text-properties fo:font-style="italic" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color" style:text-line-through-style="solid" style:text-line-through-type="single" style:font-name="DejaVu Serif" fo:font-size="12pt"/>
+  </style:style>
+  <style:style style:name="ceWrap" style:family="table-cell" style:parent-style-name="Default">
+   <style:table-cell-properties fo:wrap-option="wrap" style:vertical-align="top" fo:border-bottom="0.75pt dashed #0000ff"/>
+   <style:paragraph-properties fo:text-align="justify"/>
+  </style:style>
+  <style:style style:name="ceRight" style:family="table-cell" style:parent-style-name="Default">
+   <style:table-cell-properties style:vertical-align="bottom" fo:border-top="2.25pt dotted #00aa00" fo:border-left="0.75pt double #000000"/>
+   <style:paragraph-properties fo:text-align="end"/>
+  </style:style>
+  <style:style style:name="ceNum" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N10"/>
+  <style:style style:name="cePct" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N11"/>
+  <style:style style:name="ceCur" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N12"/>
+  <style:style style:name="ceDate" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N13"/>
+  <style:style style:name="ceTime" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N14"/>
+  <style:style style:name="ceColDef" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N10">
+   <style:table-cell-properties fo:background-color="#e6f0ff"/>
+  </style:style>
+ </office:automatic-styles>
+ <office:body>
+  <office:spreadsheet>
+   <table:table table:name="Data">
+    <table:table-column table:style-name="co1" table:default-cell-style-name="Default"/>
+    <table:table-column table:style-name="co2" table:number-columns-repeated="2" table:default-cell-style-name="Default"/>
+    <table:table-column table:style-name="co3" table:default-cell-style-name="ceColDef"/>
+    <table:table-column table:style-name="co4" table:number-columns-repeated="2" table:default-cell-style-name="Default"/>
+    <table:table-row table:style-name="ro1">
+     <table:table-cell table:style-name="ceHead" office:value-type="string"><text:p>Name</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceHead" office:value-type="string"><text:p>Qty</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceHead" office:value-type="string"><text:p>Price</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceHead" office:value-type="string"><text:p>Total</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceHead" office:value-type="string"><text:p>Done</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceHead" office:value-type="string"><text:p>Date</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>Apple</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="3"><text:p>3</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceCur" office:value-type="currency" office:currency="USD" office:value="1.25"><text:p>$1.25</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceCur" table:formula="of:=[.B2]*[.C2]" office:value-type="currency" office:currency="USD" office:value="3.75"><text:p>$3.75</text:p></table:table-cell>
+     <table:table-cell office:value-type="boolean" office:boolean-value="true"><text:p>TRUE</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceDate" office:value-type="date" office:date-value="2024-03-15"><text:p>2024-03-15</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row table:style-name="ro2">
+     <table:table-cell office:value-type="string"><text:p>Pear</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="10"><text:p>10</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceCur" office:value-type="currency" office:currency="USD" office:value="0.5"><text:p>$0.50</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceCur" table:formula="of:=[.B3]*[.C3]" office:value-type="currency" office:currency="USD" office:value="5"><text:p>$5.00</text:p></table:table-cell>
+     <table:table-cell office:value-type="boolean" office:boolean-value="false"><text:p>FALSE</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceDate" office:value-type="date" office:date-value="2024-12-01"><text:p>2024-12-01</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="cePct" office:value-type="percentage" office:value="0.255"><text:p>25.5%</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceTime" office:value-type="time" office:time-value="PT13H30M00S"><text:p>13:30:00</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceWrap" office:value-type="string"><text:p>first line</text:p><text:p>second line</text:p></table:table-cell>
+     <table:table-cell table:style-name="ceNum" office:value-type="float" office:value="1234567.891"><text:p>1,234,567.89</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>a &amp; b &lt; c &gt; "d"</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>  two  <text:s/>spaces<text:tab/>and a tab</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:formula="of:=SUM([.B2:.B3])" office:value-type="float" office:value="13"><text:p>13</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=SUM([.$B$2:.$B$3])" office:value-type="float" office:value="13"><text:p>13</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=[$Second.A1]*2" office:value-type="float" office:value="14"><text:p>14</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=[$'My Sheet'.A1]+[$'O''Neil'.A1]" office:value-type="float" office:value="30"><text:p>30</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=SUM([$Second.A1:.B2])" office:value-type="float" office:value="7"><text:p>7</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=IF([.B2]&gt;1;&quot;big; ok&quot;;&quot;small&quot;)&amp;&quot; x&quot;" office:value-type="string" office:string-value="big; ok x"><text:p>big; ok x</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:formula="of:=1/0" office:value-type="string" office:string-value="" calcext:value-type="error" xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0"><text:p>#DIV/0!</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=SUM([.A:.A])" office:value-type="float" office:value="0"><text:p>0</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=SUM([.1:.1])" office:value-type="float" office:value="0"><text:p>0</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=COM.MICROSOFT.STDEV.S([.B2:.B3])" office:value-type="float" office:value="4.94974746830583"><text:p>4.95</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=COM.MICROSOFT.IFS([.B2]&gt;100;1;[.B2]&gt;0;2)" office:value-type="float" office:value="2"><text:p>2</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=[$Second.#REF!]" office:value-type="string" office:string-value="" calcext:value-type="error" xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0"><text:p>#REF!</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row table:number-rows-repeated="990">
+     <table:table-cell table:number-columns-repeated="6"/>
+    </table:table-row>
+    <table:table-row table:style-name="ro3">
+     <table:table-cell table:style-name="ceItalic" table:number-columns-spanned="3" table:number-rows-spanned="1" office:value-type="string"><text:p>merged across</text:p></table:table-cell>
+     <table:covered-table-cell table:number-columns-repeated="2"/>
+     <table:table-cell table:style-name="ceRight" table:number-columns-spanned="1" table:number-rows-spanned="2" office:value-type="string"><text:p>merged down</text:p></table:table-cell>
+     <table:table-cell table:number-columns-repeated="2"/>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>below the merge</text:p></table:table-cell>
+     <table:table-cell table:number-columns-repeated="2"/>
+     <table:covered-table-cell/>
+     <table:table-cell table:number-columns-repeated="2"/>
+    </table:table-row>
+   </table:table>
+   <table:table table:name="Second">
+    <table:table-column table:number-columns-repeated="3"/>
+    <table:table-row>
+     <table:table-cell office:value-type="float" office:value="7"><text:p>7</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="0"><text:p>0</text:p></table:table-cell>
+     <table:table-cell/>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell/>
+     <table:table-cell/>
+     <table:table-cell office:value-type="string"><text:p>end</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+   <table:table table:name="My Sheet">
+    <table:table-column/>
+    <table:table-row>
+     <table:table-cell office:value-type="float" office:value="10"><text:p>10</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+   <table:table table:name="O'Neil">
+    <table:table-column/>
+    <table:table-row>
+     <table:table-cell office:value-type="float" office:value="20"><text:p>20</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+  </office:spreadsheet>
+ </office:body>
+</office:document>

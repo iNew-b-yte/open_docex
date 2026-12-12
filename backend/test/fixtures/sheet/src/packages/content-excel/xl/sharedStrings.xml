@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="12" uniqueCount="12"><si><t>Name</t></si><si><t>Qty</t></si><si><t>Price</t></si><si><t>Total</t></si><si><t>Done</t></si><si><t>Date</t></si><si><t>Apple</t></si><si><t>Pear</t></si><si><t xml:space="preserve">first line
+second line</t></si><si><t>merged across</t></si><si><t>merged down</t></si><si><t>below the merge</t></si></sst>
