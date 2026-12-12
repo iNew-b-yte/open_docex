@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SheetOtType } from '@open-docex/shared/sheet';
 import type { Style, Workbook } from '@open-docex/shared/sheet';
 import { FodsMapper } from '../../../src/codec/fods-mapper.js';
-import { cellAt, empty, exportFods, flt, fods, formula, importFods, row, str, styleOf, table, workbook, type Fods } from './fods-helpers.js';
+import { cellAt, empty, exportFods, flt, fods, formula, importFods, row, sheet0, str, styleOf, table, workbook, type Fods } from './fods-helpers.js';
 
 const one = (cells: string, extra: Partial<Fods> = {}): Fods => ({ body: table('Data', row(cells)), ...extra });
 
@@ -120,7 +120,7 @@ describe('FodsMapper.import: columns and rows', () => {
   it('expands a repeated row that has content', async () => {
     const r = await importFods({ body: table('Data', row(str('x'), ' table:number-rows-repeated="3"')) });
     expect(Object.keys(r.wb.sheets[0]?.cells ?? {})).toEqual(['0', '1', '2']);
-    expect(cellAt(r.wb.sheets[0] as never, 2, 0)).toEqual({ v: 'x' });
+    expect(cellAt(sheet0(r.wb), 2, 0)).toEqual({ v: 'x' });
   });
 
   it('expands a repeated cell that has a value', async () => {
@@ -163,7 +163,7 @@ describe('FodsMapper.import: values', () => {
   it('keeps the data style of a date cell instead of adding a default', async () => {
     const auto = '<number:date-style style:name="N1"><number:day number:style="long"/><number:text>/</number:text><number:month number:style="long"/><number:text>/</number:text><number:year number:style="long"/></number:date-style><style:style style:name="ce1" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/>';
     const r = await importFods({ body: table('Data', row('<table:table-cell table:style-name="ce1" office:value-type="date" office:date-value="2024-03-15"><text:p>x</text:p></table:table-cell>')), auto });
-    expect(styleOf(r.wb, cellAt(r.wb.sheets[0] as never, 0, 0))?.numFmt).toBe('dd/mm/yyyy');
+    expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))?.numFmt).toBe('dd/mm/yyyy');
   });
 
   it('maps a time to a fraction of a day and gives it a time format', async () => {
@@ -281,7 +281,7 @@ describe('FodsMapper.import: cell styles', () => {
 
   it('maps a number format to an Excel code', async () => {
     const r = await importFods({ body: table('Data', row(flt(1234.5, ' table:style-name="ceNum"'))), auto });
-    expect(styleOf(r.wb, cellAt(r.wb.sheets[0] as never, 0, 0))).toEqual({ numFmt: '#,##0.00' });
+    expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))).toEqual({ numFmt: '#,##0.00' });
   });
 
   it('omits what equals the default style, and gives no style to a cell that adds nothing', async () => {
@@ -306,19 +306,19 @@ describe('FodsMapper.import: cell styles', () => {
     const body = table('Data', row(empty(' table:style-name="ceHead"') + empty(' table:style-name="ceHead" table:number-columns-repeated="5000"')));
     const r = await importFods({ body, auto });
     expect(Object.keys(r.wb.sheets[0]?.cells['0'] ?? {})).toEqual(['0']);
-    expect(styleOf(r.wb, cellAt(r.wb.sheets[0] as never, 0, 0))?.fill).toEqual({ color: '#ffff99' });
+    expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))?.fill).toEqual({ color: '#ffff99' });
   });
 
   it('gives a cell without a style the default style of its column', async () => {
     const body = table('Data', '<table:table-column table:default-cell-style-name="ceNum"/>' + row(flt(5)));
     const r = await importFods({ body, auto });
-    expect(styleOf(r.wb, cellAt(r.wb.sheets[0] as never, 0, 0))?.numFmt).toBe('#,##0.00');
+    expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))?.numFmt).toBe('#,##0.00');
   });
 
   it('drops a font family that the schema would reject', async () => {
     const a = '<style:style style:name="ceBad" style:family="table-cell" style:parent-style-name="Default"><style:text-properties fo:font-family="&quot;Bad&lt;Font&quot;" fo:font-weight="bold"/></style:style>';
     const r = await importFods({ body: table('Data', row(str('a', ' table:style-name="ceBad"'))), auto: a });
-    expect(styleOf(r.wb, cellAt(r.wb.sheets[0] as never, 0, 0))).toEqual({ font: { bold: true } });
+    expect(styleOf(r.wb, cellAt(sheet0(r.wb), 0, 0))).toEqual({ font: { bold: true } });
   });
 });
 
@@ -333,8 +333,8 @@ describe('FodsMapper.import: merges and frozen panes', () => {
       { r0: 0, c0: 0, r1: 0, c1: 2 },
       { r0: 0, c0: 3, r1: 1, c1: 3 },
     ]);
-    expect(cellAt(s as never, 0, 1)).toBeUndefined();
-    expect(cellAt(s as never, 1, 3)).toBeUndefined();
+    expect(cellAt(sheet0(r.wb), 0, 1)).toBeUndefined();
+    expect(cellAt(sheet0(r.wb), 1, 3)).toBeUndefined();
   });
 
   it('does not make a merge of a 1x1 span', async () => {
@@ -463,7 +463,7 @@ describe('FodsMapper.export: structure', () => {
   });
 
   it('strips characters XML cannot hold', async () => {
-    const xml = await exportFods(workbook({ name: 'A\u0001B', cells: { '0': { '0': { v: 'x\u0002y' } } } } as never));
+    const xml = await exportFods(workbook({ name: 'A\u0001B', cells: { '0': { '0': { v: 'x\u0002y' } } } }));
     expect(xml).toContain('table:name="AB"');
     expect(xml).toContain('<text:p>xy</text:p>');
   });
@@ -482,7 +482,7 @@ describe('FodsMapper.export: structure', () => {
 
   it('writes every sheet in the order of the model', async () => {
     const model = workbook();
-    model.sheets.push({ ...(model.sheets[0] as never), id: 'sheet2', name: 'Second', order: 'W' });
+    model.sheets.push({ ...sheet0(model), id: 'sheet2', name: 'Second', order: 'W' });
     const xml = await exportFods(model);
     expect(xml.indexOf('table:name="Data"')).toBeLessThan(xml.indexOf('table:name="Second"'));
   });

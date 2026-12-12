@@ -9,6 +9,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { OpenDocexError } from '@open-docex/shared/errors';
 import type { DocKind, FileFormat, UnsupportedFinding } from '@open-docex/shared/protocol';
+import { SheetOtType } from '@open-docex/shared/sheet';
 import { TextOtType } from '@open-docex/shared/text';
 import { engineError } from '../errors/engine-error.js';
 import type { CodecImportResult, CodecSeam } from '../core/seams.js';
@@ -36,15 +37,18 @@ export interface CodecServiceOptions {
   libreoffice: { path?: string; maxConcurrent: number; timeoutMs: number };
   maxFileBytes: number;
   logger: Logger;
-  /** Validates the mapper's snapshot (step 6). Default: `TextOtType.deserializeSnapshot` for text. */
+  /**
+   * Validates the mapper's snapshot (step 6). Default: `TextOtType.deserializeSnapshot` for text and
+   * `SheetOtType.deserializeSnapshot` for sheets (§0.5 S-55).
+   */
   validateSnapshot?: (kind: DocKind, snapshot: unknown) => void;
   /** Overrides binary lookup (tests). */
   locate?: (configured?: string) => Promise<string>;
 }
 
 function defaultValidate(kind: DocKind, snapshot: unknown): void {
-  if (kind !== 'text') throw engineError('CONVERSION_FAILED', { message: 'Sheet documents are not supported yet' });
-  TextOtType.deserializeSnapshot(snapshot);
+  if (kind === 'sheet') SheetOtType.deserializeSnapshot(snapshot);
+  else TextOtType.deserializeSnapshot(snapshot);
 }
 
 /**

@@ -435,6 +435,9 @@ function excelToDataStyle(code: string, name: string): string | null {
   const hasNum = parts.some((p) => p.t === 'num' || p.t === 'sci' || p.t === 'pct' || p.t === 'cur' || p.t === 'frac');
   const hasText = parts.some((p) => p.t === 'text');
   if (((hasDate || hasTime) && (hasNum || hasText)) || (hasText && hasNum)) return null;
+  // One number, one percent sign and one currency symbol at most, and not a number next to a fraction.
+  const count = (t: FmtPart['t']): number => parts.filter((p) => p.t === t).length;
+  if (count('num') + count('frac') > 1 || count('pct') > 1 || count('cur') > 1) return null;
   const text = (s: string): string => `<number:text>${esc(s)}</number:text>`;
   let kids = '';
   let root: string;

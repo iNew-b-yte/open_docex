@@ -68,6 +68,13 @@ export async function exportFods(model: unknown, format: 'xlsx' | 'ods' = 'ods')
   return readFileSync(flatXmlPath, 'utf8');
 }
 
+/** The first sheet of a workbook (a test fails here if there is none). */
+export function sheet0(wb: Workbook): Sheet {
+  const s = wb.sheets[0];
+  if (s === undefined) throw new Error('the workbook has no sheet');
+  return s;
+}
+
 /** The cell at 0-based `r`, `c`, or `undefined`. */
 export function cellAt(sheet: Sheet, r: number, c: number): Cell | undefined {
   return sheet.cells[String(r)]?.[String(c)];
