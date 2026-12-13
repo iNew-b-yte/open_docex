@@ -31,6 +31,7 @@ import {
 } from '../errors/policy.js';
 import type { ClientError, LoadProgress, ReadyEvent, SessionStatus, SyncEvent } from '../events.js';
 import type { MountContext, MountSession } from '../mount.js';
+import type { DocumentKind } from '../options.js';
 import { ChunkLoader } from '../load/ChunkLoader.js';
 import type { RandomSource } from '../net/backoff.js';
 import { classifyClose, toPolicyInput, type CloseDecision, type CloseInfo } from '../net/closeCodes.js';
@@ -51,6 +52,8 @@ export interface SessionDeps {
 
 /** The immutable snapshot React reads through `useSyncExternalStore` (LLD Part 3 §2.2). */
 export interface SessionSnapshot {
+  /** The document kind from the mount options, known before the first load (the shell toolbar uses it, P3 §14). */
+  readonly kind?: DocumentKind;
   readonly phase: SessionPhase;
   readonly status: SessionStatus;
   /** Progress of the current load, or null when none is running. */
@@ -593,6 +596,7 @@ export class DocumentSession implements MountSession {
 
   #makeSnapshot(): SessionSnapshot {
     return Object.freeze({
+      kind: this.#ctx.options.kind,
       phase: this.#phase,
       status: this.#status,
       progress: this.#progress,

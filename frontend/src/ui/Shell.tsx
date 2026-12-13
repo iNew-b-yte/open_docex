@@ -44,7 +44,7 @@ function Layout() {
       {toolbar !== false && (
         <Toolbar
           editor={env.getEditor()}
-          items={toolbar.text.items}
+          items={snap.kind === 'sheet' ? [] : toolbar.text.items /* sheets: shell items only; Univer has its own ribbon (P3 §14) */}
           fontFamilies={toolbar.text.fontFamilies}
           fontSizes={toolbar.text.fontSizes}
           shellItems={toolbar.shell.items}

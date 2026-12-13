@@ -76,6 +76,15 @@ describe('shell components', () => {
     expect(s.attachEditor).toHaveBeenCalledWith(q('.odx-editor-host'));
   });
 
+  it('shows only shell items in the toolbar for a sheet (P3 §14)', () => {
+    render(env(new FakeSession({ kind: 'sheet' }), {}, { onShare: () => {} }));
+    expect(q('[role=toolbar]')).not.toBeNull();
+    expect(q('[role=toolbar]')?.querySelectorAll('button, select')).toHaveLength(1);
+    expect(buttonByText('Share')).toBeDefined();
+    render(env(new FakeSession({ kind: 'text' }), {}, { onShare: () => {} }));
+    expect(q('[role=toolbar]')?.querySelectorAll('button, select').length).toBeGreaterThan(1);
+  });
+
   it('hides the toolbar when ui.toolbar is false', () => {
     render(env(new FakeSession(), { toolbar: false }));
     expect(q('[role=toolbar]')).toBeNull();
