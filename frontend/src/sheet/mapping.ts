@@ -302,7 +302,8 @@ export function cellFromUniver(raw: Readonly<ICellData> | undefined, styleId: st
 /**
  * The Univer cell data for a model cell: a style given inline, `null` where the model has none
  * so that stale values are cleared (§12.4 `setCells`). `style` is Univer's style for `cell.s`.
- * `t` is only set for a boolean, which Univer needs typed; for other values Univer sets it.
+ * `t` is always set with a value: without it Univer infers the type from the text (a string `00123`
+ * becomes the number 123, `TRUE` a boolean), and its own `getCellType` takes `t` as given (S1 said `t` need not be sent).
  */
 export function cellToUniver(cell: Cell, style: IStyleData | null): ICellData {
   const u: ICellData = { f: null, si: null, p: null, s: style };
@@ -310,7 +311,7 @@ export function cellToUniver(cell: Cell, style: IStyleData | null): ICellData {
   else {
     const value = valueToUniver(cell.v);
     u.v = value.v;
-    if (typeof value.v === 'boolean') u.t = CellValueType.BOOLEAN;
+    u.t = value.t;
   }
   if (cell.f !== undefined) u.f = formulaToUniver(cell.f);
   return u;
