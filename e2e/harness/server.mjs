@@ -6,6 +6,7 @@
 // Authentication: the page puts `?token=<access>:<user>` on the socket URL (`edit:alice`).
 import { fork } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -19,10 +20,19 @@ import { createFakeCodec } from './fake-codec.mjs';
 import { pageDir } from './global-setup.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
 const SELF_CONFIG = path.join(here, 'worker-config.mjs');
 
 const INDEX = `<!doctype html><html><head><meta charset="utf-8"><title>open_docex e2e</title>
 <link rel="stylesheet" href="/page.css"></head><body style="margin:0"><div id="root"></div>
+<script src="/page.js"></script></body></html>`;
+
+// The sheet page (V2-06). It loads `@open-docex/client/sheet.css` as an adopter does, and only here:
+// Univer's CSS has a global `*` rule, so the text page must not get it. Univer measures its
+// container, so the page gives the mount element a height (the text editor grows with its content).
+const INDEX_SHEET = `<!doctype html><html><head><meta charset="utf-8"><title>open_docex e2e (sheet)</title>
+<link rel="stylesheet" href="/page.css"><link rel="stylesheet" href="/sheet.css"></head>
+<body style="margin:0"><div id="root" style="height:100vh"></div>
 <script src="/page.js"></script></body></html>`;
 
 /** Polls `check` until it stops throwing. For harness-side waits only (tests use `expect.poll`). */
@@ -52,8 +62,14 @@ export async function startHarness(o = {}) {
   mkdirSync(storageRoot);
   const settings = { dataDir, storageRoot, config: { flush: { quietMs: 1000, maxIntervalMs: 60_000 }, ...o.config } };
 
+  /** documentId → `{ ref, format }`, for `authorize`. */
   const refs = new Map();
-  const page = { js: await readFile(path.join(pageDir, 'page.js')), css: await readFile(path.join(pageDir, 'page.css')) };
+  const page = {
+    js: await readFile(path.join(pageDir, 'page.js')),
+    css: await readFile(path.join(pageDir, 'page.css')),
+    // The published file of the package (`exports['./sheet.css']`), as an adopter imports it.
+    sheetCss: await readFile(require.resolve('@open-docex/client/sheet.css')),
+  };
   /** user → open server-side sockets, for {@link Harness.stall}. */
   const sockets = new Map();
   /** user → how many connections were accepted. */
@@ -71,7 +87,9 @@ export async function startHarness(o = {}) {
         .then(() => res.writeHead(204).end(), () => res.writeHead(500).end());
     } else if (url.pathname === '/page.js') res.writeHead(200, { 'content-type': 'text/javascript' }).end(page.js);
     else if (url.pathname === '/page.css') res.writeHead(200, { 'content-type': 'text/css' }).end(page.css);
+    else if (url.pathname === '/sheet.css') res.writeHead(200, { 'content-type': 'text/css' }).end(page.sheetCss);
     else if (url.pathname === '/') res.writeHead(200, { 'content-type': 'text/html' }).end(INDEX);
+    else if (url.pathname === '/sheet') res.writeHead(200, { 'content-type': 'text/html' }).end(INDEX_SHEET);
     else res.writeHead(404).end();
   });
   server.on('upgrade', (req) => {
@@ -91,7 +109,7 @@ export async function startHarness(o = {}) {
     const [access, userId] = token.split(':');
     const ref = refs.get(ctx.documentId);
     if (ref === undefined || (access !== 'edit' && access !== 'view') || userId === undefined) return null;
-    return { userId, access, document: { ref, format: 'docx' } };
+    return { userId, access, document: { ref: ref.ref, format: ref.format } };
   };
   const send = o.highWaterMarkBytes === undefined ? {} : { highWaterMarkBytes: o.highWaterMarkBytes };
 
@@ -141,16 +159,32 @@ export async function startHarness(o = {}) {
     engine,
     /** `http://127.0.0.1:<port>/` */
     baseUrl: `http://127.0.0.1:${port}/`,
+    /** `http://127.0.0.1:<port>/sheet`: the page that loads `sheet.css` (V2-06). */
+    sheetUrl: `http://127.0.0.1:${port}/sheet`,
     engineStates,
     /** Puts `text` in storage as a document and registers it for `authorize`. */
     async addDoc(documentId, text) {
       const ref = `${documentId}.docx`;
       await writeFile(path.join(storageRoot, ref), text);
-      refs.set(documentId, ref);
+      refs.set(documentId, { ref, format: 'docx' });
+    },
+    /**
+     * Puts a workbook in storage as a spreadsheet and registers it for `authorize` (V2-06). The fake
+     * codec reads the file as the workbook model in JSON (`fake-codec.mjs`). Build `workbook` with
+     * `workbookOf` from `sheet-fixtures.mjs`.
+     */
+    async addSheetDoc(documentId, workbook) {
+      const ref = `${documentId}.xlsx`;
+      await writeFile(path.join(storageRoot, ref), JSON.stringify(workbook));
+      refs.set(documentId, { ref, format: 'xlsx' });
     },
     /** The text in storage (fake codec). */
     async storedText(documentId) {
       return readFile(path.join(storageRoot, `${documentId}.docx`), 'utf8');
+    },
+    /** The workbook in storage (fake codec): what the server saved for a sheet document. */
+    async storedWorkbook(documentId) {
+      return JSON.parse(await readFile(path.join(storageRoot, `${documentId}.xlsx`), 'utf8'));
     },
     /** How many sockets `user` opened so far. */
     connectionCount: (user) => connections.get(user) ?? 0,
