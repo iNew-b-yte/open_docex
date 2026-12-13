@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "licence": "0BSD",
+    "reason": "Production dependency of rxjs, which Univer needs (a peer of @univerjs/core and @univerjs/ui). 0BSD is a permissive licence with no attribution duty. It is not added to the allowlist (LLD §0.5 S-54).",
+    "approvedBy": "project owner, 2026-12-09 (LLD §0.5 S-54; docs/spikes/S1.md Q2)"
+  }
+]
