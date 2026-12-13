@@ -130,6 +130,21 @@ export async function layoutOf(page, { col, row }) {
   );
 }
 
+/**
+ * The Univer commands a page was asked to run and the ones that ran, since `clearCommands`
+ * (`{ attempted: string[], executed: string[] }`). A command that a blocking layer cancelled is in
+ * `attempted` and not in `executed`: that tells "the key or call reached Univer and was refused"
+ * from "nothing happened at all".
+ */
+export async function commandsSince(page) {
+  return page.evaluate(() => window.odx.sheet.commands());
+}
+
+/** Empties the command log of the page. */
+export async function clearCommands(page) {
+  await page.evaluate(() => window.odx.sheet.clearCommands());
+}
+
 /** The A1 address of the active cell. */
 export async function activeCell(page) {
   return page.evaluate(() => window.odx.sheet.api().getActiveWorkbook().getActiveSheet().getSelection()?.getActiveRange()?.getA1Notation() ?? null);

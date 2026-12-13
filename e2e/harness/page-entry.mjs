@@ -5,7 +5,7 @@ import '@open-docex/client/style.css';
 // V2-06: the sheet specs read Univer's state through its facade. The client does not expose its
 // Univer instance, so this page takes hold of the one the sheet chunk creates (see `sheet` below).
 // These are the same module instances as the client's sheet chunk, because the page is one bundle.
-import { Univer } from '@univerjs/core';
+import { CommandService, ICommandService, Univer } from '@univerjs/core';
 import { FUniver } from '@univerjs/core/facade';
 import '@univerjs/sheets/facade';
 import { IEditorBridgeService } from '@univerjs/sheets-ui';
@@ -29,9 +29,24 @@ window.WebSocket = class extends NativeWebSocket {
 // its instance when it shows a document, so wrapping the method on the prototype finds it. This
 // changes nothing for the client: the wrapper calls the original with the same arguments.
 const universes = [];
+// The commands Univer was asked to run (`attempted`: every `executeCommand` and
+// `syncExecuteCommand` call, before any listener can cancel it) and the ones that ran
+// (`executed`: `onCommandExecuted`, which a cancelled command never reaches). A blocked command
+// is in the first list and not in the second.
+const commandLog = { attempted: [], executed: [] };
+for (const method of ['executeCommand', 'syncExecuteCommand']) {
+  const native = CommandService.prototype[method];
+  CommandService.prototype[method] = function logged(id, ...rest) {
+    commandLog.attempted.push(id);
+    return native.call(this, id, ...rest);
+  };
+}
 const nativeCreateUnit = Univer.prototype.createUnit;
 Univer.prototype.createUnit = function createUnit(...args) {
-  if (!universes.includes(this)) universes.push(this);
+  if (!universes.includes(this)) {
+    universes.push(this);
+    this.__getInjector().get(ICommandService).onCommandExecuted((info) => commandLog.executed.push(info.id));
+  }
   return nativeCreateUnit.apply(this, args);
 };
 const apis = new WeakMap();
@@ -72,6 +87,15 @@ const sheet = {
   /** The sheet names in Univer's order. */
   sheetNames() {
     return sheet.api().getActiveWorkbook().getSheets().map((s) => s.getSheetName());
+  },
+  /** The command log (see `commandLog`): copies of `attempted` and `executed`. */
+  commands() {
+    return { attempted: [...commandLog.attempted], executed: [...commandLog.executed] };
+  },
+  /** Empties the command log. */
+  clearCommands() {
+    commandLog.attempted.length = 0;
+    commandLog.executed.length = 0;
   },
   /** The cell editor's cell (`{ sheetId, row, col }`), or null when it is closed. */
   editorCell() {
