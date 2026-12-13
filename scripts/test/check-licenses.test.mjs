@@ -108,9 +108,10 @@ describe('parseExceptions', () => {
     }
   });
 
-  it('accepts the committed licence-exceptions.json, which starts empty', () => {
+  it('accepts the committed licence-exceptions.json, which holds only the tslib entry (LLD §0.5 S-54)', () => {
     const file = new URL('../licence-exceptions.json', import.meta.url);
-    expect(parseExceptions(JSON.parse(readFileSync(file, 'utf8')))).toEqual([]);
+    const parsed = parseExceptions(JSON.parse(readFileSync(file, 'utf8')));
+    expect(parsed.map((e) => `${e.name}@${e.version} ${e.licence}`)).toEqual(['tslib@2.9.1 0BSD']);
   });
 });
 
