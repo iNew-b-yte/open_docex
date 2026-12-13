@@ -66,6 +66,7 @@ const BLOCKED_IDS = [
   'sheet.command.set-tab-color',
   'sheet.command.toggle-gridlines',
   'sheet.command.set-worksheet-hidden',
+  'ui-sheet.command.show-menu-list',
   'sheet.command.set-shrink-to-fit',
   'sheet.command.set-text-rotation',
   'univer.command.undo',
@@ -205,13 +206,13 @@ test('the context menus have no way to hide, protect or recolour', async ({ page
   await page.keyboard.press('Escape');
   await clickCell(page, 'F9');
 
-  // The sheet tab menu has no hide, copy, tab colour or protection item.
+  // The sheet tab menu has no hide, unhide, copy, tab colour or protection item.
   await page.getByText('Sheet1', { exact: true }).click({ button: 'right' });
   const tabMenu = page.locator('section.univer-popup', { hasText: 'Rename' });
   await expect(tabMenu).toBeVisible();
   const tabLabels = await menuLabels(tabMenu);
   expect(tabLabels).toEqual(expect.arrayContaining(['Delete', 'Rename']));
-  expect(tabLabels.filter((l) => /^hide|copy|colou?r|protect|permission/i.test(l))).toEqual([]);
+  expect(tabLabels.filter((l) => /^hide|unhide|copy|colou?r|protect|permission/i.test(l))).toEqual([]);
 });
 
 // --- typing -------------------------------------------------------------------------------------------

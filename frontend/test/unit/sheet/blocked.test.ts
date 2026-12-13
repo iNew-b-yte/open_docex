@@ -47,6 +47,7 @@ describe('hiddenMenus (§12.6.1)', () => {
       'doc.command.check-list',
       'doc.command.align-action',
       'sheet.command.copy-sheet',
+      'ui-sheet.command.show-menu-list',
       'sheet.command.set-shrink-to-fit',
       'sheet.command.set-text-rotation',
       'sheet.contextMenu.permission',

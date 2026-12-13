@@ -24,10 +24,11 @@ export const BLOCKED_MENU_IDS: readonly string[] = Object.freeze([
   'sheet.command.set-selected-rows-visible',
   'sheet.command.hide-col-confirm',
   'sheet.command.set-selected-cols-visible',
-  // tab colour, the gridline toggle, hiding a sheet
+  // tab colour, the gridline toggle, hiding and unhiding a sheet (unhide: project owner, 2026-12-13)
   'sheet.command.set-tab-color',
   'sheet.command.toggle-gridlines',
   'sheet.command.set-worksheet-hidden',
+  'ui-sheet.command.show-menu-list', // the sheet tab's Unhide item (ShowMenuListCommand, sheets-ui 1.5.2)
   // style properties the model has no field for (S-59): shrink to fit and text rotation
   'sheet.command.set-shrink-to-fit',
   'sheet.command.set-text-rotation',
