@@ -7,12 +7,12 @@
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CommandType } from '@univerjs/core';
+import { CommandType, type IExecutionOptions } from '@univerjs/core';
 import type { SheetOp, Style } from '@open-docex/shared/sheet';
 import { MAPPED_MUTATION_IDS, isNotLocalEdit, unitIdOf } from '../../../src/sheet/blocked.js';
 import { GroupTracker, STALE_GROUP_MS, StyleBook, buildLocalOps, orderBetween, type CapturedMutation } from '../../../src/sheet/capture.js';
 import { workbookReader } from '../../../src/sheet/univerPorts.js';
-import { CLIENT_ID, COMMAND_TYPE, fixture, fixtureModel, harness, headless, plain, type Fixture, type FixtureEvent } from './helpers.js';
+import { CLIENT_ID, COMMAND_TYPE, anyString, fixture, fixtureModel, harness, headless, plain, type Fixture, type FixtureEvent } from './helpers.js';
 
 const S1 = `${CLIENT_ID}-1`;
 const S2 = `${CLIENT_ID}-2`;
@@ -240,7 +240,7 @@ describe('orderBetween', () => {
 });
 
 describe('buildLocalOps: every §12.3 row, on the S1 recorded mutations', () => {
-  const cells = (...c: Array<{ r: number; c: number } & Record<string, unknown>>): SheetOp => ({ type: 'setCells', sheetId: 'sh1', cells: c as never });
+  const cells = (...c: Array<{ r: number; c: number } & Record<string, unknown>>): SheetOp => ({ type: 'setCells', sheetId: 'sh1', cells: c });
   const define = (id: string, style: Style): SheetOp => ({ type: 'defineStyle', styleId: id, style });
 
   describe('set-range-values: read after apply, only the fields that changed (§0.2 L-4)', () => {
@@ -360,7 +360,7 @@ describe('buildLocalOps: every §12.3 row, on the S1 recorded mutations', () => 
 
   describe('sheets', () => {
     it('insert-sheet → addSheet with a fractional order key for its index', () => {
-      expect(replay('lld', 'sheet-add-ui')).toEqual([{ type: 'addSheet', sheet: { id: '4ZjtSpzQvq7OWTAvWNjjh', name: 'Sheet4', order: expect.any(String), rowCount: 1000, colCount: 20 } }]);
+      expect(replay('lld', 'sheet-add-ui')).toEqual([{ type: 'addSheet', sheet: { id: '4ZjtSpzQvq7OWTAvWNjjh', name: 'Sheet4', order: anyString(), rowCount: 1000, colCount: 20 } }]);
       const ops = replay('lld', 'sheet-add-ui');
       const order = ops[0]?.type === 'addSheet' ? ops[0].sheet.order : '';
       expect(order > 'c').toBe(true);
@@ -379,7 +379,7 @@ describe('buildLocalOps: every §12.3 row, on the S1 recorded mutations', () => 
       expect(replay('lld', 'sheet-remove')).toEqual([{ type: 'removeSheet', sheetId: 'sh3', name: 'Sheet3' }]);
       expect(replay('lld', 'sheet-rename')).toEqual([{ type: 'renameSheet', sheetId: 'sh2', name: 'Data', prevName: 'Sheet2' }]);
       const move = replay('lld', 'sheet-move');
-      expect(move).toEqual([{ type: 'moveSheet', sheetId: 'sh3', order: expect.any(String) }]);
+      expect(move).toEqual([{ type: 'moveSheet', sheetId: 'sh3', order: anyString() }]);
       const order = move[0]?.type === 'moveSheet' ? move[0].order : '';
       expect(order < 'a').toBe(true);
     });
@@ -460,7 +460,7 @@ describe('buildLocalOps: every §12.3 row, on the S1 recorded mutations', () => 
       h.dispose();
     });
     it('ignores mutations that are not captured: other units, fromCollab, onlyLocal, doc mutations and unmapped ids', () => {
-      const captured = (e: { id: string; type: CommandType; params: object; options?: object }): boolean =>
+      const captured = (e: { id: string; type: CommandType; params: object; options?: IExecutionOptions }): boolean =>
         e.type === CommandType.MUTATION && MAPPED_MUTATION_IDS.has(e.id) && unitIdOf(e.params) === 'wb-s1' && !isNotLocalEdit(e.options);
       const base = { id: 'sheet.mutation.set-range-values', type: CommandType.MUTATION, params: { unitId: 'wb-s1' } };
       expect(captured(base)).toBe(true);

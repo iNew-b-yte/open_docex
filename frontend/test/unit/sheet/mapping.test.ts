@@ -141,14 +141,14 @@ describe('univerToStyle (§12.2 table)', () => {
       ff: 'Calibri',
       eastAsiaFontFamily: 'SimSun',
       tr: { a: 45 },
-      td: 1 as never,
+      td: 1,
       pd: { l: 1 },
       ol: { s: 1 },
       bbl: { s: 1 },
-      va: 1 as never,
-      stf: 1 as never,
+      va: 1,
+      stf: 1,
       cl: { rgb: '#000000' },
-      bg: { th: 3 } as never,
+      bg: { th: 3 },
       bd: { t: { s: BorderStyleTypes.HAIR, cl: { rgb: '#000000' } }, tlbr: { s: BorderStyleTypes.THIN, cl: { rgb: '#000000' } } } as never,
     };
     expect(univerToStyle(u)).toEqual({ font: { family: 'Calibri', color: '#000000' } });

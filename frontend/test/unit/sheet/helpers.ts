@@ -6,9 +6,10 @@
  * cell editor, rendering) are not covered here.
  */
 import { readFileSync } from 'node:fs';
+import { expect } from 'vitest';
 import { resolve } from 'node:path';
 import { CommandType, LocaleType, Univer, UniverInstanceType } from '@univerjs/core';
-import type { IWorkbookData, Workbook as UniverWorkbook } from '@univerjs/core';
+import type { IExecutionOptions, IWorkbookData, Workbook as UniverWorkbook } from '@univerjs/core';
 import { FUniver } from '@univerjs/core/facade';
 import { UniverFormulaEnginePlugin } from '@univerjs/engine-formula';
 import { UniverSheetsPlugin } from '@univerjs/sheets';
@@ -16,6 +17,7 @@ import '@univerjs/sheets/facade';
 import { SheetOtType } from '@open-docex/shared/sheet';
 import type { SheetOp, Workbook } from '@open-docex/shared/sheet';
 import { workbookToUniver } from '../../../src/sheet/mapping.js';
+import type { UniverHandle, UniverSetupOptions } from '../../../src/sheet/univerSetup.js';
 import { UniverBridge, type UniverBridgeDeps } from '../../../src/sheet/UniverBridge.js';
 import { workbookReader, type WorkbookReader } from '../../../src/sheet/univerPorts.js';
 
@@ -149,7 +151,7 @@ export interface FixtureEvent {
   phase: 'before' | 'after';
   id: string;
   type: 'COMMAND' | 'OPERATION' | 'MUTATION';
-  options?: Record<string, unknown>;
+  options?: IExecutionOptions;
   stack: string[];
   params?: Record<string, unknown>;
 }
@@ -175,7 +177,62 @@ export const COMMAND_TYPE: Record<FixtureEvent['type'], CommandType> = {
   MUTATION: CommandType.MUTATION,
 };
 
+/** `expect.any(String)`, typed as a string so it can stand in a typed literal. */
+export const anyString = (): string => expect.any(String) as string;
+
 /** The sheet ops of a plain object, for readable assertions: model dictionaries have a null prototype. */
 export function plain<T>(x: T): T {
-  return JSON.parse(JSON.stringify(x)) as T;
+  return x === undefined ? x : (JSON.parse(JSON.stringify(x)) as T);
+}
+
+// --- a UniverHandle without a UI -----------------------------------------------------------------
+
+/** What {@link headlessHandle} records. */
+export interface HeadlessHandle extends UniverHandle {
+  /** The options `createUniver` was called with. */
+  readonly options: UniverSetupOptions[];
+  /** The units that exist now. */
+  readonly units: string[];
+  disposed(): boolean;
+  /** Stands in for `createUniver` (`SheetEditorDeps.createUniver`). */
+  create: (options: UniverSetupOptions) => UniverHandle;
+}
+
+/**
+ * A `UniverHandle` over a headless Univer (core, formula engine, sheets), for `SheetEditorView`
+ * and the sheet binding: `createUniver` is replaced by `create`, because the real plugin set needs a canvas.
+ */
+export function headlessHandle(): HeadlessHandle {
+  const univer = new Univer({ locale: LocaleType.EN_US, locales: {} });
+  univer.registerPlugin(UniverFormulaEnginePlugin, { notExecuteFormula: true });
+  univer.registerPlugin(UniverSheetsPlugin, { notExecuteFormula: true });
+  const api = FUniver.newAPI(univer);
+  const options: UniverSetupOptions[] = [];
+  const units: string[] = [];
+  let disposed = false;
+  const handle: HeadlessHandle = {
+    univer,
+    api,
+    editor: { openCell: () => null, close: () => undefined },
+    options,
+    units,
+    disposed: () => disposed,
+    create: (o) => {
+      options.push(o);
+      return handle;
+    },
+    createUnit: (data) => {
+      units.push(data.id);
+      return univer.createUnit<IWorkbookData, UniverWorkbook>(UniverInstanceType.UNIVER_SHEET, data);
+    },
+    disposeUnit: (unitId) => {
+      units.splice(units.indexOf(unitId), 1);
+      api.disposeUnit(unitId);
+    },
+    dispose: () => {
+      disposed = true;
+      univer.dispose();
+    },
+  };
+  return handle;
 }

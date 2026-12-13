@@ -119,6 +119,8 @@ export class SheetEditorView {
 export interface SheetBindingOptions {
   /** More Univer menu ids to hide (the sheet toolbar configuration, §2.1). */
   hiddenMenuIds?: readonly string[];
+  /** Replaces {@link createUniver}. For tests. */
+  createUniver?: SheetEditorDeps['createUniver'];
 }
 
 /**
@@ -137,6 +139,7 @@ export function createSheetBinding(ctx: MountContext, b: BindingContext, options
     shadow: () => client.shadow,
     onLocalOps: (ops) => client.onLocalOps(ops),
     ...(options.hiddenMenuIds !== undefined ? { hiddenMenuIds: options.hiddenMenuIds } : {}),
+    ...(options.createUniver !== undefined ? { createUniver: options.createUniver } : {}),
   });
   const client: SheetSyncClient<SheetSelection> = new SheetSyncClient<SheetSelection>({
     bridge: () => view.bridge,
