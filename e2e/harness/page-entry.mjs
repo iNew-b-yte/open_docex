@@ -84,9 +84,14 @@ const sheet = {
   shown(row, col, name) {
     return JSON.parse(JSON.stringify(sheet.worksheet(name).getCell(row, col) ?? null));
   },
-  /** The sheet names in Univer's order. */
+  /**
+   * The sheet names in Univer's order. Empty while no workbook is shown: before the first load, and
+   * after a `destroy()` until the next mount has loaded (the newest instance is then the old one).
+   */
   sheetNames() {
-    return sheet.api().getActiveWorkbook().getSheets().map((s) => s.getSheetName());
+    if (universes.length === 0) return [];
+    const wb = sheet.api().getActiveWorkbook();
+    return wb === null || wb === undefined ? [] : wb.getSheets().map((s) => s.getSheetName());
   },
   /** The command log (see `commandLog`): copies of `attempted` and `executed`. */
   commands() {
