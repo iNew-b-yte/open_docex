@@ -131,8 +131,30 @@ describe('mount: kind sheet loads the sheet chunk and connects after it', () => 
     await flush();
     expect(s.f.sockets).toHaveLength(0);
     expect(onError).toHaveBeenCalledTimes(1);
-    expect(events).toEqual([{ code: 'CLIENT_CONNECT_FAILED', retryable: false, message: anyString(), terminal: true }]);
+    expect(events).toEqual([{ code: 'CLIENT_CONNECT_FAILED', retryable: true, message: anyString(), terminal: true }]);
     expect(JSON.stringify(events)).not.toContain('secret');
+  });
+
+  it('a failed chunk shows the error screen, and Retry loads the chunk again and then connects (S-61)', async () => {
+    let attempts = 0;
+    const s = setup('sheet', async () => {
+      attempts++;
+      if (attempts === 1) throw new Error('chunk 404');
+      const { createSheetBinding } = await sheetChunk();
+      return { createSheetBinding: (ctx, b) => createSheetBinding(ctx, b, { createUniver: headlessHandle().create }) };
+    });
+    live.push(s.handle);
+    await flush();
+    expect(attempts).toBe(1);
+    expect(s.f.sockets).toHaveLength(0);
+    const retry = Array.from(s.host.querySelectorAll('button')).find((b) => b.textContent === 'Retry');
+    expect(retry).toBeDefined();
+    act(() => retry?.click());
+    await act(async () => {
+      await vi.waitFor(() => expect(s.f.sockets).toHaveLength(1));
+    });
+    expect(attempts).toBe(2);
+    expect(Array.from(s.host.querySelectorAll('button')).some((b) => b.textContent === 'Retry')).toBe(false);
   });
 });
 

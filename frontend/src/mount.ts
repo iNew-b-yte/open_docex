@@ -16,7 +16,6 @@ import { TextOtType, type TextSnapshot } from '@open-docex/shared/text';
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AssetCache } from './assets/AssetCache.js';
-import { policyFor, toClientErrorEvent } from './errors/policy.js';
 import { Emitter, type ClientError, type MountEvents } from './events.js';
 import { resolveLabels, type Labels } from './labels.js';
 import type { RandomSource } from './net/backoff.js';
@@ -222,21 +221,23 @@ function whenSheetChunkLoaded(
   onLoaded: (m: SheetModule) => void,
 ): MountSession {
   let destroyed = false;
+  // A failed load shows the error screen with CLIENT_CONNECT_FAILED; its Retry loads the chunk
+  // again and then connects (project owner, 2026-12-13; LLD §0.5 S-61).
+  const attempt = (): void => {
+    load().then(
+      (m) => {
+        if (destroyed) return;
+        onLoaded(m);
+        session.start();
+      },
+      () => {
+        if (destroyed) return;
+        session.failBeforeStart({ code: 'CLIENT_CONNECT_FAILED', retryable: true }, attempt);
+      },
+    );
+  };
   return {
-    start: () => {
-      load().then(
-        (m) => {
-          if (destroyed) return;
-          onLoaded(m);
-          session.start();
-        },
-        () => {
-          if (destroyed) return;
-          const input = { code: 'CLIENT_CONNECT_FAILED', retryable: false } as const;
-          ctx.emitter.emit('error', toClientErrorEvent(input, policyFor(input, 'init')));
-        },
-      );
-    },
+    start: attempt,
     destroy: () => {
       destroyed = true;
       session.destroy();

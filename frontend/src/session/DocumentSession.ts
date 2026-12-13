@@ -89,6 +89,8 @@ const catalogueInput = (code: ErrorCode): PolicyInput => ({ code, retryable: ERR
 /** The client orchestrator (LLD Part 3 §3). */
 export class DocumentSession implements MountSession {
   readonly #ctx: MountContext;
+  /** Set by {@link failBeforeStart}: what `retry()` runs instead of reconnecting. */
+  #retryBeforeStart: (() => void) | null = null;
   readonly #createBinding: CreateBinding;
   readonly #connection: Connection;
   readonly #listeners = new Set<() => void>();
@@ -172,11 +174,36 @@ export class DocumentSession implements MountSession {
   }
 
   /**
+   * Shows the error screen before the connection ever started (`init` → `terminal`), for
+   * example when the sheet editor's code chunk fails to load (LLD §0.5 S-61). `retry()` then
+   * runs `again` instead of reconnecting; `again` calls `start()` once it is ready.
+   */
+  failBeforeStart(input: PolicyInput, again: () => void): void {
+    if (this.#phase !== 'init') return;
+    const err = toClientErrorEvent(input, 'terminal');
+    this.#error = err;
+    this.#retryBeforeStart = again;
+    this.#setPhase('terminal');
+    this.#update({ connection: 'failed' });
+    this.#ctx.emitter.emit('error', err);
+  }
+
+  /**
    * "Reload"/"Retry" on the error screen (§3, L-12): resets the counters and reconnects fresh,
    * keeping the orphans. Does nothing unless `terminal`.
    */
   retry(): void {
     if (this.#phase !== 'terminal') return;
+    const again = this.#retryBeforeStart;
+    if (again !== null) {
+      // Never connected: back to `init`, and `again` starts the session when it is ready.
+      this.#retryBeforeStart = null;
+      this.#error = null;
+      this.#setPhase('init');
+      this.#update({ connection: 'connecting' });
+      again();
+      return;
+    }
     this.#failedInARow = 0;
     this.#protocolFailures = 0;
     this.#error = null;
