@@ -28,6 +28,9 @@ export const BLOCKED_MENU_IDS: readonly string[] = Object.freeze([
   'sheet.command.set-tab-color',
   'sheet.command.toggle-gridlines',
   'sheet.command.set-worksheet-hidden',
+  // style properties the model has no field for (S-59): shrink to fit and text rotation
+  'sheet.command.set-shrink-to-fit',
+  'sheet.command.set-text-rotation',
   // undo and redo (PO-18)
   'univer.command.undo',
   'univer.command.redo',
@@ -95,6 +98,11 @@ export const BLOCKED_COMMAND_IDS: ReadonlySet<string> = new Set([
   // row and column styles
   'sheet.command.set-row-data',
   'sheet.command.set-col-data',
+  // style properties the model has no field for (S-59): shrink to fit, text rotation, subscript, superscript
+  'sheet.command.set-shrink-to-fit',
+  'sheet.command.set-text-rotation',
+  'sheet.command.set-range-subscript',
+  'sheet.command.set-range-superscript',
   // rich text in a cell (the cell editor's own commands)
   'doc.command.order-list',
   'doc.command.bullet-list',

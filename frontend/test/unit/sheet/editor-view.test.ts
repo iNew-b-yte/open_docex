@@ -11,6 +11,8 @@ import { SheetOtType } from '@open-docex/shared/sheet';
 import type { SheetOp, Workbook } from '@open-docex/shared/sheet';
 import type { LoadInfo } from '../../../src/load/ChunkLoader.js';
 import type { MountContext } from '../../../src/mount.js';
+import { withDefaults, type MountOptions } from '../../../src/options.js';
+import type { DocumentId } from '@open-docex/shared/ids';
 import type { BindingContext } from '../../../src/session/ports.js';
 import { SheetEditorView, createSheetBinding } from '../../../src/sheet/SheetEditorView.js';
 import { CLIENT_ID, fixtureModel, headlessHandle, plain } from './helpers.js';
@@ -112,7 +114,7 @@ describe('SheetEditorView', () => {
 });
 
 describe('createSheetBinding', () => {
-  function setup(): {
+  function setup(opts: Partial<MountOptions> = {}): {
     binding: ReturnType<typeof createSheetBinding>;
     handle: ReturnType<typeof headlessHandle>;
     sent: SubmitMsg[];
@@ -139,12 +141,26 @@ describe('createSheetBinding', () => {
       emitSync: (e) => syncs.push(e),
       reload: vi.fn(),
     };
-    const ctx = { container } as unknown as MountContext;
+    const ctx = { container, options: withDefaults({ url: 'ws://x', documentId: 'd' as DocumentId, kind: 'sheet', ...opts }) } as unknown as MountContext;
     const binding = createSheetBinding(ctx, b, { createUniver: handle.create });
     disposers.push(() => binding.destroy());
     return { binding, handle, sent, syncs, b, container, epoch: newEpoch() };
   }
   const info = (epoch: ReturnType<typeof newEpoch>, readOnly = false): LoadInfo => ({ epoch, rev: 0, kind: 'sheet', access: readOnly ? 'view' : 'edit', readOnly, unsupported: [] });
+
+  it('hides the ribbon items that toolbar.sheet.items leaves out, and none by default (§2.1, S-59)', () => {
+    const all = setup();
+    expect(all.handle.options).toEqual([]);
+    all.binding.show(fixtureModel(), info(all.epoch));
+    expect(all.handle.options[0]?.hiddenMenuIds).toEqual([]);
+    const some = setup({ ui: { toolbar: { sheet: { items: ['bold', 'italic'] } } } });
+    some.binding.show(fixtureModel(), info(some.epoch));
+    const hidden = some.handle.options[0]?.hiddenMenuIds ?? [];
+    expect(hidden).toContain('sheet.command.set-range-underline');
+    expect(hidden).toContain('sheet.menu.paste');
+    expect(hidden).not.toContain('sheet.command.set-range-bold');
+    expect(hidden).not.toContain('sheet.command.set-range-italic');
+  });
 
   it('assembles the row chunks of the load with SheetOtType (§5, §9.8)', () => {
     const { binding } = setup();

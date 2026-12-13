@@ -18,6 +18,8 @@ import type { BindingContext, DocumentBinding } from '../session/ports.js';
 import { SheetSyncClient } from '../sync/SheetSyncClient.js';
 import { workbookToUniver } from './mapping.js';
 import { mapSelection, type SheetSelection } from './selectionMap.js';
+import { SHEET_TOOLBAR_ITEMS } from '../options.js';
+import { hiddenToolbarMenuIds } from './toolbarMenus.js';
 import { createUniver, type UniverHandle, type UniverSetupOptions } from './univerSetup.js';
 import { UniverBridge } from './UniverBridge.js';
 
@@ -131,6 +133,9 @@ export interface SheetBindingOptions {
 export function createSheetBinding(ctx: MountContext, b: BindingContext, options: SheetBindingOptions = {}): DocumentBinding<Workbook> {
   const holder = ctx.container.ownerDocument.createElement('div');
   holder.className = 'odx-sheet-surface';
+  // `toolbar.sheet.items` (§2.1): the ribbon items left out of it are hidden. A test may pass its own list.
+  const toolbar = ctx.options.toolbar;
+  const hiddenMenuIds = options.hiddenMenuIds ?? (toolbar === false ? undefined : hiddenToolbarMenuIds(toolbar.sheet?.items ?? SHEET_TOOLBAR_ITEMS));
   /** The workbook shown at `load-done`; `SheetSyncClient.start` makes it the shadow. */
   let shown: Workbook | null = null;
   // The editor and the sync client use each other only after `show`, so they can be built in either order.
@@ -138,7 +143,7 @@ export function createSheetBinding(ctx: MountContext, b: BindingContext, options
     clientId: b.clientId,
     shadow: () => client.shadow,
     onLocalOps: (ops) => client.onLocalOps(ops),
-    ...(options.hiddenMenuIds !== undefined ? { hiddenMenuIds: options.hiddenMenuIds } : {}),
+    ...(hiddenMenuIds !== undefined ? { hiddenMenuIds } : {}),
     ...(options.createUniver !== undefined ? { createUniver: options.createUniver } : {}),
   });
   const client: SheetSyncClient<SheetSelection> = new SheetSyncClient<SheetSelection>({

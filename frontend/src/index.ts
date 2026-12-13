@@ -18,6 +18,7 @@ export type {
   MountHooks,
   MountOptions,
   ShellItemId,
+  SheetToolbarItemId,
   TextToolbarItemId,
   ToolbarConfig,
   UiOptions,

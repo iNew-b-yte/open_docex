@@ -47,6 +47,8 @@ describe('hiddenMenus (§12.6.1)', () => {
       'doc.command.check-list',
       'doc.command.align-action',
       'sheet.command.copy-sheet',
+      'sheet.command.set-shrink-to-fit',
+      'sheet.command.set-text-rotation',
       'sheet.contextMenu.permission',
       'sheet.command.add-range-protection-from-toolbar',
       'sheet.command.add-range-protection-from-sheet-bar',
@@ -99,6 +101,11 @@ describe('isBlockedCommand (§12.6.2)', () => {
       'doc.command.align-action',
       'doc.command.set-paragraph-named-style',
     ]) {
+      expect(isBlockedCommand(id), id).toBe(true);
+    }
+  });
+  it('blocks the style properties the model has no field for: shrink to fit, text rotation, subscript, superscript (S-59)', () => {
+    for (const id of ['sheet.command.set-shrink-to-fit', 'sheet.command.set-text-rotation', 'sheet.command.set-range-subscript', 'sheet.command.set-range-superscript']) {
       expect(isBlockedCommand(id), id).toBe(true);
     }
   });
