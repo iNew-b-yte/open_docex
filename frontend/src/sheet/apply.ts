@@ -16,6 +16,17 @@ import { freezeToUniver, ptToPx, styleToUniver, valueToUniver, formulaToUniver }
 import type { StyleBook } from './capture.js';
 import type { WorkbookReader } from './univerPorts.js';
 
+/**
+ * The options of a remote write of cell values. `fromCollab` marks the write as remote (§12.4). `onlyLocal` is
+ * there because `sheets-formula`, which the cell editor needs (S-54), clears the cached `v` and `t` of every
+ * formula cell that a `set-range-values` writes, unless the options say `onlyLocal`, `fromChangeset` or
+ * `syncOnly`, or the write is style only (seen in the browser: after a remote row insert, `{ v: 5, f: A7 }`
+ * became `{ f: A7 }`). A remote or derived write must keep the cached value (CL-16). Nothing else reads `onlyLocal` here: the
+ * bridge sends nothing itself and has no Univer collaboration plugin. `fromChangeset` also skips that rule but changes
+ * how the cell editor treats a remote write to the cell being edited (sheets-ui), so it is not used.
+ */
+export const VALUE_WRITE_OPTIONS = { fromCollab: true, onlyLocal: true } as const;
+
 /** Runs a Univer command or mutation with options; returns what `syncExecuteCommand` returns. */
 export type ExecuteFn = (id: string, params: object, options: { fromCollab?: boolean; onlyLocal?: boolean }) => boolean;
 
@@ -97,7 +108,7 @@ export function applyRemoteOps(ops: readonly SheetOp[], env: ApplyEnv): ApplyRes
           rows.add(patch.r);
         }
         touchedRows.set(op.sheetId, rows);
-        run('sheet.mutation.set-range-values', { subUnitId: op.sheetId, cellValue, isOverrideStyle: true });
+        run('sheet.mutation.set-range-values', { subUnitId: op.sheetId, cellValue, isOverrideStyle: true }, VALUE_WRITE_OPTIONS);
         break;
       }
       case 'defineStyle':

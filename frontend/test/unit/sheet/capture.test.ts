@@ -308,6 +308,14 @@ describe('buildLocalOps: every §12.3 row, on the S1 recorded mutations', () => 
       expect(replay('formula-ui', 'col-delete')).toEqual([cols('deleteCols', 1, 2)]);
       expect(replay('formula-ui', 'col-insert-left')).toEqual([cols('insertCols', 1)]);
     });
+    it('the derived rewrite on ANOTHER sheet is not sent, even when its cell lies inside the rows inserted on this one (found in the browser: A1 of Sheet2 has the same index as the new row 0)', () => {
+      const h = harness();
+      h.api.syncExecuteCommand('sheet.mutation.insert-row', { unitId: 'wb-s1', subUnitId: 'sh1', range: { startRow: 0, endRow: 0, startColumn: 0, endColumn: 11 } });
+      h.api.syncExecuteCommand('sheet.mutation.set-range-values', { unitId: 'wb-s1', subUnitId: 'sh2', cellValue: { 0: { 0: { f: '=Sheet1!C2', si: null, v: null } } } });
+      h.flush();
+      expect(plain(h.local.flat())).toEqual([rows('insertRows', 0)]);
+      h.dispose();
+    });
     it('a group with a structural mutation skips merge mutations: the server derives merges from the structural op', () => {
       const h = harness();
       const ws = h.reader.getSheet('sh1');

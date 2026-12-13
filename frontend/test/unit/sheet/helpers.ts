@@ -14,6 +14,7 @@ import { FUniver } from '@univerjs/core/facade';
 import { UniverFormulaEnginePlugin } from '@univerjs/engine-formula';
 import { UniverSheetsPlugin } from '@univerjs/sheets';
 import '@univerjs/sheets/facade';
+import { CalculationMode, UniverSheetsFormulaPlugin } from '@univerjs/sheets-formula';
 import { SheetOtType } from '@open-docex/shared/sheet';
 import type { SheetOp, Workbook } from '@open-docex/shared/sheet';
 import { workbookToUniver } from '../../../src/sheet/mapping.js';
@@ -71,7 +72,7 @@ export function fixtureModel(): Workbook {
   });
 }
 
-/** A Univer with the core, formula engine and sheets plugins only: no UI, so it runs in jsdom. */
+/** A Univer with the core, formula engine, sheets and sheets-formula plugins (the S-54 set without UI): it runs in jsdom. */
 export interface Headless {
   readonly univer: Univer;
   readonly api: FUniver;
@@ -86,6 +87,8 @@ export function headless(model: Workbook, unitId = 'wb-s1'): Headless {
   const univer = new Univer({ locale: LocaleType.EN_US, locales: {} });
   univer.registerPlugin(UniverFormulaEnginePlugin, { notExecuteFormula: true });
   univer.registerPlugin(UniverSheetsPlugin, { notExecuteFormula: true });
+  // As in univerSetup.ts (S-54): the cell editor needs it, and it rewrites `v` of formula cells on a value write.
+  univer.registerPlugin(UniverSheetsFormulaPlugin, { initialFormulaComputing: CalculationMode.NO_CALCULATION });
   const data: IWorkbookData = workbookToUniver(model, unitId);
   const workbook = univer.createUnit<IWorkbookData, UniverWorkbook>(UniverInstanceType.UNIVER_SHEET, data);
   const api = FUniver.newAPI(univer);
@@ -206,6 +209,8 @@ export function headlessHandle(): HeadlessHandle {
   const univer = new Univer({ locale: LocaleType.EN_US, locales: {} });
   univer.registerPlugin(UniverFormulaEnginePlugin, { notExecuteFormula: true });
   univer.registerPlugin(UniverSheetsPlugin, { notExecuteFormula: true });
+  // As in univerSetup.ts (S-54): the cell editor needs it, and it rewrites `v` of formula cells on a value write.
+  univer.registerPlugin(UniverSheetsFormulaPlugin, { initialFormulaComputing: CalculationMode.NO_CALCULATION });
   const api = FUniver.newAPI(univer);
   const options: UniverSetupOptions[] = [];
   const units: string[] = [];

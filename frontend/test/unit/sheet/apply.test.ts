@@ -74,7 +74,7 @@ describe('applyRemoteOps: the mutation of every §12.4 row', () => {
           },
         },
       },
-      options: FROM_COLLAB,
+      options: { fromCollab: true, onlyLocal: true },
     });
   });
   it('defineStyle → no mutation (styles are inlined by setCells), the style index learns of it', () => {
@@ -205,6 +205,18 @@ describe('applyRemoteOps: the result and the local auto-height (§0.5 S-54)', ()
 });
 
 describe('applyRemoteOps on a headless Univer: what the grid holds afterwards', () => {
+  it('keeps the cached value of a formula cell although sheets-formula clears it on a write of f (seen in the browser): fromCollab alone loses it, fromCollab with onlyLocal does not', () => {
+    const lost = harness();
+    lost.api.syncExecuteCommand('sheet.mutation.set-range-values', { unitId: 'wb-s1', subUnitId: 'sh1', cellValue: { 0: { 2: { f: '=A1+B1', si: null } } } }, { fromCollab: true });
+    expect(plain(lost.workbook.getSheetBySheetId('sh1')?.getCellRaw(0, 2))).not.toHaveProperty('v');
+    lost.dispose();
+    const h = harness();
+    h.remote([{ type: 'setCells', sheetId: 'sh1', cells: [{ r: 0, c: 2, v: 10, f: 'A1+B1' }] }]);
+    expect(plain(h.workbook.getSheetBySheetId('sh1')?.getCellRaw(0, 2))).toEqual({ v: 10, t: CellValueType.NUMBER, f: '=A1+B1' });
+    h.remote([{ type: 'insertRows', sheetId: 'sh1', sheetName: 'Sheet1', at: 0, count: 1 }]);
+    expect(plain(h.workbook.getSheetBySheetId('sh1')?.getCellRaw(1, 2))).toEqual({ v: 10, t: CellValueType.NUMBER, f: '=A2+B2' });
+    h.dispose();
+  });
   const univerCell = (h: ReturnType<typeof harness>, sheet: string, r: number, c: number): unknown => plain(h.workbook.getSheetBySheetId(sheet)?.getCellRaw(r, c));
 
   it('setCells: a patch of v keeps f, a patch of f replaces it, null clears, a style patch keeps the value', () => {

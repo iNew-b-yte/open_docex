@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { CellValueType } from '@univerjs/core';
 import { SheetOtType } from '@open-docex/shared/sheet';
 import type { SheetOp, Workbook } from '@open-docex/shared/sheet';
-import type { ExecuteFn } from '../../../src/sheet/apply.js';
+import { VALUE_WRITE_OPTIONS, type ExecuteFn } from '../../../src/sheet/apply.js';
 import { reconcileDerived, reconcileSheets, type ReconcileEnv } from '../../../src/sheet/reconcile.js';
 import { fixtureModel, headless, plain, type Headless } from './helpers.js';
 
@@ -19,7 +19,8 @@ interface Spy {
 function envFor(h: Headless, shadow: Workbook): Spy {
   const calls: string[] = [];
   const execute: ExecuteFn = (id, params, options) => {
-    expect(options, id).toEqual({ fromCollab: true });
+    // Remote and derived value writes are also onlyLocal, so that sheets-formula keeps the cached value (apply.ts).
+    expect(options, id).toEqual(id === 'sheet.mutation.set-range-values' ? VALUE_WRITE_OPTIONS : { fromCollab: true });
     calls.push(id);
     return h.api.syncExecuteCommand(id, params, options);
   };
@@ -69,6 +70,17 @@ describe('reconcileDerived (§12.4)', () => {
     reconcileDerived(envFor(h, model).env, []);
     expect(raw(h, 'sh1', 1, 1)).toEqual({ v: 2, t: CellValueType.NUMBER });
     expect(raw(h, 'sh1', 1, 2)).toEqual({ v: 3, t: CellValueType.NUMBER, f: '=A2+B2' });
+    h.dispose();
+  });
+  it('restores the cached value that sheets-formula cleared when it rewrote a formula after a local insert or delete (seen in the browser, CL-16)', () => {
+    const h = headless(fixtureModel());
+    // A write of `f` with options that do not skip sheets-formula: the plugin clears `v` and `t`.
+    h.api.syncExecuteCommand('sheet.mutation.set-range-values', { unitId: 'wb-s1', subUnitId: 'sh1', cellValue: { 0: { 2: { f: '=A1+B1', si: null } } } }, { fromCollab: true });
+    expect(raw(h, 'sh1', 0, 2)).not.toHaveProperty('v');
+    const spy = envFor(h, fixtureModel());
+    reconcileDerived(spy.env, []);
+    expect(raw(h, 'sh1', 0, 2)).toEqual({ v: 3, t: CellValueType.NUMBER, f: '=A1+B1' });
+    expect(spy.ids()).toEqual(['sheet.mutation.set-range-values']);
     h.dispose();
   });
   it('skips a sheet Univer does not have, and ids the model does not have', () => {

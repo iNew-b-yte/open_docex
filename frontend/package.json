@@ -46,7 +46,8 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/lib/index.js"
     },
-    "./style.css": "./dist/lib/style.css"
+    "./style.css": "./dist/lib/style.css",
+    "./sheet.css": "./dist/lib/sheet.css"
   },
   "files": [
     "dist",

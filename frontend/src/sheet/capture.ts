@@ -256,7 +256,7 @@ const modelSheet = (wb: Workbook, id: string): Sheet | undefined => wb.sheets.fi
 export function buildLocalOps(group: readonly CapturedMutation[], env: LocalOpsEnv): LocalOps {
   const defaultColour = env.editorDefaultColour ?? EDITOR_DEFAULT_TEXT_COLOUR;
   const structural = group.some((m) => STRUCTURAL.has(m.id));
-  const inserted: Rect[] = [];
+  const inserted: Array<{ sheetId: string; rect: Rect }> = [];
   const ops: SheetOp[] = [];
   let working = env.shadow;
 
@@ -341,10 +341,10 @@ export function buildLocalOps(group: readonly CapturedMutation[], env: LocalOpsE
   for (const m of group) {
     if (m.id === 'sheet.mutation.insert-row') {
       const r = rectOf(m.params.range);
-      if (r !== undefined) inserted.push({ ...r, startColumn: 0, endColumn: Number.MAX_SAFE_INTEGER });
+      if (r !== undefined) inserted.push({ sheetId: str(m.params.subUnitId) ?? '', rect: { ...r, startColumn: 0, endColumn: Number.MAX_SAFE_INTEGER } });
     } else if (m.id === 'sheet.mutation.insert-col') {
       const r = rectOf(m.params.range);
-      if (r !== undefined) inserted.push({ ...r, startRow: 0, endRow: Number.MAX_SAFE_INTEGER });
+      if (r !== undefined) inserted.push({ sheetId: str(m.params.subUnitId) ?? '', rect: { ...r, startRow: 0, endRow: Number.MAX_SAFE_INTEGER } });
     }
   }
 
@@ -354,7 +354,7 @@ export function buildLocalOps(group: readonly CapturedMutation[], env: LocalOpsE
     switch (m.id) {
       case 'sheet.mutation.set-range-values': {
         const coords = coordsOf(p.cellValue);
-        readCells(sheetId, structural ? coords.filter(([r, c]) => inserted.some((rect) => contains(rect, r, c))) : coords);
+        readCells(sheetId, structural ? coords.filter(([r, c]) => inserted.some((i) => i.sheetId === sheetId && contains(i.rect, r, c))) : coords);
         break;
       }
       case 'sheet.mutation.insert-row':

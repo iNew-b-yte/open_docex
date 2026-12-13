@@ -1,0 +1,11 @@
+/* The sheet editor's own rules (LLD Part 3 §1, §12). `vite build` emits this after the CSS of the
+   Univer packages as `dist/lib/sheet.css`, which the adopter imports as `@open-docex/client/sheet.css`
+   next to `style.css`. Nothing is injected at runtime, so the adopter's CSP stays theirs. */
+
+/* The element Univer builds its UI in. Univer measures its container, so it needs a size: it fills
+   `.odx-editor-host`, which is `position: relative` and sized by the shell. */
+.odx-sheet-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}

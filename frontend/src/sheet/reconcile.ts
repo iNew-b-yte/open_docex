@@ -14,7 +14,7 @@
 import { mergeWorksheetSnapshotWithDefault } from '@univerjs/core';
 import type { ICellData, IRange } from '@univerjs/core';
 import type { Cell, Sheet, Style, Workbook } from '@open-docex/shared/sheet';
-import type { ExecuteFn } from './apply.js';
+import { VALUE_WRITE_OPTIONS, type ExecuteFn } from './apply.js';
 import {
   cellToUniver,
   formulaToUniver,
@@ -26,6 +26,7 @@ import {
   styleToUniver,
   univerToStyle,
   valueFromUniver,
+  valueToUniver,
 } from './mapping.js';
 import type { WorkbookReader, WorksheetReader } from './univerPorts.js';
 
@@ -41,7 +42,13 @@ export interface ReconcileEnv {
 const sameRange = (a: Readonly<IRange>, b: Readonly<IRange>): boolean =>
   a.startRow === b.startRow && a.endRow === b.endRow && a.startColumn === b.startColumn && a.endColumn === b.endColumn;
 
-/** Writes `f` for every formula cell of the model whose Univer formula differs (every sheet: references cross sheets). */
+/**
+ * Writes the formula cells of the model that Univer shows differently, in every sheet (references
+ * cross sheets): a different `f`, or a different cached value. The value matters because a
+ * local insert or delete makes `sheets-formula` rewrite every shifted formula and, with it, clear
+ * its `v` (S1 `formula-ui/row-insert-above`; confirmed in the browser), while the model keeps it
+ * (CL-16: a shift changes `f` and not `v`).
+ */
 function reconcileFormulas(env: ReconcileEnv): void {
   for (const sheet of env.shadow.sheets) {
     const ws = env.univer.getSheet(sheet.id);
@@ -52,12 +59,20 @@ function reconcileFormulas(env: ReconcileEnv): void {
       for (const [ck, cell] of Object.entries(row)) {
         if (cell.f === undefined) continue;
         const want = formulaToUniver(cell.f);
-        if (ws.getCellRaw(Number(rk), Number(ck))?.f === want) continue;
-        (cellValue[Number(rk)] ??= {})[Number(ck)] = { f: want, si: null };
+        const raw = ws.getCellRaw(Number(rk), Number(ck));
+        const sameValue = cell.v === undefined || (raw !== null && raw !== undefined && sameCellValue(valueFromUniver(raw, cell.v), cell.v));
+        if (raw?.f === want && sameValue) continue;
+        const entry: ICellData = { f: want, si: null };
+        if (cell.v !== undefined) {
+          const value = valueToUniver(cell.v);
+          entry.v = value.v;
+          entry.t = value.t;
+        }
+        (cellValue[Number(rk)] ??= {})[Number(ck)] = entry;
         any = true;
       }
     }
-    if (any) env.execute('sheet.mutation.set-range-values', { unitId: env.unitId, subUnitId: sheet.id, cellValue }, { fromCollab: true });
+    if (any) env.execute('sheet.mutation.set-range-values', { unitId: env.unitId, subUnitId: sheet.id, cellValue }, VALUE_WRITE_OPTIONS);
   }
 }
 
@@ -133,7 +148,7 @@ function reconcileCells(env: ReconcileEnv, sheet: Sheet, ws: WorksheetReader): v
     any = true;
   }
   if (any) {
-    env.execute('sheet.mutation.set-range-values', { unitId: env.unitId, subUnitId: sheet.id, cellValue, isOverrideStyle: true }, { fromCollab: true });
+    env.execute('sheet.mutation.set-range-values', { unitId: env.unitId, subUnitId: sheet.id, cellValue, isOverrideStyle: true }, VALUE_WRITE_OPTIONS);
   }
 }
 
