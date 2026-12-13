@@ -9,37 +9,47 @@ import type { DocKind, FileFormat } from '@open-docex/shared/protocol';
 import { engineError } from '../errors/engine-error.js';
 import type { StorageRef } from '../storage/storage-adapter.js';
 import { DocumentInstance, type CoreDeps, type InstanceHooks } from './document-instance.js';
-import { textKindPolicy, type KindPolicy } from './kind-policy.js';
+import { sheetKindPolicy, textKindPolicy, type KindPolicy } from './kind-policy.js';
 
 /** Builds document instances. */
 export class DocumentInstanceFactory {
   readonly deps: CoreDeps;
   readonly #text: KindPolicy<unknown, unknown>;
+  readonly #sheet: KindPolicy<unknown, unknown>;
 
   constructor(deps: CoreDeps) {
     this.deps = deps;
     const c = deps.config.load.chunk;
-    const text = textKindPolicy(
-      { textBlocks: c.textBlocks, sheetRows: c.sheetRows, maxBytes: c.maxBytes },
-      deps.config.blankDocument.page,
-    );
-    this.#text = text;
+    const limits = { textBlocks: c.textBlocks, sheetRows: c.sheetRows, maxBytes: c.maxBytes };
+    this.#text = textKindPolicy(limits, deps.config.blankDocument.page);
+    // An instance never calls `emptySnapshot()`, so the sheet policy needs no blank definition here.
+    this.#sheet = sheetKindPolicy(limits);
   }
 
   /**
-   * The document kind of a file format.
+   * The document kind of a file format: `docx` and `odt` are text, `xlsx` and `ods` are sheets.
    *
-   * @throws {OpenDocexError} `DOCUMENT_UNSUPPORTED_CONTENT` for sheet formats in V1.
+   * @throws {OpenDocexError} `DOCUMENT_UNSUPPORTED_CONTENT` for any other value, which the
+   *   Gateway's checks keep from reaching the Core.
    */
   kindOf(format: FileFormat): DocKind {
-    if (format === 'docx' || format === 'odt') return 'text';
-    throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Spreadsheets need V2.' });
+    switch (format) {
+      case 'docx':
+      case 'odt':
+        return 'text';
+      case 'xlsx':
+      case 'ods':
+        return 'sheet';
+      default:
+        throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Unsupported file format.' });
+    }
   }
 
   /** The kind policy for `kind`. */
   policyFor(kind: DocKind): KindPolicy<unknown, unknown> {
     if (kind === 'text') return this.#text;
-    throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Spreadsheets need V2.' });
+    if (kind === 'sheet') return this.#sheet;
+    throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Unknown document kind.' });
   }
 
   /** Creates an instance in state `LOADING`. Call `load()` next. */

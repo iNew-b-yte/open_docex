@@ -29,7 +29,7 @@ export type {
   Session,
   WorkerConfig,
 } from './api/options.js';
-export type { AuditEvent, DocumentEvent, EngineEventMap, EngineStateEvent, StorageEvent } from './api/events.js';
+export type { AuditEvent, DocumentEvent, EngineEventMap, EngineStateEvent, StorageEvent, SupersededCell } from './api/events.js';
 export type {
   CreateDocumentInput,
   Engine,

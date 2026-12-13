@@ -1,10 +1,12 @@
 import { appendFile, mkdtemp, open, readdir, readFile, rm, writeFile, type FileHandle } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { crc32 } from 'node:zlib';
 import { OpenDocexError } from '@open-docex/shared/errors';
 import type { ClientId } from '@open-docex/shared/ids';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { waitFor } from '../../wait-for.js';
+import type { SupersededCell } from '../../../src/api/events.js';
 import {
   decodeLine,
   encodeLine,
@@ -242,6 +244,65 @@ describe('Journal', () => {
     expect((err as OpenDocexError).code).toBe('DOCUMENT_FAULTED');
     await expect(j.datasync()).resolves.toBeUndefined();
     await expect(j.close()).resolves.toBeUndefined();
+  });
+});
+
+describe('the superseded field s (sheet batches, LLD §0.5 S-58)', () => {
+  const superseded: SupersededCell[] = [
+    { sheetId: 'sheet-one', row: 0, col: 1, previous: null },
+    { sheetId: 'sheet-one', row: 2, col: 3, previous: { v: 'old', f: 'A1+1', s: 'st1' } },
+    { sheetId: 'sheet-two', row: 0, col: 0, previous: { v: { e: '#N/A' } } },
+  ];
+  const sheetEntry = (f: number, s?: SupersededCell[]): JournalEntry => ({ ...entry(f), ...(s === undefined ? {} : { s }) });
+
+  it('is written into the line and read back unchanged, including an empty list', () => {
+    for (const s of [superseded, []]) {
+      const line = encodeLine(sheetEntry(3, s));
+      expect(line).toContain('"s":');
+      expect(decodeLine(line.slice(0, -1))).toEqual(sheetEntry(3, s));
+    }
+  });
+
+  it('is left out of the line when the entry has none (text entries are byte-for-byte as before)', () => {
+    const line = encodeLine(entry(3));
+    expect(line).not.toContain('"s"');
+    const back = decodeLine(line.slice(0, -1));
+    expect(back).toEqual(entry(3));
+    expect(back).not.toHaveProperty('s');
+  });
+
+  it('reads an entry written before the field existed (a line with no s)', () => {
+    const json = JSON.stringify({ f: 0, r: 1, c: 'AAAAAAAAAAAAAAAAAAAAAA', q: 1, u: 'u', t: 5, x: false, o: [{}] });
+    const crc = crc32(json).toString(16).padStart(8, '0');
+    expect(decodeLine(`{"k":"${crc}","e":${json}}`)).toEqual({ f: 0, r: 1, c: 'AAAAAAAAAAAAAAAAAAAAAA', q: 1, u: 'u', t: 5, x: false, o: [{}] });
+  });
+
+  it('round-trips through a journal file, next to entries without the field, across a reopen', async () => {
+    const j = await Journal.open(jdir, { fsync: 'interval' });
+    const es = [entry(0), sheetEntry(1, superseded), sheetEntry(2, []), entry(3)];
+    for (const e of es) await j.append(e);
+    await j.close();
+    const again = await Journal.open(jdir, { fsync: 'interval' });
+    const read = await readAll(again);
+    await again.close();
+    expect(read).toEqual(es);
+    expect(read[0]).not.toHaveProperty('s');
+    expect(read[1]?.s).toEqual(superseded);
+    expect(read[2]?.s).toEqual([]);
+  });
+
+  it.each([
+    ['not an array', 'nope'],
+    ['an element that is not an object', [3]],
+    ['an element with no sheetId', [{ row: 0, col: 0, previous: null }]],
+    ['a row that is not an integer', [{ sheetId: 'a', row: 1.5, col: 0, previous: null }]],
+    ['a column that is not a number', [{ sheetId: 'a', row: 0, col: '0', previous: null }]],
+    ['previous missing', [{ sheetId: 'a', row: 0, col: 0 }]],
+    ['previous an array', [{ sheetId: 'a', row: 0, col: 0, previous: [] }]],
+  ])('does not accept a line whose s is %s (treated as corrupt, like any bad entry)', (_name, s) => {
+    const json = JSON.stringify({ ...entry(0), s });
+    const crc = crc32(json).toString(16).padStart(8, '0');
+    expect(decodeLine(`{"k":"${crc}","e":${json}}`)).toBeNull();
   });
 });
 

@@ -6,6 +6,7 @@ import { auditScenarios } from './audit.js';
 import { crashScenarios } from './crash.js';
 import { editScenarios } from './edit.js';
 import { openScenarios } from './open.js';
+import { sheetScenarios } from './sheet.js';
 import { storageScenarios } from './storage.js';
 
 export const SCENARIOS: readonly Scenario[] = [
@@ -14,4 +15,5 @@ export const SCENARIOS: readonly Scenario[] = [
   ...storageScenarios,
   ...crashScenarios,
   ...auditScenarios,
+  ...sheetScenarios,
 ];

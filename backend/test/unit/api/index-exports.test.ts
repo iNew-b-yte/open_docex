@@ -31,6 +31,7 @@ import type {
   StorageStat,
   StorageVersion,
   StorageWriteResult,
+  SupersededCell,
   WorkerConfig,
 } from '../../../src/index.js';
 import { LocalFsStorage } from '../../../src/storage/local-fs-storage.js';
@@ -87,8 +88,19 @@ describe('index.ts', () => {
         StorageStat,
         StorageVersion,
         StorageWriteResult,
+        SupersededCell,
         WorkerConfig,
       ]
     >().not.toBeNever();
+  });
+
+  it('exports SupersededCell with the audit event types (LLD §15, S-58): sheetId, row, col and previous', () => {
+    expectTypeOf<SupersededCell>().toHaveProperty('sheetId').toEqualTypeOf<string>();
+    expectTypeOf<SupersededCell>().toHaveProperty('row').toEqualTypeOf<number>();
+    expectTypeOf<SupersededCell>().toHaveProperty('col').toEqualTypeOf<number>();
+    expectTypeOf<SupersededCell>().toHaveProperty('previous');
+    expectTypeOf<NonNullable<AuditEvent['superseded']>>().toEqualTypeOf<SupersededCell[]>();
+    // A type adds no runtime export: the value list above is unchanged.
+    expect(Object.keys(api).sort()).toEqual(['LocalFsStorage', 'OpenDocexError', 'createEngine', 'defineWorkerConfig']);
   });
 });

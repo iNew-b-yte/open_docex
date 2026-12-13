@@ -12,6 +12,7 @@
 import { OpenDocexError, type ErrorCode } from '@open-docex/shared/errors';
 import type { DocumentId } from '@open-docex/shared/ids';
 import type { DocKind, FileFormat } from '@open-docex/shared/protocol';
+import { SheetOtType, type Workbook } from '@open-docex/shared/sheet';
 import { TextOtType, type TextSnapshot } from '@open-docex/shared/text';
 import type { Clock, FlushTarget } from '../core/seams.js';
 import { engineError } from '../errors/engine-error.js';
@@ -33,13 +34,15 @@ export interface StorageRoute {
 }
 
 /**
- * `ot.serializeSnapshot(model)` for `kind`. V1 has only the text kind.
+ * `ot.serializeSnapshot(model)` for `kind`: `TextOtType` for text, `SheetOtType` for sheets
+ * (§0.5 S-55).
  *
- * @throws {OpenDocexError} `DOCUMENT_UNSUPPORTED_CONTENT` for sheets (V2).
+ * @throws {OpenDocexError} `DOCUMENT_UNSUPPORTED_CONTENT` for any other kind.
  */
 export function serializeModel(kind: DocKind, model: unknown): unknown {
   if (kind === 'text') return TextOtType.serializeSnapshot(model as TextSnapshot);
-  throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Spreadsheets need V2.' });
+  if (kind === 'sheet') return SheetOtType.serializeSnapshot(model as Workbook);
+  throw engineError('DOCUMENT_UNSUPPORTED_CONTENT', { message: 'Unknown document kind.' });
 }
 
 /** Exports one snapshot of `t` to file bytes through the codec. */

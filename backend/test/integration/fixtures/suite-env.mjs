@@ -47,10 +47,13 @@ export function textOfModel(model) {
   return (body?.content ?? []).map(textOfNode).join('\n');
 }
 
+const isSheetFormat = (format) => format === 'xlsx' || format === 'ods';
+
 /**
- * A codec for logic flows (the real one needs LibreOffice): the file bytes are UTF-8 text, one
- * paragraph per line. A text that starts with `UNSUPPORTED` imports with a `comments` finding,
- * so the document opens read-only.
+ * A codec for logic flows (the real one needs LibreOffice). Text files (`docx`, `odt`): the file
+ * bytes are UTF-8 text, one paragraph per line, and a text that starts with `UNSUPPORTED` imports
+ * with a `comments` finding, so the document opens read-only. Sheet files (`xlsx`, `ods`): the
+ * file bytes are the workbook model as UTF-8 JSON.
  */
 export function createSuiteCodec({ textSchema, page, ctlDir }) {
   const docJson = (text) => {
@@ -59,13 +62,21 @@ export function createSuiteCodec({ textSchema, page, ctlDir }) {
     return textSchema.node('doc', { size, orientation, margins }, [textSchema.node('body', null, paras)]).toJSON();
   };
   return {
-    import: ({ bytes }) => {
+    import: ({ bytes, format }) => {
       const text = new TextDecoder().decode(bytes);
+      if (isSheetFormat(format)) {
+        try {
+          return Promise.resolve({ kind: 'sheet', snapshot: JSON.parse(text), findings: [], assetIds: [] });
+        } catch (err) {
+          return Promise.reject(err);
+        }
+      }
       const findings = text.startsWith('UNSUPPORTED') ? [{ feature: 'comments', count: 1 }] : [];
       return Promise.resolve({ kind: 'text', snapshot: docJson(text), findings, assetIds: [] });
     },
-    export: ({ model }) => {
+    export: ({ kind, model }) => {
       if (flagOn(ctlDir, 'export-fail')) return Promise.reject(new Error('export is down'));
+      if (kind === 'sheet') return Promise.resolve(new TextEncoder().encode(JSON.stringify(model)));
       return Promise.resolve(new TextEncoder().encode(textOfModel(model)));
     },
     async probe() {
