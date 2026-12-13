@@ -69,8 +69,43 @@ export interface UiOptions {
 /** Toolbar settings (LLD Part 3 §2.1, §0 L-13). */
 export interface ToolbarConfig {
   text?: { items?: readonly TextToolbarItemId[]; fontFamilies?: readonly string[]; fontSizes?: readonly number[] };
+  /** Sheet ribbon items (V2, LLD Part 3 §2.1, §0.5 S-59). An id left out of `items` is hidden in Univer's ribbon. */
+  sheet?: { items?: readonly SheetToolbarItemId[] };
   shell?: { items?: readonly ShellItemId[] };
 }
+
+/**
+ * Sheet toolbar items: the ribbon items of Univer 1.5.2 for the features V2 supports (§0.5 S-59).
+ * Each maps to Univer menu ids in `sheet/toolbarMenus.ts`.
+ */
+export type SheetToolbarItemId =
+  | 'paste'
+  | 'formatPainter'
+  | 'clearFormat'
+  | 'fontFamily'
+  | 'fontSize'
+  | 'fontSizeIncrease'
+  | 'fontSizeDecrease'
+  | 'bold'
+  | 'italic'
+  | 'underline'
+  | 'strike'
+  | 'textColor'
+  | 'fillColor'
+  | 'border'
+  | 'alignHorizontal'
+  | 'alignVertical'
+  | 'wrap'
+  | 'merge'
+  | 'freeze'
+  | 'zoom';
+
+/** Every sheet toolbar item, in ribbon order. The default of `toolbar.sheet.items`. */
+export const SHEET_TOOLBAR_ITEMS: readonly SheetToolbarItemId[] = Object.freeze([
+  'paste', 'formatPainter', 'clearFormat', 'fontFamily', 'fontSize', 'fontSizeIncrease', 'fontSizeDecrease',
+  'bold', 'italic', 'underline', 'strike', 'textColor', 'fillColor', 'border', 'alignHorizontal',
+  'alignVertical', 'wrap', 'merge', 'freeze', 'zoom',
+]);
 
 /** Text toolbar items (LLD Part 3 §9). */
 export type TextToolbarItemId =
@@ -183,6 +218,8 @@ export interface ResolvedOptions {
   hooks: MountHooks;
   toolbar: false | {
     text: { items: readonly TextToolbarItemId[]; fontFamilies: readonly string[]; fontSizes: readonly number[] };
+    /** Always set by `withDefaults`; optional so a hand-built value (a shell test) need not name it. */
+    sheet?: { items: readonly SheetToolbarItemId[] };
     shell: { items: readonly ShellItemId[] };
   };
   theme: Theme;
@@ -226,6 +263,19 @@ export function validateOptions(options: unknown): asserts options is MountOptio
     throw invalid('mount: `documentId` must be 1–1024 characters with no control characters.');
   }
   if (kind !== 'text' && kind !== 'sheet') throw invalid("mount: `kind` must be 'text' or 'sheet'.");
+  const ui = options.ui;
+  if (ui !== undefined && isObject(ui) && isObject(ui.toolbar)) {
+    const sheet = ui.toolbar.sheet;
+    if (sheet !== undefined) {
+      if (!isObject(sheet)) throw invalid('mount: `ui.toolbar.sheet` must be an object.');
+      const items = sheet.items;
+      if (items !== undefined) {
+        if (!Array.isArray(items) || !items.every((i) => typeof i === 'string' && (SHEET_TOOLBAR_ITEMS as readonly string[]).includes(i))) {
+          throw invalid('mount: `ui.toolbar.sheet.items` must be a list of known sheet toolbar item ids.');
+        }
+      }
+    }
+  }
   if (connect !== undefined) {
     if (!isObject(connect)) throw invalid('mount: `connect` must be an object.');
     const auth = connect.auth;
@@ -272,6 +322,7 @@ export function withDefaults(options: MountOptions): ResolvedOptions {
             fontFamilies: toolbar?.text?.fontFamilies ?? DEFAULT_FONT_FAMILIES,
             fontSizes: toolbar?.text?.fontSizes ?? DEFAULT_FONT_SIZES,
           },
+          sheet: { items: toolbar?.sheet?.items ?? SHEET_TOOLBAR_ITEMS },
           shell: { items: toolbar?.shell?.items ?? SHELL_ITEMS },
         },
     theme: ui?.theme ?? {},

@@ -16,6 +16,7 @@ import { TextOtType, type TextSnapshot } from '@open-docex/shared/text';
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AssetCache } from './assets/AssetCache.js';
+import { policyFor, toClientErrorEvent } from './errors/policy.js';
 import { Emitter, type ClientError, type MountEvents } from './events.js';
 import { resolveLabels, type Labels } from './labels.js';
 import type { RandomSource } from './net/backoff.js';
@@ -186,6 +187,15 @@ export function createMount(element: HTMLElement, options: MountOptions, seams: 
   };
 }
 
+/**
+ * The sheet chunk (LLD Part 3 §1): `./sheet/SheetEditorView.js` and what it pulls in, Univer
+ * above all. Loaded by dynamic `import()` only for `kind === 'sheet'`, so a text-only page
+ * never downloads it.
+ */
+export interface SheetModule {
+  createSheetBinding(ctx: MountContext, b: BindingContext): DocumentBinding;
+}
+
 /** Test seams for the default wiring: the socket, the jitter source and the `online` target. */
 export interface DefaultSeamOptions {
   createSocket?: WebSocketFactory;
@@ -193,6 +203,45 @@ export interface DefaultSeamOptions {
   onlineTarget?: OnlineTarget | null;
   /** Called each time the editor shows a document. For tests. */
   onEditor?: (editor: TextEditorView) => void;
+  /** Replaces the lazy `import('./sheet/SheetEditorView.js')`. For tests. */
+  loadSheet?: () => Promise<SheetModule>;
+}
+
+/** The lazy import of the sheet chunk (§1). The path is a literal so the bundler splits it out. */
+const importSheetModule = (): Promise<SheetModule> => import('./sheet/SheetEditorView.js');
+
+/**
+ * Holds `start` of a sheet session until the sheet chunk has loaded, so that `createBinding`
+ * (called at `load-start`, synchronously) already has Univer's code. If the chunk fails to
+ * load, nothing is connected and the error reaches `hooks.onError` and the `error` event.
+ */
+function whenSheetChunkLoaded(
+  ctx: MountContext,
+  session: DocumentSession,
+  load: () => Promise<SheetModule>,
+  onLoaded: (m: SheetModule) => void,
+): MountSession {
+  let destroyed = false;
+  return {
+    start: () => {
+      load().then(
+        (m) => {
+          if (destroyed) return;
+          onLoaded(m);
+          session.start();
+        },
+        () => {
+          if (destroyed) return;
+          const input = { code: 'CLIENT_CONNECT_FAILED', retryable: false } as const;
+          ctx.emitter.emit('error', toClientErrorEvent(input, policyFor(input, 'init')));
+        },
+      );
+    },
+    destroy: () => {
+      destroyed = true;
+      session.destroy();
+    },
+  };
 }
 
 /** The text editor, shared between the binding (which creates it) and the shell (which reads it). */
@@ -300,15 +349,23 @@ export function createDefaultSeams(extra: DefaultSeamOptions = {}): MountSeams {
   const bus = createDialogBus();
   const ref: EditorRef = { current: null, ...(extra.onEditor !== undefined ? { onShow: extra.onEditor } : {}) };
   let session: DocumentSession | undefined;
+  /** Set once the sheet chunk has loaded; a sheet session starts only after that. */
+  let sheetModule: SheetModule | undefined;
   return {
     createSession: (ctx) => {
-      session = new DocumentSession(ctx, {
-        createBinding: (b) => createTextBinding(ctx, b, bus, ref),
+      const sheet = ctx.options.kind === 'sheet';
+      const real = new DocumentSession(ctx, {
+        createBinding: (b) => {
+          if (!sheet) return createTextBinding(ctx, b, bus, ref);
+          if (sheetModule === undefined) throw new Error('mount: the sheet chunk is not loaded.');
+          return sheetModule.createSheetBinding(ctx, b);
+        },
         ...(extra.createSocket !== undefined ? { createSocket: extra.createSocket } : {}),
         ...(extra.random !== undefined ? { random: extra.random } : {}),
         ...(extra.onlineTarget !== undefined ? { onlineTarget: extra.onlineTarget } : {}),
       });
-      return session;
+      session = real;
+      return sheet ? whenSheetChunkLoaded(ctx, real, extra.loadSheet ?? importSheetModule, (m) => (sheetModule = m)) : real;
     },
     renderShell: (ctx) => {
       const s = session;

@@ -46,7 +46,8 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/lib/index.js"
     },
-    "./style.css": "./dist/lib/style.css"
+    "./style.css": "./dist/lib/style.css",
+    "./sheet.css": "./dist/lib/sheet.css"
   },
   "files": [
     "dist",
@@ -65,6 +66,18 @@
   },
   "dependencies": {
     "@open-docex/shared": "0.1.1",
+    "@univerjs/core": "1.5.2",
+    "@univerjs/design": "1.5.2",
+    "@univerjs/docs": "1.5.2",
+    "@univerjs/docs-ui": "1.5.2",
+    "@univerjs/engine-formula": "1.5.2",
+    "@univerjs/engine-render": "1.5.2",
+    "@univerjs/sheets": "1.5.2",
+    "@univerjs/sheets-formula": "1.5.2",
+    "@univerjs/sheets-formula-ui": "1.5.2",
+    "@univerjs/sheets-numfmt": "1.5.2",
+    "@univerjs/sheets-ui": "1.5.2",
+    "@univerjs/ui": "1.5.2",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-dropcursor": "^1.8.4",
     "prosemirror-gapcursor": "^1.4.1",
@@ -74,7 +87,8 @@
     "prosemirror-state": "^1.4.4",
     "prosemirror-tables": "^1.8.5",
     "prosemirror-transform": "^1.12.7",
-    "prosemirror-view": "^1.43.0"
+    "prosemirror-view": "^1.43.0",
+    "rxjs": "^7.8.2"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
