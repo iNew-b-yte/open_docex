@@ -1,6 +1,6 @@
 {
   "name": "@open-docex/shared",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Shared contracts for open_docex: the wire protocol, the error catalogue, ids, and the text document model with its operational transform. Used by @open-docex/server and @open-docex/client.",
   "keywords": [
     "open-docex",

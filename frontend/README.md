@@ -18,6 +18,14 @@ Requires React 18.2+ or 19, and a bundler that handles ESM and CSS (Vite, webpac
 import '@open-docex/client/style.css';
 ```
 
+For spreadsheets (`kind: 'sheet'`, from 0.2.0), also import the spreadsheet stylesheet, **on spreadsheet pages only**: it contains Univer's styles, which start with a global `*` rule.
+
+```js
+import '@open-docex/client/sheet.css';
+```
+
+The spreadsheet editor measures its container, so give the element you mount into a height (for example `height: 100vh`). Without one the editor area collapses to zero height. The spreadsheet code is loaded only when `kind` is `'sheet'`, so text-only pages never download it.
+
 ## Server requirement
 
 The server needs LibreOffice installed to convert files, and an `authorize` callback that decides who may open which document. See the server README. The client does not need LibreOffice.
@@ -38,6 +46,7 @@ The server needs LibreOffice installed to convert files, and an `authorize` call
 - **Page layout:** page breaks, headers and footers with page-number and page-count fields, page setup (size presets, orientation and margins), and pages drawn on screen.
 - **Access and failures:** view-only mode, a read-only banner with an optional "edit anyway", reconnect and resume after a dropped connection, a notice when changes could not be restored, and a warning before leaving a page with unconfirmed changes.
 - **Customise:** theme variables, every label (for translation) and the list of toolbar items.
+- **Spreadsheets** (`kind: 'sheet'`, from 0.2.0), built on Univer: values, formulas, cell formatting including number formats, merged cells, column widths, row heights, frozen panes, row and column insert and delete, and adding, renaming and removing sheets. Formulas are not recalculated: a cell keeps its last saved value, and a formula typed in the editor shows its formula text. Undo, redo and the features the spreadsheet model cannot represent (hidden rows, columns and sheets, moving rows and columns, row and column styles, tab colours, gridlines, rich text in a cell, shrink-to-fit, text rotation, subscript and superscript) are not available. Spreadsheet end-to-end tests run in Chromium and Firefox locally and also in WebKit in CI. `ui.theme` and `ui.labels` do not reach the spreadsheet editor.
 
 ## Quick start
 
@@ -95,14 +104,14 @@ const editor = mount(element, {
 |---|---|---|
 | `url` | required | `ws:` or `wss:` endpoint: your server's host plus `http.path` (default `/open-docex`) |
 | `documentId` | required | 1 to 1024 characters, no control characters. Sent as `?doc=`, and your server's `authorize` receives it |
-| `kind` | required | `'text'` in V1. Must match the document's kind on the server |
+| `kind` | required | `'text'` or `'sheet'` (from 0.2.0). Must match the document's kind on the server |
 | `connect.auth` | `{ type: 'cookie' }` | How the upgrade authenticates, see below |
 | `connect.heartbeat.intervalMs` / `timeoutMs` | `25000` / `10000` | Client heartbeat |
 | `connect.reconnect.baseDelayMs` / `maxDelayMs` | `500` / `30000` | Reconnect back-off |
 | `hooks.onShare` | none | Called when the Share button is clicked. The button is hidden without it |
 | `hooks.onEditAnyway` | none | Called when the user chooses "Edit anyway" on an unsupported-content banner. The button is hidden without it |
 | `hooks.onError` | none | Called for every error the editor surfaces |
-| `ui.toolbar` | all items | `false` hides the toolbar. `text.items`, `text.fontFamilies`, `text.fontSizes` and `shell.items` narrow it |
+| `ui.toolbar` | all items | `false` hides the toolbar. `text.items`, `text.fontFamilies`, `text.fontSizes`, `sheet.items` and `shell.items` narrow it. For spreadsheets the shell toolbar shows only `shell.items`; `sheet.items` picks the items of the spreadsheet editor's own ribbon |
 | `ui.theme` | `{}` | CSS variables, see Theme |
 | `ui.labels` | English | Overrides any user-visible string, see Labels |
 | `ui.confirmUnload` | `true` | Ask before the page is left while changes are unconfirmed |
@@ -110,6 +119,8 @@ const editor = mount(element, {
 Default `fontFamilies`: Arial, Times New Roman, Courier New, Georgia, Verdana. Default `fontSizes` (pt): 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72.
 
 Text toolbar item ids: `paragraphStyle`, `paragraph`, `bold`, `italic`, `underline`, `strike`, `fontFamily`, `fontSize`, `textColor`, `link`, `alignLeft`, `alignCenter`, `alignRight`, `alignJustify`, `bulletList`, `orderedList`, `indent`, `outdent`, `insertTable`, `tableAddRowBefore`, `tableAddRowAfter`, `tableAddColBefore`, `tableAddColAfter`, `tableDeleteRow`, `tableDeleteCol`, `tableMerge`, `tableSplit`, `tableToggleHeaderRow`, `tableDelete`, `insertImage`, `imageAlt`, `pageBreak`, `header`, `footer`, `pageSetup`. The only shell item is `share`.
+
+Sheet toolbar item ids (all shown by default): `paste`, `formatPainter`, `clearFormat`, `fontFamily`, `fontSize`, `fontSizeIncrease`, `fontSizeDecrease`, `bold`, `italic`, `underline`, `strike`, `textColor`, `fillColor`, `border`, `alignHorizontal`, `alignVertical`, `wrap`, `merge`, `freeze`, `zoom`.
 
 ### Authentication
 
@@ -218,10 +229,10 @@ Generated from `ERROR_CATALOGUE` in `@open-docex/shared`. `ClientError.code` is 
 | `CLIENT_ASSET_TOO_LARGE` | client | no | warning | Use a smaller image. |
 | `CLIENT_IMAGE_TYPE_UNSUPPORTED` | client | no | warning | Only PNG, JPEG and GIF are supported (PO-24). |
 
-## Not supported in V1
+## Not supported
 
-- **No undo or redo.** Ctrl+Z and Ctrl+Y are disabled on purpose.
-- **Text documents only.** `kind: 'sheet'` is accepted by the option check but spreadsheets are not part of V1.
+- **No undo or redo.** Ctrl+Z and Ctrl+Y are disabled on purpose, in text documents and spreadsheets.
+- **Spreadsheet limits:** see "Spreadsheets" above and the server README.
 - **No other users' cursors or names.** You see their edits live, but there is no presence indicator or list of who is online.
 - **No comments, tracked changes, footnotes, text boxes, equations or charts.** A file with such parts opens read-only, and they are removed on save if you allow editing anyway.
 - A file with content the editor cannot represent opens **read-only** (badge "Read-only: unsupported content") unless `hooks.onEditAnyway` is provided and the user chooses to edit anyway. The unsupported parts are removed when the document is saved.

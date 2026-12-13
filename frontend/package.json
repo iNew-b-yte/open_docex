@@ -1,6 +1,6 @@
 {
   "name": "@open-docex/client",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Browser editor for open_docex: mount() a real-time collaborative .docx and .odt document editor into any web page, backed by your own @open-docex/server.",
   "keywords": [
     "open-docex",
@@ -65,7 +65,7 @@
     "prepack": "node -e \"require('fs').copyFileSync('../LICENSE', 'LICENSE')\""
   },
   "dependencies": {
-    "@open-docex/shared": "0.1.1",
+    "@open-docex/shared": "0.2.0",
     "@univerjs/core": "1.5.2",
     "@univerjs/design": "1.5.2",
     "@univerjs/docs": "1.5.2",

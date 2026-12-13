@@ -1,6 +1,6 @@
 # @open-docex/server
 
-The open_docex engine for Node.js. It adds collaborative editing of `.docx` and `.odt` files to your own application: a WebSocket gateway on your HTTP server, a document core that merges concurrent edits, local persistence with crash recovery, and a LibreOffice-based codec that converts files to and from the editing model.
+The open_docex engine for Node.js. It adds collaborative editing of `.docx` and `.odt` documents and, from 0.2.0, `.xlsx` and `.ods` spreadsheets to your own application: a WebSocket gateway on your HTTP server, a document core that merges concurrent edits, local persistence with crash recovery, and a LibreOffice-based codec that converts files to and from the editing model.
 
 Part of [open_docex](https://github.com/iNew-b-yte/open_docex/blob/main/README.md), which explains the purpose, who it is for and the requirements of the whole project.
 
@@ -130,7 +130,7 @@ Return one of:
 
 | Return | Result |
 |---|---|
-| `{ userId, access: 'edit' \| 'view', document: { ref, format } }` | Accept. `ref` is your storage ref, `format` is `'docx'` or `'odt'`. View sessions cannot submit changes |
+| `{ userId, access: 'edit' \| 'view', document: { ref, format } }` | Accept. `ref` is your storage ref, `format` is `'docx'`, `'odt'`, `'xlsx'` or `'ods'`. View sessions cannot submit changes |
 | `{ deny: 401 }` or `{ deny: 403 }` | Refuse with that HTTP status |
 | `null` | Refuse with 403 |
 | a thrown error | HTTP 500 and an `ACCESS_DENIED` error event |
@@ -177,7 +177,7 @@ The default export of the module you pass as `workerConfigModule`. Use `defineWo
 | `libreoffice.timeoutMs` | `120000` | Time allowed for one conversion |
 | `codecThreads` | `1` | Codec worker threads |
 | `load.chunk.textBlocks` | `200` | Text blocks per load chunk |
-| `load.chunk.sheetRows` | `500` | Not used in V1 |
+| `load.chunk.sheetRows` | `500` | Spreadsheet rows per load chunk |
 | `load.chunk.maxBytes` | `262144` | Bytes per load chunk |
 | `limits.maxFileBytes` | `52428800` (50 MiB) | Largest file accepted |
 | `blankDocument.page` | A4 portrait, 2.54 cm margins | Page settings of documents created with `documents.create` |
@@ -270,7 +270,7 @@ await engine.shutdown({ timeoutMs: 10000 });
 
 ### Audit
 
-Every committed batch of operations produces one `audit` event with `documentId`, `kind`, `rev`, `fromRev`, `at`, `userId`, `clientId`, `clientSeq`, `sessionId`, `ops` and `replayed`. Events for one document arrive in order, after the acknowledgement and the broadcast.
+Every committed batch of operations produces one `audit` event with `documentId`, `kind`, `rev`, `fromRev`, `at`, `userId`, `clientId`, `clientSeq`, `sessionId`, `ops` and `replayed`. Spreadsheet events also carry `superseded`: the previous value of every cell the batch overwrote, as `SupersededCell { sheetId, row, col, previous }` (`previous` is `null` for an empty cell). A re-emitted event carries the same `superseded` as the original. Events for one document arrive in order, after the acknowledgement and the broadcast.
 
 **Delivery is at least once.** After a crash the core re-emits events it had not delivered, with `replayed: true`. Deduplicate by `(documentId, rev)`:
 
@@ -364,10 +364,14 @@ Generated from `ERROR_CATALOGUE` in `@open-docex/shared`. `CLIENT_*` codes are r
 
 `CLIENT_ASSET_TOO_LARGE`: the limit in the server's `load-start` message is fixed in V1 and is not an option.
 
-## Not supported in V1
+## Not supported
 
 - **No undo or redo.**
-- **Text documents only** (`.docx`, `.odt`). Spreadsheets are not part of V1.
+- **Spreadsheet limits** (`.xlsx`, `.ods`, from 0.2.0):
+  - **No recalculation.** Formula cells keep their last saved values while you edit. LibreOffice recalculates formulas when it saves the file, so the saved values are LibreOffice's.
+  - **Frozen panes are not kept.** LibreOffice drops them when converting, so a freeze is not shown from an opened file and is lost on save.
+  - **Advanced features open read-only:** conditional formatting, data validation, pivot tables, named ranges, filters, array formulas, protection, hidden rows, columns or sheets, external links, rich text in a cell, images, charts, comments, number formats that cannot be mapped, formulas with unsupported functions or operators, and formulas whose references cannot be adjusted (3-D, structured table and external references).
+  - A new blank spreadsheet has one sheet, `Sheet1`, of 1000 rows and 26 columns.
 - **Unsupported content:** a file with tracked changes, comments, footnotes, text boxes, equations, charts and similar parts opens read-only. If you allow editing anyway, **those parts are removed when the document is saved** (see "Unsupported content").
 - **Style names are not kept.** Named paragraph styles are flattened to direct formatting on import, and an indent set inside a list item is not kept on save.
 - **One engine per document.** The queue is in memory: two servers on the same document make the copies diverge, and routing a document to one server is your concern. There are no Redis or Kafka queues yet.

@@ -1,6 +1,6 @@
 {
   "name": "@open-docex/server",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Self-hosted real-time collaboration engine for .docx and .odt documents on Node.js: WebSocket gateway, change merging, journal, pluggable storage, LibreOffice conversion, recovery and audit events.",
   "keywords": [
     "open-docex",
@@ -60,7 +60,7 @@
     "prepack": "node -e \"require('fs').copyFileSync('../LICENSE', 'LICENSE')\""
   },
   "dependencies": {
-    "@open-docex/shared": "0.1.1",
+    "@open-docex/shared": "0.2.0",
     "htmlparser2": "^12.0.0",
     "ws": "^8.23.0",
     "yauzl": "^3.4.0"

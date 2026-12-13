@@ -4,7 +4,35 @@ All notable changes to `@open-docex/shared`, `@open-docex/server` and `@open-doc
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are UTC.
 
-## [0.1.1] - not yet published
+## [0.2.0] - not yet published
+
+**V2, collaborative spreadsheets.**
+
+### Added
+
+- **Collaborative editing of `.xlsx` and `.ods` spreadsheets**, with the same server ordering, journal, acknowledgement and broadcast as text documents. When two changes hit the same cell, the later one in server order wins; value and formula form one field and style the other, so a concurrent style change survives.
+- **Server (`@open-docex/server`):**
+  - Import and export of spreadsheets through LibreOffice: sheets, values (numbers, percentages, currency, booleans, dates and times, text), formulas with their cached values, cell styles including number formats, merged cells, column widths and row heights. Formulas are converted between ODF and Excel A1 syntax.
+  - `documents.create({ kind: 'sheet' })` makes a blank spreadsheet with one sheet, `Sheet1`, of 1000 rows and 26 columns.
+  - Spreadsheet audit events carry `superseded`: the previous values of the cells a batch overwrote (`SupersededCell`), also on events re-emitted after a crash.
+  - Spreadsheets load in chunks of rows (`load.chunk.sheetRows`, default 500).
+- **Client (`@open-docex/client`):**
+  - `mount({ kind: 'sheet' })`: a spreadsheet editor built on Univer 1.5.2, loaded only for spreadsheets. Import `@open-docex/client/sheet.css` on spreadsheet pages, and give the mount element a height.
+  - `ui.toolbar.sheet.items` chooses the items of the spreadsheet ribbon (20 ids, all shown by default).
+  - Formula references shift when rows or columns are inserted or deleted, are rewritten when a sheet is renamed and become `#REF!` when a sheet is removed. A formula typed in the editor shows its formula text.
+  - If the spreadsheet code fails to load, the error screen shows `CLIENT_CONNECT_FAILED`, and Retry loads it again.
+- **Shared (`@open-docex/shared`):** the `./sheet` export: the spreadsheet model, operations, the transform and formula reference shifting.
+
+### Known limits
+
+- **No formula recalculation** while editing. LibreOffice recalculates formulas when it saves a file, so saved values are LibreOffice's.
+- **Frozen panes are not kept** by LibreOffice: a freeze is not shown from an opened file and is lost on save.
+- **Advanced spreadsheet features open read-only,** for example conditional formatting, data validation, pivot tables, filters, protection, hidden rows, columns or sheets, charts, images, comments and formulas whose references cannot be adjusted. Features the spreadsheet model cannot represent are not available in the editor.
+- **No undo or redo** in the spreadsheet editor either (PO-18).
+- **`ui.theme` and `ui.labels` do not reach the spreadsheet editor,** which uses Univer's default theme and English.
+- **Spreadsheet tests:** the end-to-end tests ran in Chromium and Firefox; LibreOffice behaviour for spreadsheets was measured on 26.8.3.1 on Windows.
+
+## [0.1.1] - 2026-11-27
 
 Package metadata only. There are no code changes.
 
